@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.sqlite
+*.db
+*.zip
+*.part
+*.safetensors
+*.bin
+datasets/
+outputs/
+cache/

@@ -1,0 +1,38 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "definition": "system=instruction，user=input，assistant=output，计入模型原生 Chat Template 特殊 token；不截断",
+  "splits": {
+    "train": {
+      "samples": 8594,
+      "min": 122,
+      "p50": 433,
+      "p90": 840,
+      "p95": 1114,
+      "p99": 1568,
+      "max": 3079,
+      "over_cutoff": {
+        "1024": 499,
+        "2048": 82,
+        "3072": 2,
+        "4096": 0
+      },
+      "over_4096_ids": []
+    },
+    "dev": {
+      "samples": 1034,
+      "min": 171,
+      "p50": 325,
+      "p90": 676,
+      "p95": 841,
+      "p99": 905,
+      "max": 932,
+      "over_cutoff": {
+        "1024": 0,
+        "2048": 0,
+        "3072": 0,
+        "4096": 0
+      },
+      "over_4096_ids": []
+    }
+  }
+}

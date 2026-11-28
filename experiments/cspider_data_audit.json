@@ -1,0 +1,68 @@
+{
+  "archive_sha256": "edea769706e91bd71741e61de30c41ab8da97b365e15eb492c02ed281f3ebaf8",
+  "source_url": "https://drive.usercontent.google.com/download?id=1ecF1YUhbvFgN6lXzzIQeEwdiuhWj_o32&export=download&confirm=t",
+  "sqlite_version": "3.54.1",
+  "sql_timeout_seconds": 3.0,
+  "database_overlap": {
+    "train_dev": [],
+    "train_test": [],
+    "dev_test": []
+  },
+  "splits": {
+    "train": {
+      "original_samples": 8659,
+      "processed_samples": 8597,
+      "databases": 146,
+      "exact_duplicate_rows": 62,
+      "same_question_multiple_sql_groups": 4,
+      "reference_execution": {
+        "ok": 8656,
+        "error": 3
+      },
+      "schema_database_mismatch_count": 0,
+      "sft_samples": 8594
+    },
+    "dev": {
+      "original_samples": 1034,
+      "processed_samples": 1034,
+      "databases": 20,
+      "exact_duplicate_rows": 3,
+      "same_question_multiple_sql_groups": 0,
+      "reference_execution": {
+        "ok": 1034
+      },
+      "schema_database_mismatch_count": 0
+    },
+    "test": {
+      "original_samples": 2147,
+      "processed_samples": 2147,
+      "databases": 40,
+      "exact_duplicate_rows": 3,
+      "same_question_multiple_sql_groups": 1,
+      "reference_execution": {
+        "ok": 2147
+      },
+      "schema_database_mismatch_count": 0
+    }
+  },
+  "policy": {
+    "train": "标准化数据仅删除同库、同问题、同 SQL 的完全重复项；SFT 文件另外排除参考 SQL 执行失败项，不修改原 SQL",
+    "dev_test": "保留官方全部样本和分母，包括重复项和参考 SQL 执行失败项；不得用于训练或偏好数据构造",
+    "test_access": "仅核查完整性和参考 SQL，不进行模型预测、提示词调优或语义错误分析"
+  },
+  "source_files_sha256": {
+    "train.json": "e9bac272df6f3057207bfac0ab53d536ddeecdeed4d45456bfba115336c01c7b",
+    "dev.json": "a50f2db0cebf26688daf0fdbabd745046f164a622072c49a0c5c9b088131cf7c",
+    "test_data/test.json": "14b8483987cc8529da27bba1f98c0e50ca6da511ec77a92e74a3c943c21deade",
+    "tables.json": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+    "test_data/tables_test.json": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138"
+  },
+  "processed_files_sha256": {
+    "dataset_info.json": "d4e1f2ccab73e5fa1350984a1ed33a83c40b3d17b92f4bfc9d5c9731c5ae26fc",
+    "dev.jsonl": "298ad82d63a2c3a04803da972bb81db7ad600635af69e6cf1950f68939f8cf15",
+    "test.jsonl": "a1663022f1b72635eca05cfbb6194a65111bd6e461df15c2b17cc394374c9e4b",
+    "train.jsonl": "f93e2d3e8a4953b6890c0a4a3e266b6c5437ab9314fd7876cb2c2dc0779e3c6a",
+    "train_alpaca.json": "75bc1a80520fd14443a798c7b67071a4869bed9c20695ae874baf6ca0fde7371",
+    "train_sft.jsonl": "01b3023708c0d8dfe6d1a14802b16016701bccbb88ae1846693dc35bc5d28377"
+  }
+}

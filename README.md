@@ -1,0 +1,58 @@
+# SchemaTune-Qwen
+
+面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成 CSpider 获取、完整性核查和首版数据转换；尚未运行正式项目的模型 Baseline 或 SFT，不宣称效果提升。
+
+## 数据版本与来源
+
+- 官方入口：https://taolusi.github.io/CSpider-explorer/
+- 官方目录：https://drive.google.com/drive/folders/1TxCUq1ydPuBdDdHF3MkHT-8zixluQuLa
+- 固定数据包：`full_CSpider.zip`，109,744,506 字节。
+- SHA256：`edea769706e91bd71741e61de30c41ab8da97b365e15eb492c02ed281f3ebaf8`。
+- 官网声明数据许可为 CC BY-SA 4.0。发布衍生数据时保留署名、来源、许可和修改说明；原始 README 含 CSpider、Spider 及底层来源的引用要求。此记录不代表逐项核验底层数据库的权利。
+- 核查日期：2026-11-28。原始包及解压文件保持不变，文件哈希记录于数据盘 `datasets/raw/cspider/source_manifest.json`。
+
+## 首版数据策略
+
+| 划分 | 原始样本 | 数据库 | 标准化样本 | 用于 SFT |
+| --- | ---: | ---: | ---: | ---: |
+| train | 8659 | 146 | 8597 | 8594 |
+| dev | 1034 | 20 | 1034 | 0 |
+| test | 2147 | 40 | 2147 | 0 |
+
+三组数据库 ID 两两无交集。训练集删除 62 条同库、同问题、同 SQL 的完全重复项，再从 SFT 文件排除 3 条在固定 SQLite 环境中无法执行的参考 SQL。标准化训练文件仍保留这 3 条及状态，原始文件完整保留。
+
+验证与测试各有 3 条完全重复项，均保留，固定官方评价分母。全部 206 个样本涉及的数据库都存在，Schema 表列名与实际数据库对应。训练集有 4 组同问题对应不同 SQL，只标记，不自动视为标签错误；见数据盘 `datasets/audit/cspider_v1/train_same_question_multiple_sql.json`。
+
+参考 SQL 的全量执行结果：训练 8656/8659，验证 1034/1034，测试 2147/2147。这是数据核查结果，不是模型准确率。每条查询只读执行、设置超时并完整读取结果；SQLite 文本按原始字节读取，避免非 UTF-8 数据造成解码失败。未执行模型测试预测，也未根据测试集语义错误调整数据策略。数据无数据库交集不能保证预训练模型未见过公开基准，报告结果时需说明这一局限。
+
+输入由中文任务要求、完整 Schema 和问题组成。Schema 使用真实表列名，保留类型、主键和外键，不读取样本行、不加入参考 SQL。输出保留原始 SQL，不做未验证的语义改写。`TABLE ...` 是提示词中的 Schema 描述，不是可执行 DDL。
+
+## 目录
+
+- 代码与小型报告：`/home/SFT_project/SchemaTune-Qwen/`。
+- 原始数据与数据库：`/data/SchemaTune-Qwen/datasets/raw/cspider/`。
+- 标准化数据：`/data/SchemaTune-Qwen/datasets/processed/cspider_v1/{train,dev,test}.jsonl`。
+- SFT 数据：同目录 `train_sft.jsonl`、`train_alpaca.json`、`dataset_info.json`；仅注册训练集。
+- 划分及过滤清单：`/data/SchemaTune-Qwen/datasets/splits/cspider_v1/`。
+- 全量参考执行与 Schema 检查结果：`/data/SchemaTune-Qwen/datasets/audit/cspider_v1/`。
+
+每个样本 ID 固定为官方划分和原始数组下标，支持从训练数据追溯到原始数据。`train.jsonl` 是去重后的标准化数据，`train_sft.jsonl` 才是排除不可执行标签后的训练候选，不能混淆。
+
+## 复现数据处理
+
+使用现有 Conda 环境，不重新安装依赖、不加载模型权重、不占用 GPU：
+
+```bash
+cd /home/SFT_project/SchemaTune-Qwen
+/home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/fetch_cspider.py --data-root /data/SchemaTune-Qwen
+/home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/prepare_cspider.py --data-root /data/SchemaTune-Qwen --report-dir experiments
+/home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/inspect_lengths.py --data-root /data/SchemaTune-Qwen --model-path /data/qwen-project/models/Qwen3-4B-Instruct-2507 --report-dir experiments
+```
+
+下载脚本校验固定 SHA256；已有正确文件不会重复下载。预处理脚本检查解压路径、压缩包 CRC、原始文件是否被改动、字段完整性、Schema 和数据库覆盖、划分交集、完全重复项及参考 SQL 执行状态。执行时间字段随运行变化；处理后的训练及评价文件内容应保持一致。
+
+## 接下来的验收
+
+先锁定模型推理配置与 SQL 评价口径，完成评价脚本的正反例检查，再运行原模型在验证集上的 Baseline。开发中使用验证集；最终方案确定后统一运行测试集。默认使用 GPU 1、FP16，运行前检查资源。
+
+训练最大长度待显存试跑后确定；长度报告使用模型原生 Chat Template，正式训练前还须核对 LLaMA Factory 模板。任何截断、额外筛选或 Schema 简化都应单独记为数据版本或实验。
