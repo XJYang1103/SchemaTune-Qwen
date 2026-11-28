@@ -147,6 +147,7 @@ def main():
         if len(mapping) != len(rows):
             raise ValueError(f"Schema 出现重复 db_id：{path}")
         schemas[name] = mapping
+        
     split_paths = {"train": root / "train.json", "dev": root / "dev.json", "test": root / "test_data/test.json"}
     datasets = {name: load_json(path) for name, path in split_paths.items()}
     db_sets = {name: {row["db_id"] for row in rows} for name, rows in datasets.items()}
@@ -154,10 +155,10 @@ def main():
     if any(overlaps.values()):
         raise ValueError(f"数据库划分泄漏：{overlaps}")
     report = {"archive_sha256": ARCHIVE_SHA256, "source_url": SOURCE_URL, "sqlite_version": sqlite3.sqlite_version,
-              "sql_timeout_seconds": args.sql_timeout, "database_overlap": overlaps, "splits": {},
-              "policy": {"train": "标准化数据仅删除同库、同问题、同 SQL 的完全重复项；SFT 文件另外排除参考 SQL 执行失败项，不修改原 SQL",
-                         "dev_test": "保留官方全部样本和分母，包括重复项和参考 SQL 执行失败项；不得用于训练或偏好数据构造",
-                         "test_access": "仅核查完整性和参考 SQL，不进行模型预测、提示词调优或语义错误分析"}}
+                "sql_timeout_seconds": args.sql_timeout, "database_overlap": overlaps, "splits": {},
+                "policy": {"train": "标准化数据仅删除同库、同问题、同 SQL 的完全重复项；SFT 文件另外排除参考 SQL 执行失败项，不修改原 SQL",
+                        "dev_test": "保留官方全部样本和分母，包括重复项和参考 SQL 执行失败项；不得用于训练或偏好数据构造",
+                        "test_access": "仅核查完整性和参考 SQL，不进行模型预测、提示词调优或语义错误分析"}}
     for split, rows in datasets.items():
         mapping = schemas["test" if split == "test" else "train_dev"]
         database_dir = root / ("test_database" if split == "test" else "database")
@@ -200,12 +201,17 @@ def main():
             question_records.setdefault((db_id, row["question"]), []).append({"id": sample_id, "query": row["query"]})
             keep = split != "train" or not duplicate
             manifest.append({"id": sample_id, "source_index": index, "db_id": db_id, "keep": keep,
-                             "reason": "exact_duplicate" if not keep else "retained", "reference_execution": result["status"],
-                             "sft_keep": split == "train" and keep and result["status"] == "ok"})
+                            "reason": "exact_duplicate" if not keep else "retained", "reference_execution": result["status"],
+                            "sft_keep": split == "train" and keep and result["status"] == "ok"})
             if keep:
                 prompt = "数据库 Schema：\n" + schema_text(schema) + "\n\n问题：\n" + row["question"]
-                records.append({"id": sample_id, "db_id": db_id, "instruction": INSTRUCTION,
-                                "input": prompt, "output": row["query"], "reference_execution": result["status"]})
+                records.append({
+                    "id": sample_id, 
+                    "db_id": db_id, 
+                    "instruction": INSTRUCTION,
+                    "input": prompt, 
+                    "output": row["query"], 
+                    "reference_execution": result["status"]})
         write_jsonl(processed / f"{split}.jsonl", records)
         # 只有训练集生成框架注册文件，防止把测试集误选成训练数据。
         if split == "train":
@@ -217,9 +223,9 @@ def main():
         write_jsonl(splits_dir / f"{split}_manifest.jsonl", manifest)
         write_jsonl(audit_dir / f"{split}_reference_execution.jsonl", execution)
         summary = {"original_samples": len(rows), "processed_samples": len(records), "databases": len(db_sets[split]),
-                   "exact_duplicate_rows": len(duplicate_ids), "same_question_multiple_sql_groups": sum(len(v) > 1 for v in question_targets.values()),
-                   "reference_execution": dict(Counter(r["status"] for r in execution)),
-                   "schema_database_mismatch_count": sum(bool(v) for v in schema_mismatches.values())}
+                    "exact_duplicate_rows": len(duplicate_ids), "same_question_multiple_sql_groups": sum(len(v) > 1 for v in question_targets.values()),
+                    "reference_execution": dict(Counter(r["status"] for r in execution)),
+                    "schema_database_mismatch_count": sum(bool(v) for v in schema_mismatches.values())}
         report["splits"][split] = summary
         if split == "train":
             summary["sft_samples"] = len(sft_rows)
@@ -227,8 +233,8 @@ def main():
         print(split, json.dumps(summary, ensure_ascii=False), flush=True)
     inventory = [{"path": str(path.relative_to(raw)), "bytes": path.stat().st_size, "sha256": digest(path)} for path in sorted(root.rglob("*")) if path.is_file()]
     write_json(raw / "source_manifest.json", {"official_page": "https://taolusi.github.io/CSpider-explorer/", "download_url": SOURCE_URL,
-               "archive": archive.name, "archive_bytes": archive.stat().st_size, "archive_sha256": ARCHIVE_SHA256,
-               "license_as_declared_on_official_page": "CC BY-SA 4.0", "note": "保存原始包和原始 README；引用 CSpider、Spider 及 README 要求的来源；许可声明不代表逐项核验底层数据库权利。", "files": inventory})
+                "archive": archive.name, "archive_bytes": archive.stat().st_size, "archive_sha256": ARCHIVE_SHA256,
+                "license_as_declared_on_official_page": "CC BY-SA 4.0", "note": "保存原始包和原始 README；引用 CSpider、Spider 及 README 要求的来源；许可声明不代表逐项核验底层数据库权利。", "files": inventory})
     report["source_files_sha256"] = {str(path.relative_to(root)): digest(path) for path in [*split_paths.values(), *schema_files.values()]}
     report["processed_files_sha256"] = {path.name: digest(path) for path in sorted(processed.iterdir()) if path.is_file()}
     write_json(args.report_dir / "cspider_data_audit.json", report)
