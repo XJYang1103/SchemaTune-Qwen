@@ -1,0 +1,39 @@
+{
+  "policy": "不恢复英文常量、不改中文问题。训练仅保留参考 SQL 与原始来源一致且可执行、没有同题多答案风险的样本；全量评价保留官方分母，可靠 EX 子集独立报告。此一致性检查不是语义正确性证明。",
+  "source_url": "https://drive.usercontent.google.com/download?id=1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J&export=download&confirm=t",
+  "source_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "splits": {
+    "training": {
+      "official_samples": 8659,
+      "standardized_samples": 8597,
+      "eligible_samples": 5233,
+      "reasons": {
+        "source_sql_consistent": 5233,
+        "changed_quoted_values": 3352,
+        "same_question_multiple_answers": 8,
+        "reference_execution_failed": 3,
+        "changed_structure_or_numbers": 1
+      }
+    },
+    "validation": {
+      "official_samples": 1034,
+      "standardized_samples": 1034,
+      "eligible_samples": 703,
+      "reasons": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      }
+    },
+    "test": {
+      "official_samples": 2147,
+      "standardized_samples": 2147,
+      "eligible_samples": 2092,
+      "reasons": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # SchemaTune-Qwen
 
+> **当前有效入口**：数据与评价准备已集中更新，见 [当前数据与评价约定](experiments/cspider_reference_quality/README.md)。正式训练候选为 5233 条，验证集仍为 1034 条，来源一致 EX 子集为 703 条。下文旧版 8594 条训练数据及早期评分属于过程记录；正式实验使用 `cspider_reference_checked` 和 `configs/cspider_evaluation.json`。完整 Baseline 尚未运行。
+
 面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成 CSpider 获取、完整性核查和首版数据转换；尚未运行正式项目的模型 Baseline 或 SFT，不宣称效果提升。
 
 ## 数据版本与来源

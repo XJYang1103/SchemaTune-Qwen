@@ -282,7 +282,8 @@ def main():
     args = parser.parse_args()
     if min(args.timeout, args.max_rows, args.max_result_bytes) <= 0:
         parser.error("超时和结果大小限制必须为正数")
-    default_gold = args.data_root / f"datasets/processed/cspider_v1/{args.split}.jsonl"
+    split_directory = {"train": "training", "dev": "validation", "test": "test"}[args.split]
+    default_gold = args.data_root / f"datasets/processed/cspider_reference_checked/{split_directory}/reference.jsonl"
     gold_path = args.gold or default_gold
     gold_rows = read_jsonl(gold_path)
     aligned = align_predictions(gold_rows, read_jsonl(args.predictions))
@@ -310,13 +311,23 @@ def main():
     for index, (row, predicted, missing) in enumerate(aligned, 1):
         path = db_root / row["db_id"] / f"{row['db_id']}.sqlite"
         result = score_isolated(path, row["output"], predicted, schemas[row["db_id"]], args.timeout, args.max_rows, args.max_result_bytes)
-        details.append({"id": row["id"], "db_id": row["db_id"], "gold_sql": row["output"], "prediction_raw": predicted, "prediction_missing": missing, **result})
+        details.append({"id": row["id"], "db_id": row["db_id"], "gold_sql": row["output"], "prediction_raw": predicted, "prediction_missing": missing, "reference_quality": row.get("reference_quality", {}), **result})
         if index % 100 == 0:
             print(f"已评价 {index}/{len(aligned)}", flush=True)
     summary = summarize(details)
+    eligible = [row for row in details if row.get("reference_quality", {}).get("execution_eligible") is True]
+    summary["reliable_execution_subset"] = {
+        "total": len(eligible),
+        "coverage": len(eligible) / len(details),
+        "execution_match_count": sum(row["execution_match"] for row in eligible),
+        "execution_accuracy": sum(row["execution_match"] for row in eligible) / len(eligible) if eligible else None,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。",
+    }
+    summary["reference_quality_counts"] = dict(Counter(row.get("reference_quality", {}).get("reason", "not_checked") for row in details))
     from importlib.metadata import version
-    summary.update({"metric_version": "schematune_sql_eval_v2_aliases", "split": args.split, "run_kind": args.run_kind,
-                    "full_processed_split": file_hash(gold_path) == file_hash(default_gold),
+    summary.update({"metric_version": "schematune_sql_eval_v3_reference_checked", "split": args.split, "run_kind": args.run_kind,
+                    "full_processed_split": {(r["id"], r["db_id"]) for r in gold_rows} == {(r["id"], r["db_id"]) for r in read_jsonl(default_gold)},
+                    "matches_default_reference_file": file_hash(gold_path) == file_hash(default_gold),
                     "gold_file": str(gold_path.resolve()), "gold_sha256": file_hash(gold_path),
                     "predictions_file": str(args.predictions.resolve()), "predictions_sha256": file_hash(args.predictions),
                     "schema_sha256": file_hash(schema_path), "timeout_seconds": args.timeout,

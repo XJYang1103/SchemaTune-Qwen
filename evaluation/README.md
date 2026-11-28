@@ -80,3 +80,7 @@ cd /home/SFT_project/SchemaTune-Qwen/evaluation
 本次只复用五条真实预测重新评价：可执行率 100%、EX 80%、原始 EM 40%、规范化 EM 100%。结果位于 `/data/SchemaTune-Qwen/evaluations/base_dev_smoke_v2/metrics_alias_v1/`，项目记录见 `experiments/base_dev_alias_evaluation.json`。模型没有重新推理；本次仅验证这五条和必要的别名引用场景，没有重跑 v1 的 21 项测试及全量参考自检。
 
 例如 `FROM singer s` 转成 `FROM singer AS s`；`AVG(age) AS Average_Age` 在该别名未被其他表达式引用时转成 `AVG(age)`。若存在 `ORDER BY Average_Age`，保留原样，不直接删掉别名。第 5 题中文常量与数据库内容不一致的问题仍保留，规范化 EM 通过不说明常量正确。
+
+## 当前参考质量协议（v3）
+
+默认读取 `cspider_reference_checked/<split>/reference.jsonl`，沿用原始 EX 与两种 EM，新增 `reliable_execution_subset` 独立记录来源一致子集的 total、coverage、execution_accuracy；不缩小全量指标分母。规则和当前有效命令见 `experiments/cspider_reference_quality/README.md`。旧版自检分数仅对应当时记录的代码版本，不代表完整 Baseline。

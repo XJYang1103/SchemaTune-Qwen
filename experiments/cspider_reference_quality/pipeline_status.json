@@ -1,0 +1,67 @@
+{
+  "status": "known_data_and_evaluation_issues_handled",
+  "data_quality": {
+    "training": {
+      "official_samples": 8659,
+      "standardized_samples": 8597,
+      "eligible_samples": 5233,
+      "reasons": {
+        "source_sql_consistent": 5233,
+        "changed_quoted_values": 3352,
+        "same_question_multiple_answers": 8,
+        "reference_execution_failed": 3,
+        "changed_structure_or_numbers": 1
+      }
+    },
+    "validation": {
+      "official_samples": 1034,
+      "standardized_samples": 1034,
+      "eligible_samples": 703,
+      "reasons": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      }
+    },
+    "test": {
+      "official_samples": 2147,
+      "standardized_samples": 2147,
+      "eligible_samples": 2092,
+      "reasons": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      }
+    }
+  },
+  "changes": [
+    "保留原始中文问题与 SQL，不把本地化实体盲目替换回英文",
+    "提供全量原始 EX 及独立来源一致子集 EX，分别保留分母",
+    "训练排除来源不一致、不可执行及同题多答案风险，保留审计清单",
+    "保留原始 EM，另报保守别名规范化 EM",
+    "训练导出显式 system 字段，与推理的消息角色一致",
+    "锁定 FP16、GPU 1、非采样生成和 use_model_defaults=false",
+    "使用数据集/模型/用途目录，同类输出使用 predictions.jsonl、summary.json、details.jsonl"
+  ],
+  "existing_prediction_rescore": {
+    "total": 5,
+    "executable_rate": 1.0,
+    "execution_accuracy": 0.8,
+    "spider_em": 0.4,
+    "spider_em_normalized": 1.0,
+    "reliable_execution_subset": {
+      "total": 4,
+      "coverage": 0.8,
+      "execution_match_count": 4,
+      "execution_accuracy": 1.0,
+      "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+    }
+  },
+  "remaining_limits": [
+    "来源一致不等于所有标签语义正确，子集分布与全量不同",
+    "复杂 SQL 的上游 EM 解析失败仍按原规则单独记录，不承诺支持所有 SQLite 写法",
+    "单数据库 EX 仍可能出现偶然结果相同；不是官方 Test Suite Accuracy"
+  ],
+  "full_baseline_completed": false,
+  "next_action": "使用固定协议运行完整 1034 条验证集原模型 Baseline。"
+}

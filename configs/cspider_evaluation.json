@@ -1,0 +1,26 @@
+{
+  "version": "cspider_reference_checked_v1",
+  "data_root": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked",
+  "training_dataset": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_alpaca.json",
+  "training_dataset_registry": "cspider_reference_checked",
+  "training_dataset_dir": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training",
+  "validation_references": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+  "primary_execution_metric": "reliable_execution_subset.execution_accuracy",
+  "required_reporting": [
+    "reliable_execution_subset.total",
+    "reliable_execution_subset.coverage",
+    "execution_accuracy",
+    "spider_em",
+    "spider_em_normalized",
+    "em_status_counts"
+  ],
+  "reference_policy": "按官方原始 SQL 的词法一致性预先筛选，保留问题和原答案；源一致性不保证语义正确；筛选不是官方新划分，不将子集分数作为全量分数。",
+  "test_policy": "固定规则已自动应用于测试参考文件，仅建立数据质量标记，未运行模型测试预测，也未以测试样本调整规则。",
+  "prompt_roles": {
+    "system": "instruction",
+    "user": "input"
+  },
+  "training_cutoff_recommendation": 4096,
+  "inference_settings_file": "configs/base_inference.json",
+  "output_directory_pattern": "/data/SchemaTune-Qwen/evaluations/cspider/<model>/validation/"
+}
