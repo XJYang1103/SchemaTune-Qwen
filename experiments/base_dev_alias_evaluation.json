@@ -1,0 +1,12 @@
+{
+  "purpose": "仅修复 EM 对合法别名的解析兼容，不重新运行模型，不改原始 SQL 或条件值",
+  "samples": 5,
+  "executable_rate": 1.0,
+  "execution_accuracy": 0.8,
+  "spider_em_raw": 0.4,
+  "spider_em_alias_normalized": 1.0,
+  "details_file": "/data/SchemaTune-Qwen/evaluations/base_dev_smoke_v2/metrics_alias_v1/details.jsonl",
+  "summary_file": "/data/SchemaTune-Qwen/evaluations/base_dev_smoke_v2/metrics_alias_v1/summary.json",
+  "rules": "参考与预测均采用同一规则：仅简单 SELECT 补全表别名 AS、移除未引用的输出列别名；复杂作用域或引用输出别名则跳过。原始 EM 与 EX 保留。",
+  "limitation": "规范化 EM 是项目适配指标，不能直接当官方榜单 EM。第 5 题 EM 通过不代表条件值一致；参考法国与数据库 France 的问题尚未处理。"
+}

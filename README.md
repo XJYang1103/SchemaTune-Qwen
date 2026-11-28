@@ -60,6 +60,20 @@ cd /home/SFT_project/SchemaTune-Qwen
 
 ## 接下来的验收
 
-先锁定模型推理配置与 SQL 评价口径，完成评价脚本的正反例检查，再运行原模型在验证集上的 Baseline。开发中使用验证集；最终方案确定后统一运行测试集。默认使用 GPU 1、FP16，运行前检查资源。
+SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下一步锁定模型推理配置，运行原模型在验证集上的 Baseline。开发中使用验证集；最终方案确定后统一运行测试集。默认使用 GPU 1、FP16，运行前检查资源。
 
 训练最大长度待显存试跑后确定；长度报告使用模型原生 Chat Template，正式训练前还须核对 LLaMA Factory 模板。任何截断、额外筛选或 Schema 简化都应单独记为数据版本或实验。
+
+## SQL 评价实现
+
+实现位于 `evaluation/evaluate_sql.py`，用法、比较规则及局限见 [评价说明](evaluation/README.md)。已通过 21 项边界测试，以及验证集 1034 条参考 SQL 自检；结果见 `experiments/sql_evaluation_validation.json`。这些是评价器验证，不是模型效果。
+
+输出本项目固定协议的 EX、可执行率及固定 Spider 实现的结构 EM。项目 EX 严格比较列顺序，不宣称与官方 EX 或 Test Suite Accuracy 相同；Spider EM 默认忽略条件值和 DISTINCT，不能单独证明答案正确。模型 Baseline 和正式 SFT 尚未开展。
+
+## 原模型五题试跑
+
+已使用 GPU 1、FP16、固定贪心生成完成验证集前 5 条真实预测，配置见 `configs/base_inference.json`，脚本见 `inference/predict_sql.py`。原始可执行率 100%、项目 EX 80%、Spider EM 40%；不能视为完整 Baseline。运行记录和问题分析见 `experiments/base_dev_smoke_v2.json`，预测及逐题评分保存于 `/data/SchemaTune-Qwen/evaluations/base_dev_smoke_v2/`。
+
+本次发现上游 EM 解析器不支持部分合法别名写法，以及一条参考 SQL 使用中文常量“法国”而数据库存储 `France`。需要先明确这些问题的评价处理策略，再运行全量 Baseline。未改写原始标签，未开展正式 SFT 或测试集评价。
+
+别名兼容层已完成：同一批五题的原始 EM 保持 40%，新增规范化 EM 为 100%，EX 保持 80%。参考与预测使用相同的保守规范化规则，原始 SQL 和原始指标不覆盖。记录见 `experiments/base_dev_alias_evaluation.json`；中文常量与数据库不一致的问题待处理。

@@ -1,0 +1,25 @@
+{
+  "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+  "sqlite": "3.54.1",
+  "packages": {
+    "nltk": "3.10.4",
+    "sqlglot": "30.35.0"
+  },
+  "spider": {
+    "repository": "https://github.com/taoyds/spider",
+    "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+    "license": "Apache-2.0",
+    "modified": false,
+    "files_sha256": {
+      "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+      "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+      "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+      "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+    }
+  },
+  "nltk_resource": {
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/punkt_tab.zip",
+    "commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "archive_sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-28",
+  "run_kind": "base_model_smoke",
+  "model": "Qwen3-4B-Instruct-2507",
+  "selection": "验证集前 5 条，均来自 concert_singer，不代表完整验证集",
+  "metrics": {
+    "total": 5,
+    "executable_rate": 1.0,
+    "execution_accuracy": 0.8,
+    "spider_em": 0.4,
+    "em_status_counts": {
+      "ok": 2,
+      "prediction_parse_error": 3
+    }
+  },
+  "generation_seconds": 4.556,
+  "peak_gpu_memory_gib": 7.583,
+  "generation_settings": {
+    "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+    "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_v1/dev.jsonl",
+    "gpu_index": 1,
+    "dtype": "float16",
+    "attn_implementation": "eager",
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "seed": 42,
+    "use_model_defaults": false
+  },
+  "output_dir": "/data/SchemaTune-Qwen/evaluations/base_dev_smoke_v2",
+  "issues": [
+    {
+      "ids": [
+        "cspider_dev_00002",
+        "cspider_dev_00003"
+      ],
+      "type": "em_parser_limitation",
+      "note": "SQLite 可执行且 EX 匹配；上游 EM 解析器不识别 FROM singer s 中没有 AS 的别名，返回 prediction_parse_error。"
+    },
+    {
+      "ids": [
+        "cspider_dev_00004"
+      ],
+      "type": "em_parser_limitation",
+      "note": "上游 EM 解析器不支持该预测 SELECT 聚合结果中的 AS 别名，返回 Error col: as。"
+    },
+    {
+      "ids": [
+        "cspider_dev_00004"
+      ],
+      "type": "reference_value_database_mismatch",
+      "note": "问题问法国歌手；参考 SQL 使用 country='法国'，数据库实际使用 France。参考返回 [NULL,NULL,NULL]，预测使用 France 返回 [34.5,25,43]，当前协议 EX 记 0。尚未改写参考 SQL 或统计口径。"
+    },
+    {
+      "run": "base_dev_smoke_v1",
+      "type": "superseded_generation_config",
+      "note": "首次运行触发 Transformers 模型默认值覆盖而使用采样，已标记无效；正式记录使用修正后的 v2。"
+    }
+  ],
+  "interpretation": "真实模型试跑已跑通，但 EM 解析失败和参考值问题影响分数解释。不能将此视为完整 Baseline，也不能把原始分数直接当成模型错误率。",
+  "next_step": "先确定别名兼容与参考值不一致的评价处理策略，保留原始协议分数，再开展全量验证集 Baseline。"
+}
