@@ -121,3 +121,11 @@ assistant：训练时的参考 SQL / 推理时的模型输出
 - 固定推理配置：`configs/base_inference.json`
 
 下一步：运行完整验证集 Baseline，再把实际模型错误按选表列、条件、JOIN、聚合等类别补充到这里。
+
+## 完整 Baseline 新增实例
+
+- `cspider_dev_00017`：参考使用 MAX(capacity)，预测使用 MAX(Highest)。两条都能执行，字段含义不同，EX 不匹配；属于模型选择聚合字段错误。
+- `cspider_dev_00123`：预测引用不存在的 cm.CountryId，执行报 no such column；属于模型表列关联错误。
+- 本轮规范化 EM 仍有 312 条预测解析失败、2 条参考解析失败，需要将评分器限制与真实结构错误分开记录。
+
+完整记录：`experiments/cspider/base_model/validation/README.md`；逐题结果：`/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation/metrics/details.jsonl`。

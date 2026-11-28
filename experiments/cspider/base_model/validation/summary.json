@@ -1,0 +1,135 @@
+{
+  "total": 1034,
+  "executable_count": 1004,
+  "execution_match_count": 665,
+  "em_count": 148,
+  "executable_rate": 0.9709864603481625,
+  "execution_accuracy": 0.6431334622823984,
+  "spider_em": 0.14313346228239845,
+  "spider_em_normalized": 0.38781431334622823,
+  "em_normalized_status_counts": {
+    "ok": 720,
+    "prediction_parse_error": 312,
+    "gold_parse_error": 2
+  },
+  "missing_prediction_count": 0,
+  "prediction_status_counts": {
+    "ok": 1004,
+    "error": 30
+  },
+  "gold_status_counts": {
+    "ok": 1034
+  },
+  "em_status_counts": {
+    "ok": 207,
+    "prediction_parse_error": 827
+  },
+  "reliable_execution_subset": {
+    "total": 703,
+    "coverage": 0.6798839458413927,
+    "execution_match_count": 471,
+    "execution_accuracy": 0.6699857752489331,
+    "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+  },
+  "reference_quality_counts": {
+    "source_sql_consistent": 703,
+    "changed_quoted_values": 307,
+    "changed_structure_or_numbers": 24
+  },
+  "metric_version": "schematune_sql_eval_v3_reference_checked",
+  "split": "dev",
+  "run_kind": "model_evaluation",
+  "full_processed_split": true,
+  "matches_default_reference_file": true,
+  "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation/evaluation_gold.jsonl",
+  "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+  "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation/predictions.jsonl",
+  "predictions_sha256": "e7fd9a826f32694cd653133200dbd5d7315cf046defa258a78bc570530ea199a",
+  "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+  "timeout_seconds": 3.0,
+  "evaluator_sha256": "e43816b7e935d3ffa9b9248886cfe11147740c6669e0ee2c2b3a7befa300fb4f",
+  "database_sha256": {
+    "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+    "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+    "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+    "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+    "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+    "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+    "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+    "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+    "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+    "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+    "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+    "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+    "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+    "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+    "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+    "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+    "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+    "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+    "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+    "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+  },
+  "max_rows": 100000,
+  "max_result_bytes": 16777216,
+  "ex_rules": {
+    "column_order": "strict",
+    "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+    "duplicates": "preserved",
+    "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+    "empty_results": "require_equal_column_count",
+    "text_decoding": "utf8_surrogateescape"
+  },
+  "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+  "spider_em_rules": {
+    "disable_value": true,
+    "disable_distinct": true,
+    "upstream": {
+      "repository": "https://github.com/taoyds/spider",
+      "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+      "license": "Apache-2.0",
+      "modified": false,
+      "files_sha256": {
+        "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+        "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+        "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+        "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+      }
+    }
+  },
+  "versions": {
+    "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+    "sqlite": "3.54.1",
+    "sqlglot": "30.35.0",
+    "nltk": "3.10.4"
+  },
+  "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。",
+  "stage": "base_model_baseline",
+  "model": "Qwen3-4B-Instruct-2507",
+  "adapter_loaded": false,
+  "inference": {
+    "sample_count": 1034,
+    "generation_seconds": 1137.949,
+    "peak_gpu_memory_gib": 7.862,
+    "generated_tokens": 36696,
+    "finish_reasons": {
+      "eos": 1034
+    },
+    "physical_gpu_index": 1,
+    "batch_size": 1,
+    "settings": {
+      "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+      "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "gpu_index": 1,
+      "dtype": "float16",
+      "attn_implementation": "eager",
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "seed": 42,
+      "use_model_defaults": false
+    }
+  },
+  "output_directory": "/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation",
+  "test_split_evaluated": false,
+  "interpretation": "完整验证集 Baseline；主要执行结果为来源一致子集 471/703，须同时报告覆盖率与全量原始 EX。规范化 EM 有314条解析失败，不能单凭 EM 判断模型结构能力。"
+}

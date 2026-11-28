@@ -1,8 +1,8 @@
 # SchemaTune-Qwen
 
-> **当前有效入口**：数据与评价准备已集中更新，见 [当前数据与评价约定](experiments/cspider_reference_quality/README.md)。正式训练候选为 5233 条，验证集仍为 1034 条，来源一致 EX 子集为 703 条。下文旧版 8594 条训练数据及早期评分属于过程记录；正式实验使用 `cspider_reference_checked` 和 `configs/cspider_evaluation.json`。完整 Baseline 尚未运行。
+> **当前有效入口**：数据与评价准备已集中更新，见 [当前数据与评价约定](experiments/cspider_reference_quality/README.md)。正式训练候选为 5233 条，验证集仍为 1034 条，来源一致 EX 子集为 703 条。下文旧版 8594 条训练数据及早期评分属于过程记录；正式实验使用 `cspider_reference_checked` 和 `configs/cspider_evaluation.json`。完整验证集 Baseline 已完成，最新结果见 `experiments/cspider/base_model/validation/README.md`。
 
-面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成 CSpider 获取、完整性核查和首版数据转换；尚未运行正式项目的模型 Baseline 或 SFT，不宣称效果提升。
+面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成数据准备、评价流程和完整验证集原模型 Baseline；尚未正式 SFT，不宣称微调效果提升。
 
 ## 数据版本与来源
 
@@ -70,7 +70,7 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 
 实现位于 `evaluation/evaluate_sql.py`，用法、比较规则及局限见 [评价说明](evaluation/README.md)。已通过 21 项边界测试，以及验证集 1034 条参考 SQL 自检；结果见 `experiments/sql_evaluation_validation.json`。这些是评价器验证，不是模型效果。
 
-输出本项目固定协议的 EX、可执行率及固定 Spider 实现的结构 EM。项目 EX 严格比较列顺序，不宣称与官方 EX 或 Test Suite Accuracy 相同；Spider EM 默认忽略条件值和 DISTINCT，不能单独证明答案正确。模型 Baseline 和正式 SFT 尚未开展。
+输出本项目固定协议的 EX、可执行率及固定 Spider 实现的结构 EM。项目 EX 严格比较列顺序，不宣称与官方 EX 或 Test Suite Accuracy 相同；Spider EM 默认忽略条件值和 DISTINCT，不能单独证明答案正确。完整验证集 Baseline 已完成，正式 SFT 尚未开展。
 
 ## 原模型五题试跑
 
@@ -79,3 +79,7 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 本次发现上游 EM 解析器不支持部分合法别名写法，以及一条参考 SQL 使用中文常量“法国”而数据库存储 `France`。需要先明确这些问题的评价处理策略，再运行全量 Baseline。未改写原始标签，未开展正式 SFT 或测试集评价。
 
 别名兼容层已完成：同一批五题的原始 EM 保持 40%，新增规范化 EM 为 100%，EX 保持 80%。参考与预测使用相同的保守规范化规则，原始 SQL 和原始指标不覆盖。记录见 `experiments/base_dev_alias_evaluation.json`；中文常量与数据库不一致的问题待处理。
+
+## 完整验证集 Baseline
+
+原始 Qwen 已完成全部 1034 条验证样本：可执行率 97.10%，全量原始 EX 64.31%，来源一致子集 EX 67.00%（471/703，覆盖率 67.99%）。原始 EM 14.31%、别名规范化 EM 38.78%；后者仍有314条解析失败，不能只看 EM 判断模型能力。详细结果见 [Baseline 记录](experiments/cspider/base_model/validation/README.md)。尚未正式 SFT，也未运行最终测试集。
