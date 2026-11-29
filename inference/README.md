@@ -29,3 +29,7 @@ cd /home/SFT_project/SchemaTune-Qwen
 不带 `--limit` 时处理全部输入，后续正式 Baseline 将使用相同提示词与生成设置，并保存到独立目录。当前只完成五题试跑，不自动开展全量实验。
 
 首轮 `base_dev_smoke_v1` 曾触发 Transformers 的模型默认采样覆盖，已标记 `valid_for_baseline=false`，不用于结果对比。修正版通过 `use_model_defaults=False` 并显式传入 `do_sample=False` 固定贪心生成；正式采用 v2。
+
+## 批量推理
+
+现有脚本支持配置 `batch_size`（缺省1），使用左侧padding；统一按padding后的输入宽度截取回答，按每条EOS截去生成padding。OOM时自动减半重试并记录actual_batch_sizes和batch_size_changes。当前两模型均用batch16完成完整验证集，未降档。每题generation_seconds是本批耗时的均分估计，真实整轮耗时看run_config.json。正式结果入口见 `experiments/cspider/base_vs_sft/validation/README.md`。

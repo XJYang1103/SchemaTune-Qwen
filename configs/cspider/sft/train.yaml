@@ -12,7 +12,7 @@ lora_alpha: 16
 lora_dropout: 0.0
 
 dataset_dir: /data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training
-dataset: cspider_reference_checked
+dataset: cspider_reference_checked  # info文件里面的注册表里注册过的数据库
 eval_dataset: cspider_validation_checked
 template: qwen3_nothink
 cutoff_len: 3072

@@ -129,3 +129,12 @@ assistant：训练时的参考 SQL / 推理时的模型输出
 - 本轮规范化 EM 仍有 312 条预测解析失败、2 条参考解析失败，需要将评分器限制与真实结构错误分开记录。
 
 完整记录：`experiments/cspider/base_model/validation/README.md`；逐题结果：`/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation/metrics/details.jsonl`。
+
+## 首轮正式SFT的修复与退步
+
+- 修复 `cspider_dev_00018`：原模型额外引入concert表与2023年，SFT正确使用stadium.average排序。
+- 退步 `cspider_dev_00009`：SFT漏掉DISTINCT，原模型正确，微调后出现重复结果。
+- 结果列顺序 `cspider_dev_00011`：SFT交换country和count的输出顺序，当前严格协议判不匹配；不是语法错误。
+- 不只看EM：规范化EM升至61.51%，但全量EX基本不变且执行错误从30增至77；模型风格更贴近参考不等于整体执行更好。
+
+来源一致子集修复85题、退步76题，仅净增9题。后续分析应同时看正负案例。

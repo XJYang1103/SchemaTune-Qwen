@@ -9,6 +9,6 @@
   "flash_attn": "disabled",
   "lora_rank": 8,
   "lora_target": "all",
-  "evidence": "experiments/cspider/batch_size_profile/summary.json",
+  "evidence": "environment/training_memory_profile.json",
   "note": "batch2为实测显存建议，累积8为有效batch16的起始候选，尚未正式训练。"
 }

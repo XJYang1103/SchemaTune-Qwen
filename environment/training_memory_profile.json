@@ -1,0 +1,87 @@
+{
+  "purpose": "保留正式训练资源配置依据；中间模型、重复数据与试跑日志已按用户要求清理",
+  "gpu": "V100 32GB",
+  "physical_gpu_index": 1,
+  "model": "Qwen3-4B-Instruct-2507",
+  "conditions": {
+    "actual_sequence_tokens": 3010,
+    "cutoff_len": 3072,
+    "fp16": true,
+    "lora_rank": 8,
+    "lora_target": "all",
+    "gradient_checkpointing": true,
+    "flash_attn": "disabled",
+    "gradient_accumulation_steps": 1
+  },
+  "recommended_training_micro_batch": 2,
+  "max_tested_with_default_allocator": 2,
+  "max_tested_with_expandable_segments": 3,
+  "trials": [
+    {
+      "batch_size": 1,
+      "requested_steps": 3,
+      "completed_steps": 3,
+      "status": "passed",
+      "peak_allocated_gib": 14.608,
+      "peak_reserved_gib": 16.559,
+      "training_seconds": 14.811
+    },
+    {
+      "batch_size": 2,
+      "requested_steps": 3,
+      "completed_steps": 3,
+      "status": "passed",
+      "peak_allocated_gib": 20.796,
+      "peak_reserved_gib": 25.311,
+      "training_seconds": 28.348
+    },
+    {
+      "batch_size": 2,
+      "requested_steps": 10,
+      "completed_steps": 10,
+      "status": "passed",
+      "peak_allocated_gib": 20.796,
+      "peak_reserved_gib": 25.311,
+      "training_seconds": 93.209
+    },
+    {
+      "batch_size": 3,
+      "requested_steps": 3,
+      "completed_steps": 0,
+      "status": "oom",
+      "peak_allocated_gib": 26.852,
+      "peak_reserved_gib": 30.234,
+      "training_seconds": 5.239
+    },
+    {
+      "batch_size": 4,
+      "requested_steps": 3,
+      "completed_steps": 0,
+      "status": "oom",
+      "peak_allocated_gib": 29.773,
+      "peak_reserved_gib": 30.977,
+      "training_seconds": 6.42
+    },
+    {
+      "batch_size": 3,
+      "requested_steps": 10,
+      "completed_steps": 10,
+      "status": "passed",
+      "allocator_config": "expandable_segments:True",
+      "peak_allocated_gib": 26.983,
+      "peak_reserved_gib": 29.943,
+      "training_seconds": 137.74
+    },
+    {
+      "batch_size": 4,
+      "requested_steps": 3,
+      "completed_steps": 0,
+      "status": "oom",
+      "allocator_config": "expandable_segments:True",
+      "peak_allocated_gib": 29.772,
+      "peak_reserved_gib": 30.33,
+      "training_seconds": 6.444
+    }
+  ],
+  "note": "batch2和优化分配器的batch3各通过10次更新，batch4均OOM；这是当前条件下的短时稳定测量。"
+}

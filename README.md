@@ -1,5 +1,7 @@
 # SchemaTune-Qwen
 
+> **最新前后对照**：首轮SFT已完成验证集评价。来源一致子集EX 67.00%→68.28%，全量EX 64.31%→64.22%，可执行率97.10%→92.55%。整体收益有限并存在退步，详见 [完整对比](experiments/cspider/base_vs_sft/validation/README.md)。两模型均采用batch16完整推理；旧的未完成单题SFT结果不使用。
+
 > **当前有效入口**：数据与评价准备已集中更新，见 [当前数据与评价约定](experiments/cspider_reference_quality/README.md)。正式训练候选为 5233 条，验证集仍为 1034 条，来源一致 EX 子集为 703 条。下文旧版 8594 条训练数据及早期评分属于过程记录；正式实验使用 `cspider_reference_checked` 和 `configs/cspider_evaluation.json`。完整验证集 Baseline 已完成，最新结果见 `experiments/cspider/base_model/validation/README.md`。
 
 面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成数据准备、评价流程和完整验证集原模型 Baseline；尚未正式 SFT，不宣称微调效果提升。
@@ -98,4 +100,4 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 
 ## 长样本训练显存验收
 
-3010-token长样本下，默认分配器batch2连续10步通过；启用expandable_segments后batch3通过10步；batch4均OOM。正式训练推荐每卡batch2、梯度累积8（有效batch16）。详见 [显存实验](experiments/cspider/batch_size_profile/README.md)。正式全量SFT尚未启动。
+3010-token长样本下，默认分配器batch2连续10步通过；启用expandable_segments后batch3通过10步；batch4均OOM。正式训练推荐每卡batch2、梯度累积8（有效batch16）。实测摘要见 [训练显存记录](environment/training_memory_profile.json)；batch压力测试中间产物已清理。

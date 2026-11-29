@@ -1,5 +1,5 @@
 {
-  "status": "launched",
+  "status": "completed",
   "pid": 3761739,
   "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft/train.yaml",
   "config_sha256": "555138eb209cb88a79b97d78640f735bbad65f3722e8d15b9576be8bc073c728",
@@ -15,5 +15,22 @@
   "starting_adapter": null,
   "output_dir": "/data/SchemaTune-Qwen/outputs/cspider/sft/adapter",
   "log": "/data/SchemaTune-Qwen/outputs/cspider/sft/logs/training.log",
-  "note": "仅表示进程已启动，等待实际更新日志确认。完成后仍需全验证集生成式EX评价。"
+  "note": "仅表示进程已启动，等待实际更新日志确认。完成后仍需全验证集生成式EX评价。",
+  "steps": 984,
+  "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft/adapter/checkpoint-328",
+  "best_validation_loss": 0.2215864211320877,
+  "epoch_validation_loss": [
+    {
+      "epoch": 1.0,
+      "loss": 0.2215864211320877
+    },
+    {
+      "epoch": 2.0,
+      "loss": 0.257621705532074
+    },
+    {
+      "epoch": 3.0,
+      "loss": 0.2898687422275543
+    }
+  ]
 }

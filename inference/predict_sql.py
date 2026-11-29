@@ -1,4 +1,4 @@
-"""使用本地 Qwen 基座或指定 LoRA Adapter 逐条生成 SQL，不向模型提供参考答案。"""
+"""统一的模型推理脚本：让原模型或加载 Adapter 的模型回答一批题，生成 SQL，保存给评价程序打分。"""
 
 import argparse
 import hashlib
@@ -49,6 +49,7 @@ def main():
     set_seed(config["seed"])
     print(f"物理 GPU {config['gpu_index']}：{torch.cuda.get_device_name(0)}；样本数 {len(selected)}", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(config["model_path"], local_files_only=True)
+    tokenizer.padding_side = "left"
     started = time.perf_counter()
     model = AutoModelForCausalLM.from_pretrained(
         config["model_path"],
@@ -95,38 +96,64 @@ def main():
     }
     (args.output_dir / "run_config.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     generation_started = time.perf_counter()
+    batch_size = int(config.get("batch_size", 1))
+    if batch_size < 1:
+        raise ValueError("batch_size 必须大于0")
+    metadata["requested_batch_size"] = batch_size
+    metadata["actual_batch_sizes"] = []
+    metadata["batch_size_changes"] = []
+    index = 0
     with (args.output_dir / "predictions.jsonl").open("w", encoding="utf-8") as stream:
-        
-        for index, row in enumerate(selected, 1):
-            messages = build_messages(row)
-            inputs = tokenizer.apply_chat_template(
-                messages, tokenize=True, add_generation_prompt=True,
-                return_dict=True, return_tensors="pt",
-            ).to(model.device)
-            input_length = inputs["input_ids"].shape[1]
+        while index < len(selected):
+            batch = selected[index:index + batch_size]
+            texts = [tokenizer.apply_chat_template(build_messages(row), tokenize=False, add_generation_prompt=True) for row in batch]
+            inputs = tokenizer(texts, padding=True, add_special_tokens=False, return_tensors="pt").to(model.device)
+            input_width = inputs["input_ids"].shape[1]
             sample_started = time.perf_counter()
-            with torch.inference_mode():
-                # 禁止 Transformers 用模型默认采样设置覆盖贪心配置。
-                generated = model.generate(
-                    **inputs, generation_config=generation_config,
-                    use_model_defaults=config["use_model_defaults"],
-                    do_sample=config["do_sample"],
-                )
-            # 因果语言模型的输出包含原输入，只解码新生成的部分。
-            new_ids = generated[0, input_length:]
-            prediction = tokenizer.decode(new_ids, skip_special_tokens=True).strip()
+            generated = None
+            try:
+                with torch.inference_mode():
+                    generated = model.generate(
+                        **inputs, generation_config=generation_config,
+                        use_model_defaults=config["use_model_defaults"],
+                        do_sample=config["do_sample"],
+                    )
+            except torch.cuda.OutOfMemoryError:
+                if batch_size == 1:
+                    raise
+                metadata["batch_size_changes"].append({"after_samples": index, "from": batch_size, "to": max(1, batch_size // 2), "reason": "oom"})
+                batch_size = max(1, batch_size // 2)
+            if generated is None:
+                # 异常栈退出后释放临时张量，再降低batch重试，未完成的题不会写出。
+                import gc
+                del inputs
+                gc.collect()
+                torch.cuda.empty_cache()
+                print(f"显存不足，降低推理batch到{batch_size}重试", flush=True)
+                continue
+            elapsed = time.perf_counter() - sample_started
+            metadata["actual_batch_sizes"].append(len(batch))
             eos = generation_config.eos_token_id
             eos_ids = eos if isinstance(eos, list) else [eos]
-            ended = len(new_ids) > 0 and int(new_ids[-1]) in eos_ids
-            result = {
-                "id": row["id"], "db_id": row["db_id"], "prediction": prediction,
-                "input_tokens": input_length, "generated_tokens": len(new_ids),
-                "finish_reason": "eos" if ended else "length",
-                "generation_seconds": round(time.perf_counter() - sample_started, 3),
-            }
-            stream.write(json.dumps(result, ensure_ascii=False) + "\n")
+            for offset, row in enumerate(batch):
+                # 左侧padding后统一从输入矩阵宽度切出答案，不能按单题有效长度切。
+                tokens = generated[offset, input_width:].tolist()
+                eos_position = next((i for i, token in enumerate(tokens) if token in eos_ids), None)
+                if eos_position is not None:
+                    tokens = tokens[:eos_position + 1]
+                prediction = tokenizer.decode(tokens, skip_special_tokens=True).strip()
+                result = {
+                    "id": row["id"], "db_id": row["db_id"], "prediction": prediction,
+                    "input_tokens": int(inputs["attention_mask"][offset].sum()), "generated_tokens": len(tokens),
+                    "finish_reason": "eos" if eos_position is not None else "length",
+                    "batch_size_actual": len(batch), "batch_generation_seconds": round(elapsed, 3),
+                    "generation_seconds": round(elapsed / len(batch), 3),
+                }
+                stream.write(json.dumps(result, ensure_ascii=False) + "\n")
             stream.flush()
-            print(f"[{index}/{len(selected)}] {row['id']}：{prediction}", flush=True)
+            index += len(batch)
+            print(f"已生成 {index}/{len(selected)}，batch={len(batch)}", flush=True)
+            del inputs, generated
     metadata["generation_seconds"] = round(time.perf_counter() - generation_started, 3)
     metadata["peak_gpu_memory_gib"] = round(torch.cuda.max_memory_allocated() / 1024**3, 3)
     metadata["completed"] = True
