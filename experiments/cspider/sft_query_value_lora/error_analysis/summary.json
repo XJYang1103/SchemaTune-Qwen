@@ -1,0 +1,83 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 66,
+      "regression_categories": {
+        "real_column_renamed": 5,
+        "other_executable_mismatch_requires_review": 36,
+        "complex_query_requires_review": 10,
+        "output_column_order_only": 4,
+        "existing_column_wrong_qualifier_or_scope": 9,
+        "dropped_distinct_only": 1,
+        "other_execution_error": 1
+      },
+      "regression_databases": {
+        "pets_1": 6,
+        "car_1": 3,
+        "flight_2": 3,
+        "employee_hire_evaluation": 2,
+        "cre_Doc_Template_Mgt": 7,
+        "course_teach": 1,
+        "museum_visit": 1,
+        "wta_1": 2,
+        "battle_death": 1,
+        "student_transcripts_tracking": 13,
+        "tvshow": 6,
+        "poker_player": 1,
+        "voter_1": 2,
+        "world_1": 7,
+        "orchestra": 2,
+        "network_1": 2,
+        "dog_kennels": 7
+      },
+      "new_execution_errors": 23,
+      "new_error_categories": {
+        "real_column_renamed": 5,
+        "existing_column_wrong_qualifier_or_scope": 15,
+        "ambiguous_column": 2,
+        "other_execution_error": 1
+      },
+      "execution_errors_fixed": 40
+    },
+    "reference_checked": {
+      "regressions": 45,
+      "regression_categories": {
+        "real_column_renamed": 5,
+        "other_executable_mismatch_requires_review": 29,
+        "complex_query_requires_review": 2,
+        "output_column_order_only": 4,
+        "existing_column_wrong_qualifier_or_scope": 3,
+        "dropped_distinct_only": 1,
+        "other_execution_error": 1
+      },
+      "regression_databases": {
+        "pets_1": 6,
+        "car_1": 1,
+        "flight_2": 2,
+        "employee_hire_evaluation": 2,
+        "cre_Doc_Template_Mgt": 5,
+        "course_teach": 1,
+        "museum_visit": 1,
+        "wta_1": 2,
+        "student_transcripts_tracking": 9,
+        "poker_player": 1,
+        "voter_1": 1,
+        "world_1": 4,
+        "orchestra": 2,
+        "network_1": 1,
+        "dog_kennels": 7
+      },
+      "new_execution_errors": 13,
+      "new_error_categories": {
+        "real_column_renamed": 5,
+        "ambiguous_column": 2,
+        "existing_column_wrong_qualifier_or_scope": 5,
+        "other_execution_error": 1
+      },
+      "execution_errors_fixed": 28
+    }
+  },
+  "baseline": "first_sft",
+  "data_details_file": "/data/SchemaTune-Qwen/evaluations/cspider/sft_query_value_lora/error_analysis/details.jsonl"
+}

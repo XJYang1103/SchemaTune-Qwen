@@ -1,0 +1,83 @@
+{
+  "status": "training_completed",
+  "pid": 3811506,
+  "gpu_index": 0,
+  "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_lower_learning_rate/train.yaml",
+  "config_sha256": "1685092666a0e840ecef1d45953fcf11c77c85deb41f3d3280539ce07e4a639f",
+  "changed_factor": "learning_rate",
+  "config_differences": {
+    "learning_rate": {
+      "baseline": 0.0001,
+      "candidate": 5e-05
+    },
+    "output_dir": {
+      "baseline": "/data/SchemaTune-Qwen/outputs/cspider/sft/adapter",
+      "candidate": "/data/SchemaTune-Qwen/outputs/cspider/sft_lower_learning_rate/adapter"
+    }
+  },
+  "hypothesis": "较小的参数更新可能减轻跨Schema能力退步，改善验证表现；尚未证实。",
+  "common": {
+    "training_samples": 5233,
+    "validation_loss_samples": 703,
+    "epochs": 3,
+    "micro_batch": 2,
+    "gradient_accumulation": 8,
+    "effective_batch": 16,
+    "cutoff_len": 3072,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "fp16": true,
+    "bf16": false,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "model_selection": "lowest_validation_loss_at_epoch_end",
+    "inference_batch": 16,
+    "evaluation_timeout_seconds": 10,
+    "generation_validation_size": 1034,
+    "reliable_execution_subset_size": 703,
+    "test_set_used": false
+  },
+  "output_directory": "/data/SchemaTune-Qwen/outputs/cspider/sft_lower_learning_rate/adapter",
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_lower_learning_rate/logs/training.log",
+  "starting_adapter": null,
+  "note": "训练已完成，推理使用最低验证Loss对应的checkpoint。",
+  "last_observed_step": 984,
+  "total_steps": 984,
+  "trainable_parameters": 16515072,
+  "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_lower_learning_rate/adapter/checkpoint-328",
+  "best_eval_loss": 0.22736747562885284,
+  "train_results": {
+    "epoch": 3.0,
+    "total_flos": 2.2146232268771328e+17,
+    "train_loss": 0.17668583549983133,
+    "train_runtime": 12499.3854,
+    "train_samples_per_second": 1.256,
+    "train_steps_per_second": 0.079
+  },
+  "epoch_evaluations": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.22736747562885284,
+      "eval_runtime": 141.5777,
+      "eval_samples_per_second": 4.965,
+      "eval_steps_per_second": 4.965,
+      "step": 328
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.24835821986198425,
+      "eval_runtime": 141.514,
+      "eval_samples_per_second": 4.968,
+      "eval_steps_per_second": 4.968,
+      "step": 656
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 0.2723933160305023,
+      "eval_runtime": 141.5568,
+      "eval_samples_per_second": 4.966,
+      "eval_steps_per_second": 4.966,
+      "step": 984
+    }
+  ]
+}

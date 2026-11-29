@@ -276,7 +276,7 @@ def main():
     parser.add_argument("--predictions", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--run-kind", choices=["model_evaluation", "reference_self_check", "fixture_smoke"], default="model_evaluation")
-    parser.add_argument("--timeout", type=float, default=3.0)
+    parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--max-rows", type=int, default=100000)
     parser.add_argument("--max-result-bytes", type=int, default=16777216)
     args = parser.parse_args()

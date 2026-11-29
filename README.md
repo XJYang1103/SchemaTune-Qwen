@@ -1,10 +1,14 @@
 # SchemaTune-Qwen
 
-> **最新前后对照**：首轮SFT已完成验证集评价。来源一致子集EX 67.00%→68.28%，全量EX 64.31%→64.22%，可执行率97.10%→92.55%。整体收益有限并存在退步，详见 [完整对比](experiments/cspider/base_vs_sft/validation/README.md)。两模型均采用batch16完整推理；旧的未完成单题SFT结果不使用。
+> **当前进展**：两组消融训练及统一评价均已完成。学习率减半组来源一致EX **69.70%（490/703）**、全量EX **66.15%（684/1034）**，为当前最高；但可执行率92.75%仍低于原模型。仅Q/V组来源一致EX68.85%、可执行率94.20%。详见 [消融结果与限制](experiments/cspider/training_ablations/README.md)。
+
+> **评分校正与错误分析**：旧评分含参考SQL超时，双方统一10秒重评后，来源一致EX为67.00%→68.99%，全量EX为64.31%→64.70%；真实子集退步71题。可执行率仍下降。当前以 [错误分析](experiments/cspider/error_analysis/README.md) 和最新summary为准。两组消融评价已完成，详见文首结果。
+
+> **最新前后对照**：首轮SFT已完成验证集评价。来源一致子集EX 67.00%→68.99%，全量EX 64.31%→64.70%，可执行率97.10%→92.55%。整体收益有限并存在退步，详见 [完整对比](experiments/cspider/base_vs_sft/validation/README.md)。两模型均采用batch16完整推理；旧的未完成单题SFT结果不使用。
 
 > **当前有效入口**：数据与评价准备已集中更新，见 [当前数据与评价约定](experiments/cspider_reference_quality/README.md)。正式训练候选为 5233 条，验证集仍为 1034 条，来源一致 EX 子集为 703 条。下文旧版 8594 条训练数据及早期评分属于过程记录；正式实验使用 `cspider_reference_checked` 和 `configs/cspider_evaluation.json`。完整验证集 Baseline 已完成，最新结果见 `experiments/cspider/base_model/validation/README.md`。
 
-面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成数据准备、评价流程和完整验证集原模型 Baseline；尚未正式 SFT，不宣称微调效果提升。
+面向跨数据库中文 Text-to-SQL 的 Qwen 适配与优化。当前已完成数据准备、原模型 Baseline、首轮正式 SFT 与两组消融训练；首轮微调收益有限，消融评价已完成，单种子增益和剩余问题均按实记录。
 
 ## 数据版本与来源
 
@@ -64,7 +68,7 @@ cd /home/SFT_project/SchemaTune-Qwen
 
 ## 接下来的验收
 
-SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下一步锁定模型推理配置，运行原模型在验证集上的 Baseline。开发中使用验证集；最终方案确定后统一运行测试集。默认使用 GPU 1、FP16，运行前检查资源。
+SQL 评价脚本已完成并通过正反例及验证集参考答案自检；原模型Baseline、正式SFT及两组消融均已完成验证集评价。开发中使用验证集；最终方案确定后统一运行测试集。默认使用 GPU 1、FP16，运行前检查资源。
 
 训练最大长度待显存试跑后确定；长度报告使用模型原生 Chat Template，正式训练前还须核对 LLaMA Factory 模板。任何截断、额外筛选或 Schema 简化都应单独记为数据版本或实验。
 
@@ -72,7 +76,7 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 
 实现位于 `evaluation/evaluate_sql.py`，用法、比较规则及局限见 [评价说明](evaluation/README.md)。已通过 21 项边界测试，以及验证集 1034 条参考 SQL 自检；结果见 `experiments/sql_evaluation_validation.json`。这些是评价器验证，不是模型效果。
 
-输出本项目固定协议的 EX、可执行率及固定 Spider 实现的结构 EM。项目 EX 严格比较列顺序，不宣称与官方 EX 或 Test Suite Accuracy 相同；Spider EM 默认忽略条件值和 DISTINCT，不能单独证明答案正确。完整验证集 Baseline 已完成，正式 SFT 尚未开展。
+输出本项目固定协议的 EX、可执行率及固定 Spider 实现的结构 EM。项目 EX 严格比较列顺序，不宣称与官方 EX 或 Test Suite Accuracy 相同；Spider EM 默认忽略条件值和 DISTINCT，不能单独证明答案正确。完整验证集 Baseline、首轮正式 SFT 和两组消融训练均已完成；消融最佳检查点评价已完成。
 
 ## 原模型五题试跑
 
@@ -84,11 +88,11 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 
 ## 完整验证集 Baseline
 
-原始 Qwen 已完成全部 1034 条验证样本：可执行率 97.10%，全量原始 EX 64.31%，来源一致子集 EX 67.00%（471/703，覆盖率 67.99%）。原始 EM 14.31%、别名规范化 EM 38.78%；后者仍有314条解析失败，不能只看 EM 判断模型能力。详细结果见 [Baseline 记录](experiments/cspider/base_model/validation/README.md)。尚未正式 SFT，也未运行最终测试集。
+原始 Qwen 已完成全部 1034 条验证样本：可执行率 97.10%，全量原始 EX 64.31%，来源一致子集 EX 67.00%（471/703，覆盖率 67.99%）。原始 EM 14.31%、别名规范化 EM 38.78%；后者仍有314条解析失败，不能只看 EM 判断模型能力。详细结果见 [Baseline 记录](experiments/cspider/base_model/validation/README.md)。正式 SFT 及消融已完成；最终测试集未使用。
 
 ## 当前训练长度
 
-已按实际 `qwen3_nothink` 训练模板统计最新 5233 条训练数据：最大 3010 token，48 条超过 2048；当前确定 `cutoff_len=3072`。验证集最大 932。详见 [长度统计](experiments/cspider/sequence_lengths/README.md)。本步未启动训练，小样本过拟合和训练显存测试仍待完成。
+已按实际 `qwen3_nothink` 训练模板统计最新 5233 条训练数据：最大 3010 token，48 条超过 2048；当前确定 `cutoff_len=3072`。验证集最大 932。详见 [长度统计](experiments/cspider/sequence_lengths/README.md)。小样本过拟合和训练显存测试后续均已完成，以下为阶段记录。
 
 ## 小样本过拟合准备
 
@@ -96,7 +100,7 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 
 ## 小样本过拟合验收完成
 
-固定16题训练20轮、80次更新后，EX由原模型12/16变为Adapter16/16，原始EM为16/16，Loss明显下降。仅证明训练链路与训练题记忆有效，不代表验证集提升。详情见 [验收结果](experiments/cspider/overfit/README.md)。下一阶段为长样本训练显存与batch测试，正式全量SFT尚未开展。
+固定16题训练20轮、80次更新后，EX由原模型12/16变为Adapter16/16，原始EM为16/16，Loss明显下降。仅证明训练链路与训练题记忆有效，不代表验证集提升。详情见 [验收结果](experiments/cspider/overfit/README.md)。长样本显存测试及正式全量SFT后续均已完成，当前进展见文首。
 
 ## 长样本训练显存验收
 

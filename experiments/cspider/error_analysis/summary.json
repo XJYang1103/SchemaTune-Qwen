@@ -1,0 +1,118 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 110,
+      "regression_categories": {
+        "dropped_distinct_only": 1,
+        "output_column_order_only": 9,
+        "other_executable_mismatch_requires_review": 55,
+        "existing_column_wrong_qualifier_or_scope": 22,
+        "real_column_renamed": 11,
+        "complex_query_requires_review": 11,
+        "added_distinct_only": 1
+      },
+      "regression_databases": {
+        "concert_singer": 5,
+        "pets_1": 12,
+        "car_1": 14,
+        "flight_2": 7,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 9,
+        "course_teach": 6,
+        "museum_visit": 2,
+        "wta_1": 6,
+        "battle_death": 3,
+        "student_transcripts_tracking": 7,
+        "tvshow": 5,
+        "poker_player": 2,
+        "voter_1": 2,
+        "world_1": 10,
+        "network_1": 10,
+        "dog_kennels": 8,
+        "singer": 1
+      },
+      "new_execution_errors": 70,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 44,
+        "real_column_renamed": 19,
+        "column_not_in_schema": 5,
+        "table_not_in_schema": 1,
+        "other_execution_error": 1
+      },
+      "execution_errors_fixed": 23
+    },
+    "reference_checked": {
+      "regressions": 71,
+      "regression_categories": {
+        "dropped_distinct_only": 1,
+        "output_column_order_only": 9,
+        "other_executable_mismatch_requires_review": 28,
+        "real_column_renamed": 8,
+        "existing_column_wrong_qualifier_or_scope": 18,
+        "complex_query_requires_review": 6,
+        "added_distinct_only": 1
+      },
+      "regression_databases": {
+        "concert_singer": 4,
+        "pets_1": 8,
+        "car_1": 11,
+        "flight_2": 4,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 6,
+        "course_teach": 4,
+        "museum_visit": 2,
+        "wta_1": 4,
+        "battle_death": 1,
+        "student_transcripts_tracking": 3,
+        "tvshow": 1,
+        "poker_player": 2,
+        "voter_1": 1,
+        "world_1": 3,
+        "network_1": 10,
+        "dog_kennels": 6
+      },
+      "new_execution_errors": 49,
+      "new_error_categories": {
+        "real_column_renamed": 9,
+        "existing_column_wrong_qualifier_or_scope": 34,
+        "column_not_in_schema": 5,
+        "other_execution_error": 1
+      },
+      "execution_errors_fixed": 6
+    }
+  },
+  "comparison": {
+    "executable_rate": {
+      "baseline": 0.9709864603481625,
+      "candidate": 0.925531914893617,
+      "change_percentage_points": -4.545454545454552
+    },
+    "execution_accuracy": {
+      "baseline": 0.6431334622823984,
+      "candidate": 0.6470019342359767,
+      "change_percentage_points": 0.3868471953578312
+    },
+    "spider_em": {
+      "baseline": 0.14313346228239845,
+      "candidate": 0.6150870406189555,
+      "change_percentage_points": 47.195357833655706
+    },
+    "spider_em_normalized": {
+      "baseline": 0.38781431334622823,
+      "candidate": 0.6150870406189555,
+      "change_percentage_points": 22.727272727272723
+    },
+    "reliable_subset_execution_accuracy": {
+      "baseline": 0.6699857752489331,
+      "candidate": 0.689900426742532,
+      "total": 703,
+      "coverage": 0.6798839458413927,
+      "baseline_correct": 471,
+      "candidate_correct": 485,
+      "change_percentage_points": 1.9914651493598945
+    }
+  },
+  "scoring_correction": "统一SQL超时10秒顺序重评；原SFT的6条参考超时消失，其中5条原本被误记EX=0。保留原3秒结果，当前以本报告为准。",
+  "details_file": "/data/SchemaTune-Qwen/evaluations/cspider/base_vs_sft/error_analysis/details.jsonl"
+}

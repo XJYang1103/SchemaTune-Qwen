@@ -20,7 +20,7 @@
 - NULL 保留；字符串精确匹配；数字使用 Python 精确相等判断，不加浮点容差或四舍五入。整数与数值相等的浮点数可相等。
 - 不替换预测值、不移除 DISTINCT、不做人工 SQL 纠正。仅去除包住整个回答的 Markdown SQL 代码围栏和首尾空白，记录是否处理；夹杂解释的回答不猜测截取。
 - 非 UTF-8 文本使用 `surrogateescape` 无损读取，TEXT 与 BLOB 保持不同类型。
-- 默认每条 SQL 3 秒、最多 100000 行、结果内容最多 16 MiB。每对 SQL 另有进程硬超时，结果超限记失败。
+- 默认每条 SQL 10 秒、最多 100000 行、结果内容最多 16 MiB。每对 SQL 另有进程硬超时，结果超限记失败。
 - 原始数据库只读打开，拒绝多语句、写入、ATTACH、PRAGMA 和扩展加载。SQLGlot 无法解析的查询计失败，因此可执行率是本评价器接受的可执行查询比例，不等同于覆盖全部 SQLite 方言的语法合法率。
 
 本项目 EX **不是 Spider 官方 EX，也不是多数据库 Test Suite Accuracy**。项目 EX 严格比较列顺序；单个数据库可能产生偶然相同的空结果或边界结果，无法证明语义等价。排序值并列时，位置比较可能对等价查询不利。不同浮点运算写法也可能出现精度差异。比较模型时必须使用同一版本和规则，不与不同协议的榜单数值直接比较。
@@ -84,3 +84,5 @@ cd /home/SFT_project/SchemaTune-Qwen/evaluation
 ## 当前参考质量协议（v3）
 
 默认读取 `cspider_reference_checked/<split>/reference.jsonl`，沿用原始 EX 与两种 EM，新增 `reliable_execution_subset` 独立记录来源一致子集的 total、coverage、execution_accuracy；不缩小全量指标分母。规则和当前有效命令见 `experiments/cspider_reference_quality/README.md`。旧版自检分数仅对应当时记录的代码版本，不代表完整 Baseline。
+
+当前默认SQL执行超时已改为10秒：旧3秒结果出现参考SQL偶发超时，双方按统一10秒顺序重新评分，原始分数保留；当前结果见 `experiments/cspider/error_analysis/README.md`。

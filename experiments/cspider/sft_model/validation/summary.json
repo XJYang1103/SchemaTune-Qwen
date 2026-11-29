@@ -1,10 +1,10 @@
 {
   "total": 1034,
   "executable_count": 957,
-  "execution_match_count": 664,
+  "execution_match_count": 669,
   "em_count": 636,
   "executable_rate": 0.925531914893617,
-  "execution_accuracy": 0.6421663442940039,
+  "execution_accuracy": 0.6470019342359767,
   "spider_em": 0.6150870406189555,
   "spider_em_normalized": 0.6150870406189555,
   "em_normalized_status_counts": {
@@ -18,8 +18,7 @@
     "error": 77
   },
   "gold_status_counts": {
-    "ok": 1028,
-    "timeout": 6
+    "ok": 1034
   },
   "em_status_counts": {
     "ok": 950,
@@ -28,8 +27,8 @@
   "reliable_execution_subset": {
     "total": 703,
     "coverage": 0.6798839458413927,
-    "execution_match_count": 480,
-    "execution_accuracy": 0.6827880512091038,
+    "execution_match_count": 485,
+    "execution_accuracy": 0.689900426742532,
     "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
   },
   "reference_quality_counts": {
@@ -47,7 +46,7 @@
   "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/sft_model/validation_batch16/predictions.jsonl",
   "predictions_sha256": "da47c553941f8101f0899de0e91df463e98f4ddc9f20d2f56eabd9d90b8b8020",
   "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
-  "timeout_seconds": 3.0,
+  "timeout_seconds": 10.0,
   "evaluator_sha256": "e43816b7e935d3ffa9b9248886cfe11147740c6669e0ee2c2b3a7befa300fb4f",
   "database_sha256": {
     "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
@@ -114,5 +113,7 @@
   "generation_seconds": 389.767,
   "peak_gpu_memory_gib": 12.654,
   "batch_size": 16,
-  "comparison_report": "experiments/cspider/base_vs_sft/validation/summary.json"
+  "comparison_report": "experiments/cspider/base_vs_sft/validation/summary.json",
+  "current_metrics_directory": "/data/SchemaTune-Qwen/evaluations/cspider/sft_model/validation_batch16/metrics_timeout10",
+  "correction_note": "统一SQL超时10秒顺序重评；原SFT的6条参考超时消失，其中5条原本被误记EX=0。保留原3秒结果，当前以本报告为准。"
 }

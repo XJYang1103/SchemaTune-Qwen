@@ -23,5 +23,7 @@
   "training_cutoff_recommendation": 3072,
   "inference_settings_file": "configs/base_inference.json",
   "output_directory_pattern": "/data/SchemaTune-Qwen/evaluations/cspider/<model>/validation/",
-  "training_length_report": "experiments/cspider/sequence_lengths/summary.json"
+  "training_length_report": "experiments/cspider/sequence_lengths/summary.json",
+  "sql_timeout_seconds": 10,
+  "timeout_note": "曾在3秒评分中出现6条参考SQL超时；两个模型统一10秒顺序重评后全部参考执行正常，旧评分保留。"
 }
