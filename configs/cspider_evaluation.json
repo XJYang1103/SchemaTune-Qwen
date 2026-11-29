@@ -20,7 +20,8 @@
     "system": "instruction",
     "user": "input"
   },
-  "training_cutoff_recommendation": 4096,
+  "training_cutoff_recommendation": 3072,
   "inference_settings_file": "configs/base_inference.json",
-  "output_directory_pattern": "/data/SchemaTune-Qwen/evaluations/cspider/<model>/validation/"
+  "output_directory_pattern": "/data/SchemaTune-Qwen/evaluations/cspider/<model>/validation/",
+  "training_length_report": "experiments/cspider/sequence_lengths/summary.json"
 }

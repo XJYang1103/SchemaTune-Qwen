@@ -1,0 +1,13 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/overfit/reference.jsonl",
+  "gpu_index": 1,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "run_kind": "overfit_training_check",
+  "adapter_path": "/data/SchemaTune-Qwen/outputs/cspider/overfit/adapter"
+}

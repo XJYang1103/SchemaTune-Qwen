@@ -28,6 +28,8 @@
 
 ## 文件命名
 
+- 文件和子目录命名必须便于用户直接辨认：结合路径应能知道数据集、实验阶段、模型类型及用途；不要让用户依靠聊天记录才能理解名称。代码优先用明确的动作与对象命名，报告用清楚的实验目录组织。
+- 通用文件名 train.yaml、inference.json、summary.json、details.jsonl 仅放在用途明确的目录下；避免新增类似 base_dev_smoke_v2 的多缩写拼接名称。介绍新文件时说明完整路径和作用。
 - 以后新增文件统一使用英文命名；允许使用常见缩写，但结合文件名和所在目录，应能直接看出用途或所用数据集，避免堆叠含糊缩写。
 - 不同实验、数据集或处理阶段中，承担同一功能的文件使用相同文件名；通过上级目录区分模型、数据集、划分和实验版本，不为同一种文件随意换名。
 - 例如 cspider/base_model/validation/predictions.jsonl 和 cspider/sft_model/validation/predictions.jsonl 都保存预测；对应评分统一放在各自的 metrics/summary.json 和 metrics/details.jsonl。

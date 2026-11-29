@@ -1,0 +1,14 @@
+{
+  "gpu_index": 1,
+  "cutoff_len": 3072,
+  "per_device_train_batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "fp16": true,
+  "bf16": false,
+  "gradient_checkpointing": true,
+  "flash_attn": "disabled",
+  "lora_rank": 8,
+  "lora_target": "all",
+  "evidence": "experiments/cspider/batch_size_profile/summary.json",
+  "note": "batch2为实测显存建议，累积8为有效batch16的起始候选，尚未正式训练。"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "launched",
+  "pid": 3761739,
+  "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft/train.yaml",
+  "config_sha256": "555138eb209cb88a79b97d78640f735bbad65f3722e8d15b9576be8bc073c728",
+  "training_samples": 5233,
+  "validation_loss_samples": 703,
+  "gpu_index": 1,
+  "epochs": 3,
+  "micro_batch": 2,
+  "gradient_accumulation": 8,
+  "effective_batch": 16,
+  "learning_rate": 0.0001,
+  "model_selection": "lowest_validation_loss_at_epoch_end",
+  "starting_adapter": null,
+  "output_dir": "/data/SchemaTune-Qwen/outputs/cspider/sft/adapter",
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/sft/logs/training.log",
+  "note": "仅表示进程已启动，等待实际更新日志确认。完成后仍需全验证集生成式EX评价。"
+}

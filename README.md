@@ -55,7 +55,7 @@
 cd /home/SFT_project/SchemaTune-Qwen
 /home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/fetch_cspider.py --data-root /data/SchemaTune-Qwen
 /home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/prepare_cspider.py --data-root /data/SchemaTune-Qwen --report-dir experiments
-/home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/inspect_lengths.py --data-root /data/SchemaTune-Qwen --model-path /data/qwen-project/models/Qwen3-4B-Instruct-2507 --report-dir experiments
+/home/xiejinyang/miniforge3/envs/llamafactory/bin/python preprocessing/inspect_lengths.py --data-root /data/SchemaTune-Qwen --model-path /data/qwen-project/models/Qwen3-4B-Instruct-2507 --report-dir experiments/cspider/sequence_lengths
 ```
 
 下载脚本校验固定 SHA256；已有正确文件不会重复下载。预处理脚本检查解压路径、压缩包 CRC、原始文件是否被改动、字段完整性、Schema 和数据库覆盖、划分交集、完全重复项及参考 SQL 执行状态。执行时间字段随运行变化；处理后的训练及评价文件内容应保持一致。
@@ -83,3 +83,19 @@ SQL 评价脚本已完成并通过正反例及验证集参考答案自检。下�
 ## 完整验证集 Baseline
 
 原始 Qwen 已完成全部 1034 条验证样本：可执行率 97.10%，全量原始 EX 64.31%，来源一致子集 EX 67.00%（471/703，覆盖率 67.99%）。原始 EM 14.31%、别名规范化 EM 38.78%；后者仍有314条解析失败，不能只看 EM 判断模型能力。详细结果见 [Baseline 记录](experiments/cspider/base_model/validation/README.md)。尚未正式 SFT，也未运行最终测试集。
+
+## 当前训练长度
+
+已按实际 `qwen3_nothink` 训练模板统计最新 5233 条训练数据：最大 3010 token，48 条超过 2048；当前确定 `cutoff_len=3072`。验证集最大 932。详见 [长度统计](experiments/cspider/sequence_lengths/README.md)。本步未启动训练，小样本过拟合和训练显存测试仍待完成。
+
+## 小样本过拟合准备
+
+已固定16道训练题（14个数据库、最长890 token），并创建 `configs/cspider/overfit/train.yaml`。现已在GPU1完成训练与Adapter加载验收；详见 [过拟合验收说明](experiments/cspider/overfit/README.md)。训练计划为单卡batch1、梯度累积4、20epochs，共80次更新。
+
+## 小样本过拟合验收完成
+
+固定16题训练20轮、80次更新后，EX由原模型12/16变为Adapter16/16，原始EM为16/16，Loss明显下降。仅证明训练链路与训练题记忆有效，不代表验证集提升。详情见 [验收结果](experiments/cspider/overfit/README.md)。下一阶段为长样本训练显存与batch测试，正式全量SFT尚未开展。
+
+## 长样本训练显存验收
+
+3010-token长样本下，默认分配器batch2连续10步通过；启用expandable_segments后batch3通过10步；batch4均OOM。正式训练推荐每卡batch2、梯度累积8（有效batch16）。详见 [显存实验](experiments/cspider/batch_size_profile/README.md)。正式全量SFT尚未启动。

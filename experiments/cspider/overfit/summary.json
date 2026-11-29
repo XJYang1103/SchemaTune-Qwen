@@ -1,0 +1,139 @@
+{
+  "status": "overfit_acceptance_passed",
+  "training_started": true,
+  "sample_manifest": {
+    "purpose": "仅用于训练链路和记忆能力验收，不代表泛化效果",
+    "seed": 42,
+    "source_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+    "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+    "samples": 16,
+    "databases": 14,
+    "query_groups": {
+      "simple": 8,
+      "complex": 8
+    },
+    "maximum_tokens": 890,
+    "samples_manifest": [
+      {
+        "id": "cspider_train_02621",
+        "db_id": "inn_1",
+        "total_tokens": 222
+      },
+      {
+        "id": "cspider_train_03070",
+        "db_id": "loan_1",
+        "total_tokens": 274
+      },
+      {
+        "id": "cspider_train_05049",
+        "db_id": "soccer_2",
+        "total_tokens": 223
+      },
+      {
+        "id": "cspider_train_08404",
+        "db_id": "academic",
+        "total_tokens": 736
+      },
+      {
+        "id": "cspider_train_03376",
+        "db_id": "sports_competition",
+        "total_tokens": 378
+      },
+      {
+        "id": "cspider_train_06316",
+        "db_id": "e_government",
+        "total_tokens": 768
+      },
+      {
+        "id": "cspider_train_04357",
+        "db_id": "tracking_grants_for_research",
+        "total_tokens": 741
+      },
+      {
+        "id": "cspider_train_00152",
+        "db_id": "bike_1",
+        "total_tokens": 513
+      },
+      {
+        "id": "cspider_train_06094",
+        "db_id": "customers_and_addresses",
+        "total_tokens": 485
+      },
+      {
+        "id": "cspider_train_02258",
+        "db_id": "machine_repair",
+        "total_tokens": 327
+      },
+      {
+        "id": "cspider_train_04775",
+        "db_id": "department_store",
+        "total_tokens": 890
+      },
+      {
+        "id": "cspider_train_06432",
+        "db_id": "cre_Docs_and_Epenses",
+        "total_tokens": 411
+      },
+      {
+        "id": "cspider_train_03027",
+        "db_id": "loan_1",
+        "total_tokens": 252
+      },
+      {
+        "id": "cspider_train_00126",
+        "db_id": "bike_1",
+        "total_tokens": 477
+      },
+      {
+        "id": "cspider_train_05882",
+        "db_id": "tracking_share_transactions",
+        "total_tokens": 444
+      },
+      {
+        "id": "cspider_train_01550",
+        "db_id": "customers_and_invoices",
+        "total_tokens": 763
+      }
+    ]
+  },
+  "planned_training": {
+    "epochs": 20,
+    "micro_batch": 1,
+    "gradient_accumulation": 4,
+    "effective_batch": 4,
+    "optimizer_updates": 80,
+    "cutoff_len": 3072
+  },
+  "acceptance": "观察首尾Loss、有效梯度与Adapter文件；同16题对比原模型和Adapter输出，不作为验证集提升结论。",
+  "scope": "样本最长890 token；通过本练习不代表3010 token长样本显存验收通过。",
+  "training_completed": true,
+  "optimizer_updates_completed": 80,
+  "epochs_completed": 20,
+  "train_runtime_seconds": 220.2925,
+  "first_logged_loss": 2.3407,
+  "last_logged_loss": 0.0,
+  "loss_note": "末步loss=0.0为日志四舍五入结果，不代表数学上严格为零；train_loss=0.2017为本轮全程平均，不是最终一步Loss。",
+  "metrics_on_same_training_samples": {
+    "base_model": {
+      "total": 16,
+      "executable_rate": 1.0,
+      "execution_accuracy": 0.75,
+      "spider_em": 0.25,
+      "spider_em_normalized": 0.375
+    },
+    "lora_model": {
+      "total": 16,
+      "executable_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "spider_em": 1.0,
+      "spider_em_normalized": 1.0
+    }
+  },
+  "adapter_raw_sql_exact_matches": 16,
+  "adapter_path": "/data/SchemaTune-Qwen/outputs/cspider/overfit/adapter",
+  "loss_figure": "/data/SchemaTune-Qwen/outputs/cspider/overfit/adapter/training_loss.png",
+  "inference_order_note": "按用户要求直接开始训练；随后以未修改的原始权重和新Adapter分别推理同16题。",
+  "generalization_evaluated": false,
+  "long_sequence_memory_test_completed": false,
+  "next_step": "使用接近3010 token的训练样本测试训练显存，尝试每卡batch1、2、4，再确定正式训练配置。"
+}

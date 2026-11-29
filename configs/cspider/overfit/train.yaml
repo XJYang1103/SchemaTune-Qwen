@@ -1,0 +1,44 @@
+# 本配置只做固定16题过拟合验收，不用于报告泛化效果。
+model_name_or_path: /data/qwen-project/models/Qwen3-4B-Instruct-2507
+trust_remote_code: false
+flash_attn: disabled
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+
+dataset_dir: /data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/overfit
+dataset: cspider_overfit
+template: qwen3_nothink
+cutoff_len: 3072
+train_on_prompt: false
+packing: false
+preprocessing_num_workers: 1
+dataloader_num_workers: 0
+overwrite_cache: true
+
+# 单卡有效 batch = 1 × 4 = 4；16题每轮4次更新，20轮共80次更新。
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 20.0
+learning_rate: 2.0e-4
+lr_scheduler_type: constant
+warmup_ratio: 0.0
+max_grad_norm: 1.0
+fp16: true
+bf16: false
+gradient_checkpointing: true
+optim: adamw_torch
+seed: 42
+
+output_dir: /data/SchemaTune-Qwen/outputs/cspider/overfit/adapter
+logging_steps: 1
+save_strategy: "no"
+save_only_model: false
+plot_loss: true
+overwrite_output_dir: false
+report_to: none

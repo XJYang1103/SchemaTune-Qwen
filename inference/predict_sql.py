@@ -1,4 +1,4 @@
-"""使用本地原始 Qwen 逐条生成 SQL，不加载 Adapter，不向模型提供参考答案。"""
+"""使用本地 Qwen 基座或指定 LoRA Adapter 逐条生成 SQL，不向模型提供参考答案。"""
 
 import argparse
 import hashlib
@@ -7,6 +7,10 @@ import os
 from pathlib import Path
 import time
 
+
+import torch
+import transformers
+from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig, set_seed
 
 def build_messages(row):
     # 仅使用任务要求和问题输入，不读取 output 字段。
@@ -28,6 +32,7 @@ def main():
     # 必须在导入 torch 前指定物理 GPU；进程内 cuda:0 对应这里的 GPU 1。
     os.environ["CUDA_VISIBLE_DEVICES"] = str(config["gpu_index"])
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
     import torch
     import transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig, set_seed
@@ -53,6 +58,11 @@ def main():
         attn_implementation=config["attn_implementation"],
         local_files_only=True,
     )
+    if config.get("adapter_path"):
+        from peft import PeftModel
+        # 基座先以 FP16 加载，再挂载指定 Adapter，复用相同推理流程。
+        model = PeftModel.from_pretrained(model, config["adapter_path"], autocast_adapter_dtype=False)
+        print("已加载 Adapter：", config["adapter_path"], flush=True)
     model.eval()
     print(f"模型加载完成：{time.perf_counter() - started:.1f} 秒；精度 {model.dtype}", flush=True)
     generation_config = GenerationConfig(
@@ -70,7 +80,7 @@ def main():
     model_source_path = Path(config["model_path"]) / "model-source.json"
     metadata = {
         "config": config,
-        "run_kind": "model_smoke" if len(selected) < len(rows) else "base_model_full_split",
+        "run_kind": config.get("run_kind", "model_smoke" if len(selected) < len(rows) else "base_model_full_split"),
         "selection": "first_n" if args.limit else "all",
         "sample_count": len(selected),
         "source_sample_count": len(rows),

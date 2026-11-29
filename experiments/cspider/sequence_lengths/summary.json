@@ -1,0 +1,131 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "template": "qwen3_nothink",
+  "definition": "实际训练模板；system=instruction，user=input，assistant=output；包含角色标记与结束符；完整编码、不截断、不补齐到固定长度。",
+  "splits": {
+    "training": {
+      "samples": 5233,
+      "min": 122,
+      "p50": 373,
+      "p90": 828,
+      "p95": 1132,
+      "p99": 1560,
+      "max": 3010,
+      "over_cutoff": {
+        "1024": 343,
+        "2048": 48,
+        "3072": 0,
+        "4096": 0
+      },
+      "prompt_max": 2944,
+      "response_max": 149,
+      "longest_samples": [
+        {
+          "split": "training",
+          "id": "cspider_train_03662",
+          "db_id": "baseball_1",
+          "prompt_tokens": 2937,
+          "response_tokens": 73,
+          "total_tokens": 3010
+        },
+        {
+          "split": "training",
+          "id": "cspider_train_03661",
+          "db_id": "baseball_1",
+          "prompt_tokens": 2936,
+          "response_tokens": 73,
+          "total_tokens": 3009
+        },
+        {
+          "split": "training",
+          "id": "cspider_train_03636",
+          "db_id": "baseball_1",
+          "prompt_tokens": 2940,
+          "response_tokens": 60,
+          "total_tokens": 3000
+        },
+        {
+          "split": "training",
+          "id": "cspider_train_03641",
+          "db_id": "baseball_1",
+          "prompt_tokens": 2933,
+          "response_tokens": 66,
+          "total_tokens": 2999
+        },
+        {
+          "split": "training",
+          "id": "cspider_train_03642",
+          "db_id": "baseball_1",
+          "prompt_tokens": 2931,
+          "response_tokens": 66,
+          "total_tokens": 2997
+        }
+      ],
+      "source_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+      "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082"
+    },
+    "validation": {
+      "samples": 1034,
+      "min": 171,
+      "p50": 325,
+      "p90": 676,
+      "p95": 841,
+      "p99": 905,
+      "max": 932,
+      "over_cutoff": {
+        "1024": 0,
+        "2048": 0,
+        "3072": 0,
+        "4096": 0
+      },
+      "prompt_max": 846,
+      "response_max": 129,
+      "longest_samples": [
+        {
+          "split": "validation",
+          "id": "cspider_dev_00576",
+          "db_id": "student_transcripts_tracking",
+          "prompt_tokens": 833,
+          "response_tokens": 99,
+          "total_tokens": 932
+        },
+        {
+          "split": "validation",
+          "id": "cspider_dev_00575",
+          "db_id": "student_transcripts_tracking",
+          "prompt_tokens": 831,
+          "response_tokens": 99,
+          "total_tokens": 930
+        },
+        {
+          "split": "validation",
+          "id": "cspider_dev_00541",
+          "db_id": "student_transcripts_tracking",
+          "prompt_tokens": 843,
+          "response_tokens": 75,
+          "total_tokens": 918
+        },
+        {
+          "split": "validation",
+          "id": "cspider_dev_00535",
+          "db_id": "student_transcripts_tracking",
+          "prompt_tokens": 837,
+          "response_tokens": 79,
+          "total_tokens": 916
+        },
+        {
+          "split": "validation",
+          "id": "cspider_dev_00583",
+          "db_id": "student_transcripts_tracking",
+          "prompt_tokens": 846,
+          "response_tokens": 69,
+          "total_tokens": 915
+        }
+      ],
+      "source_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "source_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60"
+    }
+  },
+  "recommended_cutoff_len": 3072,
+  "note": "cutoff_len 约束完整输入加答案，不等于 max_new_tokens；动态 padding 不会把每条短样本都补到 cutoff_len。当前仅统计，尚未开展训练或显存测试。"
+}
