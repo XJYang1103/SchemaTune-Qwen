@@ -1,0 +1,52 @@
+# Schema忠实性实验：保持问题和SQL不变，从原始Qwen重新训练。
+model_name_or_path: /data/qwen-project/models/Qwen3-4B-Instruct-2507
+trust_remote_code: false
+flash_attn: disabled
+stage: sft
+do_train: true
+do_eval: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+
+dataset_dir: /data/SchemaTune-Qwen/datasets/processed/sft_qualified_schema/training
+dataset: cspider_training  # info文件里面的注册表里注册过的数据库
+eval_dataset: cspider_validation
+template: qwen3_nothink
+cutoff_len: 4096
+train_on_prompt: false
+packing: false
+preprocessing_num_workers: 1
+dataloader_num_workers: 0
+overwrite_cache: true
+
+# 单卡有效batch为2×8=16；验证仅计算Loss，避免缓存大词表logits。
+per_device_train_batch_size: 2  # batch_size
+gradient_accumulation_steps: 8
+per_device_eval_batch_size: 1  # 单卡
+prediction_loss_only: true
+num_train_epochs: 3.0  # 3轮
+learning_rate: 5.0e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+max_grad_norm: 1.0
+fp16: true
+bf16: false
+gradient_checkpointing: true
+optim: adamw_torch
+seed: 42
+
+output_dir: /data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/adapter
+logging_steps: 10
+eval_strategy: epoch
+save_strategy: epoch
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+save_total_limit: 2
+save_only_model: false
+plot_loss: true
+overwrite_output_dir: false
+report_to: none

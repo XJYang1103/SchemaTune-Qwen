@@ -1,0 +1,67 @@
+{
+  "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/sft_qualified_schema/validation/base_model",
+  "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/sft_qualified_schema/validation/candidate",
+  "conditions_match": true,
+  "metrics_directory_name": "metrics_timeout10",
+  "runtime_gpu_placement": {
+    "baseline": 1,
+    "candidate": 1,
+    "gpu_name": "Tesla V100-PCIE-32GB"
+  },
+  "metrics": {
+    "executable_rate": {
+      "baseline": 0.9574468085106383,
+      "candidate": 0.9390715667311412,
+      "change_percentage_points": -1.837524177949712
+    },
+    "execution_accuracy": {
+      "baseline": 0.6373307543520309,
+      "candidate": 0.6470019342359767,
+      "change_percentage_points": 0.9671179883945835
+    },
+    "spider_em": {
+      "baseline": 0.04932301740812379,
+      "candidate": 0.5967117988394585,
+      "change_percentage_points": 54.73887814313346
+    },
+    "spider_em_normalized": {
+      "baseline": 0.21083172147001933,
+      "candidate": 0.5967117988394585,
+      "change_percentage_points": 38.588007736943915
+    },
+    "reliable_subset_execution_accuracy": {
+      "baseline": 0.662873399715505,
+      "candidate": 0.6799431009957326,
+      "total": 703,
+      "coverage": 0.6798839458413927,
+      "baseline_correct": 466,
+      "candidate_correct": 478,
+      "change_percentage_points": 1.7069701280227667
+    }
+  },
+  "full_set_changes": {
+    "both_correct": 549,
+    "both_wrong": 255,
+    "fixed": 120,
+    "regressed": 110
+  },
+  "reliable_subset_changes": {
+    "both_correct": 392,
+    "fixed": 86,
+    "regressed": 74,
+    "both_wrong": 151
+  },
+  "parser_status": {
+    "baseline": {
+      "ok": 476,
+      "prediction_parse_error": 555,
+      "gold_parse_error": 2,
+      "invalid_single_query": 1
+    },
+    "candidate": {
+      "ok": 952,
+      "prediction_parse_error": 80,
+      "gold_parse_error": 2
+    }
+  }
+}

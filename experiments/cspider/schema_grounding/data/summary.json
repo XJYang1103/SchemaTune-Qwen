@@ -1,0 +1,133 @@
+{
+  "source_files": {
+    "training": {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+      "sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082"
+    },
+    "validation": {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60"
+    }
+  },
+  "schemas_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+  "template": "qwen3_nothink",
+  "cutoff_len": 4096,
+  "test_set_read": false,
+  "training_validation_database_overlap": [],
+  "grounding_rules": " 表名、列名必须逐字使用Schema中的原始标识符，不得自行改写拼写、增删下划线或虚构字段；每个字段须属于对应表或别名。多表查询优先依据给定外键选择连接条件，并核对中间连接表。",
+  "definition": "实际LF模板完整输入+答案长度；只改输入，训练与验证ID、SQL和质量标记不变；不读取测试集。",
+  "experiments": {
+    "sft_schema_rules": {
+      "experiment": "sft_schema_rules",
+      "representation": "original",
+      "splits": {
+        "training": {
+          "samples": 5233,
+          "min": 183,
+          "p50": 434,
+          "p90": 889,
+          "p95": 1193,
+          "p99": 1621,
+          "max": 3071,
+          "over_cutoff": {
+            "1024": 391,
+            "2048": 48,
+            "3072": 0,
+            "4096": 0
+          }
+        },
+        "validation": {
+          "samples": 1034,
+          "min": 232,
+          "p50": 386,
+          "p90": 737,
+          "p95": 902,
+          "p99": 966,
+          "max": 993,
+          "over_cutoff": {
+            "1024": 0,
+            "2048": 0,
+            "3072": 0,
+            "4096": 0
+          }
+        }
+      },
+      "files_sha256": {
+        "training/dataset_info.json": "fc718e20535be4d5e1412d53eb4aff447864f91aeeac8371826e5e1b67d6ca24",
+        "training/reference.jsonl": "45cce86eea4fb3dbc3470f35f259848119ab94a3f3a03914cc91216e877a2353",
+        "training/train_alpaca.json": "7ed5086532eb57e53eb788cd7d2cab72003199468308da20f19c5d9ab365b87b",
+        "validation/eval_alpaca.json": "7bd54d7afae72dddae4e7ce0cd3e8cd1bfb2bb07af5f6b020a935cf47f6bfc33",
+        "validation/reference.jsonl": "74b3d9e74af41f51edd65bb0f044121b3ea4a6a7f10f0964aa3914349e2dffc0",
+        "validation/reliable_reference.jsonl": "00002a08b2a0e28e1f58928e14b988ccbbc3d99cc10dd2f82b688c3d8c95731f"
+      },
+      "source_files": {
+        "training": {
+          "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+          "sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082"
+        },
+        "validation": {
+          "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+          "sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60"
+        }
+      },
+      "question_sql_and_quality_unchanged": true,
+      "test_set_read": false
+    },
+    "sft_qualified_schema": {
+      "experiment": "sft_qualified_schema",
+      "representation": "qualified",
+      "splits": {
+        "training": {
+          "samples": 5233,
+          "min": 180,
+          "p50": 431,
+          "p90": 863,
+          "p95": 1148,
+          "p99": 1604,
+          "max": 3645,
+          "over_cutoff": {
+            "1024": 388,
+            "2048": 48,
+            "3072": 48,
+            "4096": 0
+          }
+        },
+        "validation": {
+          "samples": 1034,
+          "min": 228,
+          "p50": 390,
+          "p90": 734,
+          "p95": 900,
+          "p99": 964,
+          "max": 991,
+          "over_cutoff": {
+            "1024": 0,
+            "2048": 0,
+            "3072": 0,
+            "4096": 0
+          }
+        }
+      },
+      "files_sha256": {
+        "training/dataset_info.json": "a23384e102317b84c2c643419f7e1665215a6c9f2ca916bb2083947f2f45a1f5",
+        "training/reference.jsonl": "28727585f9638e01f7ef7985937b6bcc3f9e17d3aa5c15525f24f17442b88338",
+        "training/train_alpaca.json": "39b3f216f4bc70993eb48872be291d99ce3693f1d418638d1eb97db0d6c8b07f",
+        "validation/eval_alpaca.json": "2caa28d3af74cd7a3a4c8319f27b304bb6c4f16428093dad9195e72ccf745c79",
+        "validation/reference.jsonl": "bff882e89d5f83e40e042a63d39faff2f952becdf494380812358928f537653f",
+        "validation/reliable_reference.jsonl": "736ff6dc59e277dd1fb1eab57ff2e6a3c3e8f17229512036420956056c6bc1cf"
+      },
+      "source_files": {
+        "training": {
+          "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+          "sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082"
+        },
+        "validation": {
+          "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+          "sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60"
+        }
+      },
+      "question_sql_and_quality_unchanged": true,
+      "test_set_read": false
+    }
+  }
+}

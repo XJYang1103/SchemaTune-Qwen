@@ -1,0 +1,22 @@
+{
+  "baseline": "sft_lower_learning_rate/checkpoint-328",
+  "source": "/data/SchemaTune-Qwen/evaluations/cspider/sft_lower_learning_rate/validation_batch16/metrics_timeout10/details.jsonl",
+  "source_sha256": "ecdfd004b02fb8901166f412ada4761b249f410f13744852be560d86713e9aef",
+  "non_executable_count": 75,
+  "execution_error_categories": {
+    "existing_column_wrong_qualifier_or_scope": 40,
+    "real_column_renamed": 20,
+    "table_not_in_schema": 7,
+    "column_not_in_schema": 2,
+    "other_execution_error": 6
+  },
+  "executable_but_wrong_count": 275,
+  "conservative_executable_mismatch_categories": {
+    "other_executable_mismatch_requires_review": 188,
+    "dropped_distinct_only": 2,
+    "output_column_order_only": 13,
+    "complex_query_requires_review": 71,
+    "added_distinct_only": 1
+  },
+  "limits": "字段归属类别为Schema词表规则归类，不是所有语义原因的证明；可执行SQL中的复杂错误仍需人工分析。验证案例不加入训练。"
+}

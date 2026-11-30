@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "results": [
+    {
+      "experiment": "sft_qualified_schema",
+      "model": "candidate",
+      "execution_accuracy": 0.6470019342359767,
+      "executable_rate": 0.9390715667311412,
+      "spider_em": 0.5967117988394585,
+      "spider_em_normalized": 0.5967117988394585,
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 478,
+        "execution_accuracy": 0.6799431009957326,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "data_directory": "/data/SchemaTune-Qwen/evaluations/cspider/sft_qualified_schema/validation/candidate"
+    },
+    {
+      "experiment": "sft_qualified_schema",
+      "model": "previous_model",
+      "execution_accuracy": 0.6441005802707931,
+      "executable_rate": 0.9177949709864603,
+      "spider_em": 0.5754352030947776,
+      "spider_em_normalized": 0.5735009671179884,
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 482,
+        "execution_accuracy": 0.6856330014224751,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "data_directory": "/data/SchemaTune-Qwen/evaluations/cspider/sft_qualified_schema/validation/previous_model"
+    },
+    {
+      "experiment": "sft_qualified_schema",
+      "model": "base_model",
+      "execution_accuracy": 0.6373307543520309,
+      "executable_rate": 0.9574468085106383,
+      "spider_em": 0.04932301740812379,
+      "spider_em_normalized": 0.21083172147001933,
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 466,
+        "execution_accuracy": 0.662873399715505,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "data_directory": "/data/SchemaTune-Qwen/evaluations/cspider/sft_qualified_schema/validation/base_model"
+    }
+  ]
+}

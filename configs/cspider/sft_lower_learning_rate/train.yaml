@@ -28,7 +28,7 @@ gradient_accumulation_steps: 8
 per_device_eval_batch_size: 1  # 单卡
 prediction_loss_only: true
 num_train_epochs: 3.0  # 3轮
-learning_rate: 5.0e-5
+learning_rate: 5.0e-5   # 学习率减半
 lr_scheduler_type: cosine
 warmup_ratio: 0.03
 max_grad_norm: 1.0

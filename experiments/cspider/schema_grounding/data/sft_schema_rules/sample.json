@@ -1,0 +1,64 @@
+{
+  "training": {
+    "id": "cspider_train_00000",
+    "before": {
+      "id": "cspider_train_00000",
+      "db_id": "department_management",
+      "instruction": "根据给定的数据库 Schema 回答中文问题，生成一条 SQLite 查询。只输出 SQL，不要解释，也不要使用 Markdown 代码块。",
+      "input": "数据库 Schema：\nTABLE \"department\" (\n  \"Department_ID\" number [PRIMARY KEY],\n  \"Name\" text,\n  \"Creation\" text,\n  \"Ranking\" number,\n  \"Budget_in_Billions\" number,\n  \"Num_Employees\" number\n)\n\nTABLE \"head\" (\n  \"head_ID\" number [PRIMARY KEY],\n  \"name\" text,\n  \"born_state\" text,\n  \"age\" number\n)\n\nTABLE \"management\" (\n  \"department_ID\" number [PRIMARY KEY],\n  \"head_ID\" number,\n  \"temporary_acting\" text\n)\n\nFOREIGN KEY \"management\".\"head_ID\" -> \"head\".\"head_ID\"\n\nFOREIGN KEY \"management\".\"department_ID\" -> \"department\".\"Department_ID\"\n\n问题：\n部门中有多少人年龄大于56岁？",
+      "output": "SELECT count(*) FROM head WHERE age  >  56",
+      "reference_execution": "ok",
+      "reference_quality": {
+        "execution_eligible": true,
+        "reason": "source_sql_consistent",
+        "source_index": 0,
+        "source_file": "train_spider.json"
+      }
+    },
+    "after": {
+      "id": "cspider_train_00000",
+      "db_id": "department_management",
+      "instruction": "根据给定的数据库 Schema 回答中文问题，生成一条 SQLite 查询。只输出 SQL，不要解释，也不要使用 Markdown 代码块。 表名、列名必须逐字使用Schema中的原始标识符，不得自行改写拼写、增删下划线或虚构字段；每个字段须属于对应表或别名。多表查询优先依据给定外键选择连接条件，并核对中间连接表。",
+      "input": "数据库 Schema：\nTABLE \"department\" (\n  \"Department_ID\" number [PRIMARY KEY],\n  \"Name\" text,\n  \"Creation\" text,\n  \"Ranking\" number,\n  \"Budget_in_Billions\" number,\n  \"Num_Employees\" number\n)\n\nTABLE \"head\" (\n  \"head_ID\" number [PRIMARY KEY],\n  \"name\" text,\n  \"born_state\" text,\n  \"age\" number\n)\n\nTABLE \"management\" (\n  \"department_ID\" number [PRIMARY KEY],\n  \"head_ID\" number,\n  \"temporary_acting\" text\n)\n\nFOREIGN KEY \"management\".\"head_ID\" -> \"head\".\"head_ID\"\n\nFOREIGN KEY \"management\".\"department_ID\" -> \"department\".\"Department_ID\"\n\n问题：\n部门中有多少人年龄大于56岁？",
+      "output": "SELECT count(*) FROM head WHERE age  >  56",
+      "reference_execution": "ok",
+      "reference_quality": {
+        "execution_eligible": true,
+        "reason": "source_sql_consistent",
+        "source_index": 0,
+        "source_file": "train_spider.json"
+      }
+    }
+  },
+  "validation": {
+    "id": "cspider_dev_00000",
+    "before": {
+      "id": "cspider_dev_00000",
+      "db_id": "concert_singer",
+      "instruction": "根据给定的数据库 Schema 回答中文问题，生成一条 SQLite 查询。只输出 SQL，不要解释，也不要使用 Markdown 代码块。",
+      "input": "数据库 Schema：\nTABLE \"stadium\" (\n  \"Stadium_ID\" number [PRIMARY KEY],\n  \"Location\" text,\n  \"Name\" text,\n  \"Capacity\" number,\n  \"Highest\" number,\n  \"Lowest\" number,\n  \"Average\" number\n)\n\nTABLE \"singer\" (\n  \"Singer_ID\" number [PRIMARY KEY],\n  \"Name\" text,\n  \"Country\" text,\n  \"Song_Name\" text,\n  \"Song_release_year\" text,\n  \"Age\" number,\n  \"Is_male\" others\n)\n\nTABLE \"concert\" (\n  \"concert_ID\" number [PRIMARY KEY],\n  \"concert_Name\" text,\n  \"Theme\" text,\n  \"Stadium_ID\" text,\n  \"Year\" text\n)\n\nTABLE \"singer_in_concert\" (\n  \"concert_ID\" number [PRIMARY KEY],\n  \"Singer_ID\" text\n)\n\nFOREIGN KEY \"concert\".\"Stadium_ID\" -> \"stadium\".\"Stadium_ID\"\n\nFOREIGN KEY \"singer_in_concert\".\"Singer_ID\" -> \"singer\".\"Singer_ID\"\n\nFOREIGN KEY \"singer_in_concert\".\"concert_ID\" -> \"concert\".\"concert_ID\"\n\n问题：\n我们有多少歌手？",
+      "output": "SELECT count(*) FROM singer",
+      "reference_execution": "ok",
+      "reference_quality": {
+        "execution_eligible": true,
+        "reason": "source_sql_consistent",
+        "source_index": 0,
+        "source_file": "dev.json"
+      }
+    },
+    "after": {
+      "id": "cspider_dev_00000",
+      "db_id": "concert_singer",
+      "instruction": "根据给定的数据库 Schema 回答中文问题，生成一条 SQLite 查询。只输出 SQL，不要解释，也不要使用 Markdown 代码块。 表名、列名必须逐字使用Schema中的原始标识符，不得自行改写拼写、增删下划线或虚构字段；每个字段须属于对应表或别名。多表查询优先依据给定外键选择连接条件，并核对中间连接表。",
+      "input": "数据库 Schema：\nTABLE \"stadium\" (\n  \"Stadium_ID\" number [PRIMARY KEY],\n  \"Location\" text,\n  \"Name\" text,\n  \"Capacity\" number,\n  \"Highest\" number,\n  \"Lowest\" number,\n  \"Average\" number\n)\n\nTABLE \"singer\" (\n  \"Singer_ID\" number [PRIMARY KEY],\n  \"Name\" text,\n  \"Country\" text,\n  \"Song_Name\" text,\n  \"Song_release_year\" text,\n  \"Age\" number,\n  \"Is_male\" others\n)\n\nTABLE \"concert\" (\n  \"concert_ID\" number [PRIMARY KEY],\n  \"concert_Name\" text,\n  \"Theme\" text,\n  \"Stadium_ID\" text,\n  \"Year\" text\n)\n\nTABLE \"singer_in_concert\" (\n  \"concert_ID\" number [PRIMARY KEY],\n  \"Singer_ID\" text\n)\n\nFOREIGN KEY \"concert\".\"Stadium_ID\" -> \"stadium\".\"Stadium_ID\"\n\nFOREIGN KEY \"singer_in_concert\".\"Singer_ID\" -> \"singer\".\"Singer_ID\"\n\nFOREIGN KEY \"singer_in_concert\".\"concert_ID\" -> \"concert\".\"concert_ID\"\n\n问题：\n我们有多少歌手？",
+      "output": "SELECT count(*) FROM singer",
+      "reference_execution": "ok",
+      "reference_quality": {
+        "execution_eligible": true,
+        "reason": "source_sql_consistent",
+        "source_index": 0,
+        "source_file": "dev.json"
+      }
+    }
+  }
+}

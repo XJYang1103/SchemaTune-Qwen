@@ -1,0 +1,79 @@
+{
+  "name": "sft_qualified_schema",
+  "gpu_index": 1,
+  "status": "training_completed",
+  "changed_factor": "schema_representation_relative_to_A",
+  "comparison": "vs_A_with_same_grounding_instruction",
+  "hypothesis": "显式table.column和外键等式减少表列归属及连接路径错误",
+  "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/train.yaml",
+  "config_sha256": "c18db6118a37ce9c6eadf7c80039ac8dedb0853d283e8a8c4323e14feda19fd0",
+  "dataset_manifest": "/data/SchemaTune-Qwen/datasets/processed/sft_qualified_schema/manifest.json",
+  "dataset_manifest_sha256": "4b04740f62efd7e91ea7267284e2f3d01d5f3d86cceca5ea1034b2ab1bc4f013",
+  "output_directory": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/adapter",
+  "training_lengths": {
+    "samples": 5233,
+    "min": 180,
+    "p50": 431,
+    "p90": 863,
+    "p95": 1148,
+    "p99": 1604,
+    "max": 3645,
+    "over_cutoff": {
+      "1024": 388,
+      "2048": 48,
+      "3072": 48,
+      "4096": 0
+    }
+  },
+  "baseline_differences": {
+    "instruction": "强化Schema复制、作用域和外键提示",
+    "schema_format": "qualified_columns_and_foreign_key_equalities",
+    "cutoff_len": "3072 -> 4096；旧数据与两组新数据均不截断，改变上限以容纳3645 token，不强制补齐"
+  },
+  "inference_configs": {
+    "candidate": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/inference.json",
+    "previous_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/previous_model/inference.json",
+    "base_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/base_model/inference.json"
+  },
+  "pid": 3822652,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/logs/training.log",
+  "last_observed_step": 984,
+  "total_steps": 984,
+  "trainable_parameters": 16515072,
+  "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/adapter/checkpoint-328",
+  "best_eval_loss": 0.22185997664928436,
+  "epoch_evaluations": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.22185997664928436,
+      "eval_runtime": 155.0377,
+      "eval_samples_per_second": 4.534,
+      "eval_steps_per_second": 4.534,
+      "step": 328
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.23829051852226257,
+      "eval_runtime": 155.042,
+      "eval_samples_per_second": 4.534,
+      "eval_steps_per_second": 4.534,
+      "step": 656
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 0.26874005794525146,
+      "eval_runtime": 154.9999,
+      "eval_samples_per_second": 4.535,
+      "eval_steps_per_second": 4.535,
+      "step": 984
+    }
+  ],
+  "train_results": {
+    "epoch": 3.0,
+    "total_flos": 2.4112166015496192e+17,
+    "train_loss": 0.17893492899895683,
+    "train_runtime": 13712.2978,
+    "train_samples_per_second": 1.145,
+    "train_steps_per_second": 0.072
+  }
+}

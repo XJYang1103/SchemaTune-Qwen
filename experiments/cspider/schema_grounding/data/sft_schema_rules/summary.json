@@ -1,0 +1,56 @@
+{
+  "experiment": "sft_schema_rules",
+  "representation": "original",
+  "splits": {
+    "training": {
+      "samples": 5233,
+      "min": 183,
+      "p50": 434,
+      "p90": 889,
+      "p95": 1193,
+      "p99": 1621,
+      "max": 3071,
+      "over_cutoff": {
+        "1024": 391,
+        "2048": 48,
+        "3072": 0,
+        "4096": 0
+      }
+    },
+    "validation": {
+      "samples": 1034,
+      "min": 232,
+      "p50": 386,
+      "p90": 737,
+      "p95": 902,
+      "p99": 966,
+      "max": 993,
+      "over_cutoff": {
+        "1024": 0,
+        "2048": 0,
+        "3072": 0,
+        "4096": 0
+      }
+    }
+  },
+  "files_sha256": {
+    "training/dataset_info.json": "fc718e20535be4d5e1412d53eb4aff447864f91aeeac8371826e5e1b67d6ca24",
+    "training/reference.jsonl": "45cce86eea4fb3dbc3470f35f259848119ab94a3f3a03914cc91216e877a2353",
+    "training/train_alpaca.json": "7ed5086532eb57e53eb788cd7d2cab72003199468308da20f19c5d9ab365b87b",
+    "validation/eval_alpaca.json": "7bd54d7afae72dddae4e7ce0cd3e8cd1bfb2bb07af5f6b020a935cf47f6bfc33",
+    "validation/reference.jsonl": "74b3d9e74af41f51edd65bb0f044121b3ea4a6a7f10f0964aa3914349e2dffc0",
+    "validation/reliable_reference.jsonl": "00002a08b2a0e28e1f58928e14b988ccbbc3d99cc10dd2f82b688c3d8c95731f"
+  },
+  "source_files": {
+    "training": {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+      "sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082"
+    },
+    "validation": {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60"
+    }
+  },
+  "question_sql_and_quality_unchanged": true,
+  "test_set_read": false
+}

@@ -1,0 +1,236 @@
+{
+  "status": "evaluation_running",
+  "purpose": "先明确Schema复制与字段归属，再比较全限定Schema表示；检验输入设计能否缓解错误。",
+  "baseline_training_config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_lower_learning_rate/train.yaml",
+  "baseline_training_config_sha256": "1685092666a0e840ecef1d45953fcf11c77c85deb41f3d3280539ce07e4a639f",
+  "starting_model": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "starting_adapter": null,
+  "problem_analysis": {
+    "baseline": "sft_lower_learning_rate/checkpoint-328",
+    "source": "/data/SchemaTune-Qwen/evaluations/cspider/sft_lower_learning_rate/validation_batch16/metrics_timeout10/details.jsonl",
+    "source_sha256": "ecdfd004b02fb8901166f412ada4761b249f410f13744852be560d86713e9aef",
+    "non_executable_count": 75,
+    "execution_error_categories": {
+      "existing_column_wrong_qualifier_or_scope": 40,
+      "real_column_renamed": 20,
+      "table_not_in_schema": 7,
+      "column_not_in_schema": 2,
+      "other_execution_error": 6
+    },
+    "executable_but_wrong_count": 275,
+    "conservative_executable_mismatch_categories": {
+      "other_executable_mismatch_requires_review": 188,
+      "dropped_distinct_only": 2,
+      "output_column_order_only": 13,
+      "complex_query_requires_review": 71,
+      "added_distinct_only": 1
+    },
+    "limits": "字段归属类别为Schema词表规则归类，不是所有语义原因的证明；可执行SQL中的复杂错误仍需人工分析。验证案例不加入训练。"
+  },
+  "common": {
+    "training_samples": 5233,
+    "validation_loss_samples": 703,
+    "generation_validation_samples": 1034,
+    "reference_checked_subset": 703,
+    "learning_rate": 5e-05,
+    "lora_target": "all",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "epochs": 3,
+    "micro_batch": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_per_experiment": 16,
+    "seed": 42,
+    "cutoff_len": 4096,
+    "padding": "dynamic",
+    "model_selection": "lowest_validation_loss_at_epoch_end",
+    "test_set_used": false,
+    "cuda_allocator": "expandable_segments:True"
+  },
+  "experiments": [
+    {
+      "name": "sft_schema_rules",
+      "gpu_index": 0,
+      "status": "training_completed",
+      "changed_factor": "system_instruction",
+      "comparison": "vs_previous_best",
+      "hypothesis": "减少标识符改写和不核对归属的连接",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_schema_rules/train.yaml",
+      "config_sha256": "36504c908bc1a62458a03d20de111364b42c60de48b7e7b470aa6e95bd83cbd1",
+      "dataset_manifest": "/data/SchemaTune-Qwen/datasets/processed/sft_schema_rules/manifest.json",
+      "dataset_manifest_sha256": "e8d0fb3439e91c52462b1008afe0329bd6dc6af4548046fa86b460d793a8feae",
+      "output_directory": "/data/SchemaTune-Qwen/outputs/cspider/sft_schema_rules/adapter",
+      "training_lengths": {
+        "samples": 5233,
+        "min": 183,
+        "p50": 434,
+        "p90": 889,
+        "p95": 1193,
+        "p99": 1621,
+        "max": 3071,
+        "over_cutoff": {
+          "1024": 391,
+          "2048": 48,
+          "3072": 0,
+          "4096": 0
+        }
+      },
+      "baseline_differences": {
+        "instruction": "强化Schema复制、作用域和外键提示",
+        "schema_format": "unchanged",
+        "cutoff_len": "3072 -> 4096；旧数据与两组新数据均不截断，改变上限以容纳3645 token，不强制补齐"
+      },
+      "inference_configs": {
+        "candidate": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_schema_rules/inference.json",
+        "previous_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_schema_rules/previous_model/inference.json",
+        "base_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_schema_rules/base_model/inference.json"
+      },
+      "pid": 3822651,
+      "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_schema_rules/logs/training.log",
+      "last_observed_step": 984,
+      "total_steps": 984,
+      "trainable_parameters": 16515072,
+      "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_schema_rules/adapter/checkpoint-328",
+      "best_eval_loss": 0.23166939616203308,
+      "epoch_evaluations": [
+        {
+          "epoch": 1.0,
+          "eval_loss": 0.23166939616203308,
+          "eval_runtime": 154.5407,
+          "eval_samples_per_second": 4.549,
+          "eval_steps_per_second": 4.549,
+          "step": 328
+        },
+        {
+          "epoch": 2.0,
+          "eval_loss": 0.24629515409469604,
+          "eval_runtime": 154.4992,
+          "eval_samples_per_second": 4.55,
+          "eval_steps_per_second": 4.55,
+          "step": 656
+        },
+        {
+          "epoch": 3.0,
+          "eval_loss": 0.2721256613731384,
+          "eval_runtime": 154.4861,
+          "eval_samples_per_second": 4.551,
+          "eval_steps_per_second": 4.551,
+          "step": 984
+        }
+      ],
+      "train_results": {
+        "epoch": 3.0,
+        "total_flos": 2.4242077776764928e+17,
+        "train_loss": 0.17545313288162395,
+        "train_runtime": 13556.0344,
+        "train_samples_per_second": 1.158,
+        "train_steps_per_second": 0.073
+      }
+    },
+    {
+      "name": "sft_qualified_schema",
+      "gpu_index": 1,
+      "status": "training_completed",
+      "changed_factor": "schema_representation_relative_to_A",
+      "comparison": "vs_A_with_same_grounding_instruction",
+      "hypothesis": "显式table.column和外键等式减少表列归属及连接路径错误",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/train.yaml",
+      "config_sha256": "c18db6118a37ce9c6eadf7c80039ac8dedb0853d283e8a8c4323e14feda19fd0",
+      "dataset_manifest": "/data/SchemaTune-Qwen/datasets/processed/sft_qualified_schema/manifest.json",
+      "dataset_manifest_sha256": "4b04740f62efd7e91ea7267284e2f3d01d5f3d86cceca5ea1034b2ab1bc4f013",
+      "output_directory": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/adapter",
+      "training_lengths": {
+        "samples": 5233,
+        "min": 180,
+        "p50": 431,
+        "p90": 863,
+        "p95": 1148,
+        "p99": 1604,
+        "max": 3645,
+        "over_cutoff": {
+          "1024": 388,
+          "2048": 48,
+          "3072": 48,
+          "4096": 0
+        }
+      },
+      "baseline_differences": {
+        "instruction": "强化Schema复制、作用域和外键提示",
+        "schema_format": "qualified_columns_and_foreign_key_equalities",
+        "cutoff_len": "3072 -> 4096；旧数据与两组新数据均不截断，改变上限以容纳3645 token，不强制补齐"
+      },
+      "inference_configs": {
+        "candidate": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/inference.json",
+        "previous_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/previous_model/inference.json",
+        "base_model": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_qualified_schema/base_model/inference.json"
+      },
+      "pid": 3822652,
+      "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/logs/training.log",
+      "last_observed_step": 984,
+      "total_steps": 984,
+      "trainable_parameters": 16515072,
+      "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_qualified_schema/adapter/checkpoint-328",
+      "best_eval_loss": 0.22185997664928436,
+      "epoch_evaluations": [
+        {
+          "epoch": 1.0,
+          "eval_loss": 0.22185997664928436,
+          "eval_runtime": 155.0377,
+          "eval_samples_per_second": 4.534,
+          "eval_steps_per_second": 4.534,
+          "step": 328
+        },
+        {
+          "epoch": 2.0,
+          "eval_loss": 0.23829051852226257,
+          "eval_runtime": 155.042,
+          "eval_samples_per_second": 4.534,
+          "eval_steps_per_second": 4.534,
+          "step": 656
+        },
+        {
+          "epoch": 3.0,
+          "eval_loss": 0.26874005794525146,
+          "eval_runtime": 154.9999,
+          "eval_samples_per_second": 4.535,
+          "eval_steps_per_second": 4.535,
+          "step": 984
+        }
+      ],
+      "train_results": {
+        "epoch": 3.0,
+        "total_flos": 2.4112166015496192e+17,
+        "train_loss": 0.17893492899895683,
+        "train_runtime": 13712.2978,
+        "train_samples_per_second": 1.145,
+        "train_steps_per_second": 0.072
+      }
+    }
+  ],
+  "evaluation_plan": {
+    "generation_batch": 16,
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "sql_timeout_seconds": 10,
+    "metrics": [
+      "full_EX",
+      "reference_consistent_EX",
+      "executable_rate",
+      "raw_EM",
+      "normalized_EM",
+      "fixed_and_regressed"
+    ],
+    "matched_prompt_controls": [
+      "original_base_model",
+      "previous_best_sft_lower_learning_rate/checkpoint-328"
+    ],
+    "interpretation": "同提示比较新旧模型，区分重新训练收益；旧提示69.70%仅作端到端参考。A与B之差用于检验Schema表示，不将所有变化归因于训练算法。",
+    "compare_models_script": "严格比较器用于每组相同提示的模型对照，不跳过输入哈希或参考哈希校验。"
+  },
+  "startup_observation": "两组均已进入参数更新；GPU0约23919MiB、GPU1约27879MiB，两卡利用率100%的启动快照，不代表整轮峰值或稳定性保证。",
+  "evaluation_process": {
+    "pid": 3842113,
+    "log": "/data/SchemaTune-Qwen/evaluations/cspider/schema_grounding/evaluation.log",
+    "report": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/schema_grounding/validation/summary.json"
+  }
+}
