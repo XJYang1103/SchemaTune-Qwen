@@ -1,0 +1,4 @@
+{
+  "status": "failed",
+  "error": "Traceback (most recent call last):\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_audited_replay.py\", line 188, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_audited_replay.py\", line 179, in main\n    lines += [\"\",\"预诊断（仅训练包，不能作泛化成绩）：\"]\n    ^^^^^\nUnboundLocalError: cannot access local variable 'pre' where it is not associated with a value\n"
+}

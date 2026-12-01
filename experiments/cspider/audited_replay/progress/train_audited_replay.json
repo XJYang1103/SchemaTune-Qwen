@@ -1,0 +1,9 @@
+{
+  "phase": "train_audited_replay",
+  "pid": 4009952,
+  "gpu_index": 1,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_audited_replay/logs/training_batch2.log",
+  "status": "completed",
+  "returncode": 0,
+  "elapsed_seconds": 1285.84
+}

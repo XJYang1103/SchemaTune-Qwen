@@ -1,0 +1,58 @@
+{
+  "before_filter": {
+    "WHERE": {
+      "count": 5037,
+      "fraction": 0.585902058857741
+    },
+    "JOIN": {
+      "count": 3795,
+      "fraction": 0.4414330580435035
+    },
+    "GROUP BY": {
+      "count": 1949,
+      "fraction": 0.22670699081074794
+    }
+  },
+  "after_filter": {
+    "WHERE": {
+      "count": 1680,
+      "fraction": 0.32103955665965983
+    },
+    "JOIN": {
+      "count": 1750,
+      "fraction": 0.33441620485381235
+    },
+    "GROUP BY": {
+      "count": 1758,
+      "fraction": 0.3359449646474298
+    }
+  },
+  "diagnostic_sample": {
+    "WHERE": {
+      "count": 376,
+      "fraction": 0.3671875
+    },
+    "JOIN": {
+      "count": 419,
+      "fraction": 0.4091796875
+    },
+    "GROUP BY": {
+      "count": 381,
+      "fraction": 0.3720703125
+    }
+  },
+  "validation": {
+    "WHERE": {
+      "count": 491,
+      "fraction": 0.4748549323017408
+    },
+    "JOIN": {
+      "count": 412,
+      "fraction": 0.3984526112185687
+    },
+    "GROUP BY": {
+      "count": 277,
+      "fraction": 0.2678916827852998
+    }
+  }
+}

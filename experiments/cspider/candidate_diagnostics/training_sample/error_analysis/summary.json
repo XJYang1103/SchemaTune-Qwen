@@ -1,0 +1,43 @@
+{
+  "best_full_ex": {
+    "execution_error_categories": {
+      "existing_column_wrong_qualifier_or_scope": 25,
+      "other_execution_error": 3,
+      "ambiguous_column": 1,
+      "table_not_in_schema": 3
+    },
+    "executable_mismatch_categories": {
+      "other_executable_mismatch_requires_review": 114,
+      "output_column_order_only": 19,
+      "complex_query_requires_review": 42,
+      "added_distinct_only": 1,
+      "dropped_distinct_only": 1
+    },
+    "non_executable": 32,
+    "executable_but_wrong": 177
+  },
+  "best_subset_ex": {
+    "execution_error_categories": {
+      "other_execution_error": 2,
+      "existing_column_wrong_qualifier_or_scope": 38,
+      "ambiguous_column": 1,
+      "table_not_in_schema": 2,
+      "column_not_in_schema": 1
+    },
+    "executable_mismatch_categories": {
+      "other_executable_mismatch_requires_review": 102,
+      "output_column_order_only": 18,
+      "complex_query_requires_review": 45,
+      "dropped_distinct_only": 1
+    },
+    "non_executable": 44,
+    "executable_but_wrong": 166
+  },
+  "pair_counts": {
+    "both_correct": 768,
+    "both_wrong": 163,
+    "only_old_correct": 47,
+    "only_new_correct": 46
+  },
+  "interpretation": "仅训练样本诊断；分层样本和验证分布不同，且batch不同，不能把差值直接解释为严格泛化差距。可执行不等于问题语义正确，来源一致也不是答案正确的证明。"
+}

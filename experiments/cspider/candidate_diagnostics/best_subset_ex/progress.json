@@ -1,0 +1,55 @@
+{
+  "status": "generated",
+  "generation_seconds": 303.732,
+  "actual_batch_sizes": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    16,
+    8,
+    8
+  ],
+  "batch_size_changes": [
+    {
+      "after_samples": 992,
+      "from": 32,
+      "to": 16,
+      "reason": "oom"
+    },
+    {
+      "after_samples": 1008,
+      "from": 16,
+      "to": 8,
+      "reason": "oom"
+    }
+  ],
+  "peak_gpu_memory_gib": 28.604
+}

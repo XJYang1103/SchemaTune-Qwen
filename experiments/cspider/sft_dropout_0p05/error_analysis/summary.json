@@ -1,0 +1,64 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 25,
+      "regression_categories": {
+        "real_column_renamed": 1,
+        "complex_query_requires_review": 4,
+        "existing_column_wrong_qualifier_or_scope": 5,
+        "other_executable_mismatch_requires_review": 12,
+        "output_column_order_only": 2,
+        "table_not_in_schema": 1
+      },
+      "regression_databases": {
+        "pets_1": 1,
+        "car_1": 2,
+        "flight_2": 3,
+        "employee_hire_evaluation": 2,
+        "cre_Doc_Template_Mgt": 1,
+        "course_teach": 3,
+        "museum_visit": 1,
+        "wta_1": 3,
+        "tvshow": 2,
+        "world_1": 2,
+        "network_1": 2,
+        "dog_kennels": 3
+      },
+      "new_execution_errors": 14,
+      "new_error_categories": {
+        "real_column_renamed": 1,
+        "existing_column_wrong_qualifier_or_scope": 12,
+        "table_not_in_schema": 1
+      },
+      "execution_errors_fixed": 8
+    },
+    "reference_checked": {
+      "regressions": 15,
+      "regression_categories": {
+        "complex_query_requires_review": 3,
+        "other_executable_mismatch_requires_review": 6,
+        "output_column_order_only": 2,
+        "existing_column_wrong_qualifier_or_scope": 3,
+        "table_not_in_schema": 1
+      },
+      "regression_databases": {
+        "car_1": 1,
+        "flight_2": 2,
+        "employee_hire_evaluation": 2,
+        "cre_Doc_Template_Mgt": 1,
+        "course_teach": 3,
+        "museum_visit": 1,
+        "wta_1": 1,
+        "network_1": 2,
+        "dog_kennels": 2
+      },
+      "new_execution_errors": 8,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 7,
+        "table_not_in_schema": 1
+      },
+      "execution_errors_fixed": 5
+    }
+  }
+}

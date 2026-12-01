@@ -1,0 +1,14 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+  "gpu_index": 0,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "adapter_path": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+  "run_kind": "sft_learning_rate_2e_minus5_epoch3_checkpoint_comparison",
+  "batch_size": 16
+}

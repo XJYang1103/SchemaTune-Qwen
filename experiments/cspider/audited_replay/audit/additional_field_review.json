@@ -1,0 +1,7 @@
+{
+  "source_id": "cspider_train_06237",
+  "initial_question": "按船长的级别统计年龄，依次返回平均年龄、最小年龄、级别。",
+  "finding": "Class为舰船类别，例如Frigate/Cutter；Rank为军衔，例如Lieutenant/Midshipman。级别有歧义，原模型选择Rank不一定是不合理的理解。",
+  "action": "从训练回放及配对控制中同时剔除，不在训练中拼入数据库样本值；按训练包诊断重新分配相同复制次数，最终两组均1024条、857唯一ID。",
+  "review_timing": "尚未读取任何本轮续训验证EX；归档v1中途权重后从同一起点重跑两组，防止改动数据后继续旧优化器。"
+}

@@ -1,0 +1,8 @@
+{
+  "micro_batch": 2,
+  "effective_batch": 16,
+  "max_steps": 128,
+  "source_adapter": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+  "optimizer_restarted": true,
+  "config_sha256": "25ef76a8f26bdae03b321359eb0bc7703b572761b9e3615e2b0f9529d1b46a1b"
+}

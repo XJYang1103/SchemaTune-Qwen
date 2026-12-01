@@ -1,0 +1,81 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 48,
+      "regression_categories": {
+        "other_executable_mismatch_requires_review": 24,
+        "real_column_renamed": 1,
+        "existing_column_wrong_qualifier_or_scope": 10,
+        "output_column_order_only": 1,
+        "complex_query_requires_review": 9,
+        "dropped_distinct_only": 2,
+        "column_not_in_schema": 1
+      },
+      "regression_databases": {
+        "concert_singer": 1,
+        "pets_1": 1,
+        "car_1": 1,
+        "flight_2": 3,
+        "employee_hire_evaluation": 4,
+        "cre_Doc_Template_Mgt": 5,
+        "course_teach": 1,
+        "museum_visit": 1,
+        "wta_1": 1,
+        "student_transcripts_tracking": 7,
+        "tvshow": 2,
+        "poker_player": 2,
+        "voter_1": 1,
+        "world_1": 9,
+        "orchestra": 1,
+        "network_1": 5,
+        "dog_kennels": 3
+      },
+      "new_execution_errors": 22,
+      "new_error_categories": {
+        "real_column_renamed": 1,
+        "existing_column_wrong_qualifier_or_scope": 15,
+        "column_not_in_schema": 4,
+        "other_execution_error": 1,
+        "ambiguous_column": 1
+      },
+      "execution_errors_fixed": 31
+    },
+    "reference_checked": {
+      "regressions": 30,
+      "regression_categories": {
+        "other_executable_mismatch_requires_review": 17,
+        "real_column_renamed": 1,
+        "output_column_order_only": 1,
+        "existing_column_wrong_qualifier_or_scope": 5,
+        "dropped_distinct_only": 2,
+        "complex_query_requires_review": 3,
+        "column_not_in_schema": 1
+      },
+      "regression_databases": {
+        "concert_singer": 1,
+        "pets_1": 1,
+        "car_1": 1,
+        "flight_2": 2,
+        "employee_hire_evaluation": 4,
+        "cre_Doc_Template_Mgt": 2,
+        "course_teach": 1,
+        "museum_visit": 1,
+        "student_transcripts_tracking": 5,
+        "poker_player": 2,
+        "world_1": 5,
+        "orchestra": 1,
+        "network_1": 3,
+        "dog_kennels": 1
+      },
+      "new_execution_errors": 11,
+      "new_error_categories": {
+        "real_column_renamed": 1,
+        "existing_column_wrong_qualifier_or_scope": 7,
+        "column_not_in_schema": 2,
+        "ambiguous_column": 1
+      },
+      "execution_errors_fixed": 20
+    }
+  }
+}

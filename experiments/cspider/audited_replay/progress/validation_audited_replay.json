@@ -1,0 +1,9 @@
+{
+  "phase": "validation_audited_replay",
+  "pid": 4014783,
+  "gpu_index": 1,
+  "log": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/audited_replay/validation_inference.log",
+  "status": "completed",
+  "returncode": 0,
+  "elapsed_seconds": 385.77
+}

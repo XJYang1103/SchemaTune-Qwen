@@ -1,0 +1,26 @@
+{
+  "surface_reviewed": 163,
+  "reviewer": "assistant；没有独立人工认证",
+  "outcomes": {
+    "requires_further_semantic_or_schema_review": 73,
+    "question_rephrased_to_match_sql": 90
+  },
+  "observed_flags": {
+    "prediction_execution_error_observed": 28,
+    "column_order_protocol_difference_observed": 14
+  },
+  "source_sql_matches": 163,
+  "source_db_matches": 163,
+  "raw_source_files_sha256": {
+    "train_spider.json": "c43d0d72e59e1a9e1a60837da9bf70d5a6277226bdb7f634d544f380646f527a",
+    "train_others.json": "7adb04af470b3c9be653504e03c9a36c1b963a861f308ecf25d436472284e10f"
+  },
+  "interpretation": "所有抽审SQL与Spider来源一致，并不证明问题语义正确：原始英文也存在height/weight、日期重复、最高值默认升序、2004/2014等矛盾。保留原文件，派生问句与隔离规则可追溯。",
+  "final_audit_revision": 2,
+  "active_derived_training_tasks": 89,
+  "quarantined_from_current_replay": 74,
+  "additional_quarantine": [
+    "cspider_train_06237"
+  ],
+  "initial_outcomes_preserved": true
+}

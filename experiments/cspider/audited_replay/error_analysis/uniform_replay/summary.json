@@ -1,0 +1,72 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 36,
+      "regression_categories": {
+        "other_executable_mismatch_requires_review": 22,
+        "complex_query_requires_review": 6,
+        "output_column_order_only": 4,
+        "existing_column_wrong_qualifier_or_scope": 2,
+        "added_distinct_only": 1,
+        "column_not_in_schema": 1
+      },
+      "regression_databases": {
+        "concert_singer": 3,
+        "car_1": 2,
+        "flight_2": 5,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 1,
+        "museum_visit": 3,
+        "wta_1": 4,
+        "student_transcripts_tracking": 3,
+        "tvshow": 1,
+        "voter_1": 1,
+        "world_1": 2,
+        "orchestra": 2,
+        "network_1": 2,
+        "dog_kennels": 4,
+        "singer": 2
+      },
+      "new_execution_errors": 12,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 7,
+        "column_not_in_schema": 3,
+        "other_execution_error": 2
+      },
+      "execution_errors_fixed": 13
+    },
+    "reference_checked": {
+      "regressions": 26,
+      "regression_categories": {
+        "other_executable_mismatch_requires_review": 15,
+        "complex_query_requires_review": 3,
+        "output_column_order_only": 4,
+        "existing_column_wrong_qualifier_or_scope": 2,
+        "added_distinct_only": 1,
+        "column_not_in_schema": 1
+      },
+      "regression_databases": {
+        "concert_singer": 2,
+        "flight_2": 3,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 1,
+        "museum_visit": 3,
+        "wta_1": 3,
+        "student_transcripts_tracking": 2,
+        "voter_1": 1,
+        "orchestra": 2,
+        "network_1": 2,
+        "dog_kennels": 4,
+        "singer": 2
+      },
+      "new_execution_errors": 10,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 6,
+        "column_not_in_schema": 3,
+        "other_execution_error": 1
+      },
+      "execution_errors_fixed": 6
+    }
+  }
+}

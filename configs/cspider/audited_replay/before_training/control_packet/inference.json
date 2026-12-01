@@ -1,0 +1,14 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_audited_replay/control_packet/reference.jsonl",
+  "gpu_index": 1,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "adapter_path": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+  "run_kind": "audited_replay_precheck_control_packet",
+  "batch_size": 32
+}

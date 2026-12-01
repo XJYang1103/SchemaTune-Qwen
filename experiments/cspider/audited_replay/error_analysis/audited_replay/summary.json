@@ -1,0 +1,70 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 30,
+      "regression_categories": {
+        "complex_query_requires_review": 5,
+        "existing_column_wrong_qualifier_or_scope": 4,
+        "other_executable_mismatch_requires_review": 15,
+        "output_column_order_only": 2,
+        "added_distinct_only": 1,
+        "column_not_in_schema": 3
+      },
+      "regression_databases": {
+        "concert_singer": 1,
+        "car_1": 2,
+        "flight_2": 5,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 1,
+        "museum_visit": 2,
+        "student_transcripts_tracking": 2,
+        "voter_1": 1,
+        "world_1": 4,
+        "orchestra": 2,
+        "network_1": 2,
+        "dog_kennels": 5,
+        "singer": 2
+      },
+      "new_execution_errors": 15,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 8,
+        "column_not_in_schema": 5,
+        "other_execution_error": 2
+      },
+      "execution_errors_fixed": 16
+    },
+    "reference_checked": {
+      "regressions": 25,
+      "regression_categories": {
+        "complex_query_requires_review": 5,
+        "existing_column_wrong_qualifier_or_scope": 2,
+        "other_executable_mismatch_requires_review": 12,
+        "output_column_order_only": 2,
+        "added_distinct_only": 1,
+        "column_not_in_schema": 3
+      },
+      "regression_databases": {
+        "concert_singer": 1,
+        "car_1": 2,
+        "flight_2": 4,
+        "employee_hire_evaluation": 1,
+        "cre_Doc_Template_Mgt": 1,
+        "museum_visit": 2,
+        "student_transcripts_tracking": 1,
+        "voter_1": 1,
+        "world_1": 1,
+        "orchestra": 2,
+        "network_1": 2,
+        "dog_kennels": 5,
+        "singer": 2
+      },
+      "new_execution_errors": 11,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 6,
+        "column_not_in_schema": 5
+      },
+      "execution_errors_fixed": 8
+    }
+  }
+}

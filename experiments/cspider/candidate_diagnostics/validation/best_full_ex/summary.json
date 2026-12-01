@@ -1,0 +1,56 @@
+{
+  "scores": {
+    "full": {
+      "all": {
+        "total": 1034,
+        "correct": 684,
+        "executable": 959
+      },
+      "WHERE": {
+        "total": 491,
+        "correct": 300,
+        "executable": 455
+      },
+      "JOIN": {
+        "total": 412,
+        "correct": 223,
+        "executable": 368
+      },
+      "GROUP BY": {
+        "total": 277,
+        "correct": 160,
+        "executable": 249
+      }
+    },
+    "reference_consistent": {
+      "all": {
+        "total": 703,
+        "correct": 490,
+        "executable": 655
+      },
+      "WHERE": {
+        "total": 168,
+        "correct": 109,
+        "executable": 159
+      },
+      "JOIN": {
+        "total": 253,
+        "correct": 134,
+        "executable": 228
+      },
+      "GROUP BY": {
+        "total": 261,
+        "correct": 157,
+        "executable": 237
+      }
+    }
+  },
+  "execution_errors": {
+    "existing_column_wrong_qualifier_or_scope": 40,
+    "real_column_renamed": 20,
+    "table_not_in_schema": 7,
+    "column_not_in_schema": 2,
+    "other_execution_error": 6
+  },
+  "executable_wrong": 275
+}

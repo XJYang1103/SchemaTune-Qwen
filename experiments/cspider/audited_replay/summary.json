@@ -1,0 +1,1938 @@
+{
+  "status": "completed",
+  "pid": 4014770,
+  "test_set_used": false,
+  "initial_adapter": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+  "design": "同一源Adapter继续SFT，768条共同背景＋256次配对回放；90条派生预包中追加隔离1条，89条实际回放，两组1024条/857唯一ID，128步有效batch16。",
+  "model_selection": "固定128步，不按Loss或验证EX额外挑选。",
+  "eta_minutes": [
+    60,
+    90
+  ],
+  "precheck_metrics": {
+    "cleaned_packet": {
+      "total": 90,
+      "executable_count": 79,
+      "execution_match_count": 55,
+      "em_count": 32,
+      "executable_rate": 0.8777777777777778,
+      "execution_accuracy": 0.6111111111111112,
+      "spider_em": 0.35555555555555557,
+      "spider_em_normalized": 0.34444444444444444,
+      "em_normalized_status_counts": {
+        "ok": 78,
+        "prediction_parse_error": 10,
+        "invalid_single_query": 1,
+        "gold_parse_error": 1
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 79,
+        "error": 11
+      },
+      "gold_status_counts": {
+        "ok": 90
+      },
+      "em_status_counts": {
+        "ok": 79,
+        "prediction_parse_error": 10,
+        "invalid_single_query": 1
+      },
+      "reliable_execution_subset": {
+        "total": 90,
+        "coverage": 1.0,
+        "execution_match_count": 55,
+        "execution_accuracy": 0.6111111111111112,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 90
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "train",
+      "run_kind": "model_evaluation",
+      "full_processed_split": false,
+      "matches_default_reference_file": false,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/before_training/cleaned_packet/evaluation_gold.jsonl",
+      "gold_sha256": "e1742c9e5da0201c29ae1791339576d2d5064423e259d93ffa38947dc77d11e5",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/before_training/cleaned_packet/predictions.jsonl",
+      "predictions_sha256": "2386a7a8fa9c45c0001267ed79719e1a63201cb99d7e9ca128b3ee0a6542c1b3",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "activity_1": "9e32fff45bbcf0d0f4304bf646d52c651063f3c128d974d72cb751d5cf105c83",
+        "aircraft": "2b92973e99d8348a324e318fd4d62645ebe428e7346b51277e78385d1ad3b1ef",
+        "allergy_1": "d3ce73d649463526f6f6b04f457f40a778c8c192b8451cc2837437dc7a18a207",
+        "baseball_1": "cbeb49298ffc84465f7a27f3477fe73e05a2ced8d4c3c972d20d75c25820f29b",
+        "bike_1": "f5ae0e24e3a9d860a38ec6256828e3b9e37691c80931ef554adc202f8eb2950c",
+        "chinook_1": "70b3eb8c3ffb5351eb7943e3bf05b693a5397c22d200ff022ef99e2ca18ab7b9",
+        "cinema": "9fbcc850e33d813a792417291ddfb1cebc4a31716621284ed28ef53df360a14e",
+        "college_1": "5bf3ee598b9f10b4d9bef9a2d390f1391bccbcb64986c88241fad24452695d18",
+        "college_2": "cb729920ad0b7f06d38a12f6f678307964acc7d3417af83d98c519c65c90d386",
+        "college_3": "9f47b8f927f27a63ba4aa35fcf6cc8360fd68bfd267e6cf05c04430f19cd773e",
+        "company_employee": "86574c9edbecd80ded437d9439d6f81def0973816b1c8af8d007335e62565378",
+        "company_office": "4514dd10d9257ccaa08acff4d272595b6d92819575c736393f89e72f956c9915",
+        "cre_Doc_Control_Systems": "8451c4a097dcbf8fabf7993e70e91df3d825c3c941ba96eb41faa8d236897d30",
+        "cre_Doc_Tracking_DB": "9c9df67d3c16e585d159328b627c334383bea333d250c515052f65613a48fc86",
+        "cre_Docs_and_Epenses": "87b83375d433672b428afaffa8f586fd73456b5e49f2609c1feae42d90cd4c79",
+        "cre_Theme_park": "ea37aa49d5cd7905f04eb76c2638f706fab1ef3cd8ce41234507b457a660d261",
+        "csu_1": "c66e85b742a4941118aab88183c4be7f3e238f9d2558a5e68f8818c504e2710d",
+        "culture_company": "d73d31db2c91dadeb67b8ed0c9366fbbe7658774dfa110161c168ee13e781820",
+        "customer_deliveries": "e4d269a357190432d3f0b154070dccf1cc5f7f7715571c1597e2fdd9ee47d485",
+        "customers_card_transactions": "c2cde3ed8c5a33dd1f708a657ef9fab552c1a74ce19010bcc0dbff37ce708d62",
+        "department_store": "48cd35afc5b1b2eb9c10817ef20e5ce77f607d5cf27d8aeff6171446f2b904a2",
+        "document_management": "6f1909fa7b9c40160a1c0bcf147fdd73310e3518c739622c507e439f43f7cc31",
+        "e_government": "3fd703754d0334da78878f0f2544c7b44c75a7e86dee938d4f0ebd033c265636",
+        "e_learning": "dc06b485f9e041c8af060593fb31746ad1f97b07543ca69a94560dd6c89f3d1b",
+        "election": "9446dd051f33eb9e009c287564f900d61e18893f4307623326edd5170dd2034b",
+        "election_representative": "d2460ee5c413caf1d37accf3357256dc9eefd91a6373860eb93ae4df6293cec0",
+        "entertainment_awards": "35c7b2b1532c63139784543c2465b9a149f9c46c925c1316f9e78b45e054c32b",
+        "flight_4": "4885150ab97173411aee5b73009ac2a28ce1748ce1218331608b939d9d54330e",
+        "formula_1": "fb6dad97c0a4da22f01bdf817a77fe8f6b6559554661ff0120b40cb81b8c3b68",
+        "game_injury": "5c4ab959ae9249dbdd075b639b740e5fa3397f25645904d80479b886d34238be",
+        "gas_company": "8800c43067ed4de67c7ca9bea0f8188a65b1cb9f41400b1f3c0d1cfdff85c32b",
+        "hospital_1": "9814885b9c315749a4b57d4532e489260640eb79daf3f06b8de465aa27416dd1",
+        "insurance_policies": "78d46ef4ac473552b94ae9b380aec85c33bf98a8512e24612cdc05c60405d2e4",
+        "journal_committee": "669e6bc2ca07838e7a3d225b190387fc003e267d3a9fc4ae03056f5699dfae39",
+        "manufacturer": "f3b5d248bef1774eadc4f5a68c187ac5485ac1017c8937c1df282abd4515ae06",
+        "match_season": "51f029a0762ce7cf2957ba38666da08f1a185f8db7f66f9d4c056d0fb6b527e5",
+        "medicine_enzyme_interaction": "810035b240955e7d0a6171c81553bd5b6b569e75d2ee896cafc363a53af2ce02",
+        "movie_1": "71b33287968e5238593ea7154e4e38a03be3680ff84bf338d9cbb3206cf6ea3e",
+        "music_1": "e6f56185952431c5cf6c036e463a8e8755ea9ff3e2cbe14f5ac3ebe2e850b603",
+        "music_4": "9218150008f10c4dbb97395116dab00f68e646c90f839e00698a876ff5b7d17d",
+        "perpetrator": "752ddb2c9d1024d92caa25afe441afa337028f8dd947373aec15b82ed53a35b6",
+        "product_catalog": "818f8d5d6eca960ad28bc088d87085a1cf4fed4aa0c59fdb016784b5d23bd70a",
+        "products_for_hire": "f8ee0888cf7788ae89576350484a5045fe8416c727ba5f623096540c82c89c3f",
+        "scholar": "de85aa268f98502bdd67faae5efb9f1f4ff6018eab86aec6d82529b1a8b100df",
+        "school_finance": "356307e93454a7a68823b3d064caaabaa1c9825b73427e326de72d6242c2990f",
+        "scientist_1": "073d55c8f3c44afde950e389860e7a64c81ade0ff407ee44e092f9658eb8d461",
+        "ship_1": "41d181f77e213f55a8ad8d17ab904870b24706dd6f145ce3972cda5601ef4afe",
+        "small_bank_1": "981992bc10f2a98b186be259ff031d195db7393e355e475de1e3da6e0c685f16",
+        "soccer_1": "402ea587e7cc71051f4479b5c2b70dcda1ac75176af15b3a1932febee4a528e5",
+        "sports_competition": "ae8f322b30d1634e2cf0e3e9f033082096d469152a567e0e3014c000386f7c2f",
+        "student_1": "671cc99b3e2cbc52547377eecdcbb365347aa4a3ff706243d48520bcd24658df",
+        "swimming": "1670e8ffa96ee64266eba1b012dd3d24d4a81edbac1b11ea51e1898293a82c1a",
+        "theme_gallery": "0acbd0525f6ccfae9eba0bcd03e64c9ab50921cfe8ea3ad5509ad1b287f5f785",
+        "tracking_share_transactions": "cce24123ba7cdb3b4c440370a1c31568f924a229c116dd54c5d202d320a6337e",
+        "tracking_software_problems": "a394607a1a212b5e6e6a356171fdb7969300b3f08a5b5b563c69fcafedc9b0de",
+        "train_station": "0e3b2e8ed2965b01bd22f3eec4f8d9447b8c0ea006a16e3c325316e605e49b7b",
+        "university_basketball": "1e80df40a33f074844fb89fc7ebc7586467643e24c8b87b0839818dca1c1da4c",
+        "voter_2": "d951d4466b32ea31c7948ab52c35f0079aa53a2acd08ab54b6fb38117d499dbf",
+        "wedding": "d73acad10719e5616f4ded960b5341a0e34e7c5780f5182bb996b5887c5a6f6e",
+        "wine_1": "1d43afbeb3001d09dc86aeff6baa44bc5cd88df0509377a5b93c0af5b436e967"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "control_packet": {
+      "total": 90,
+      "executable_count": 88,
+      "execution_match_count": 62,
+      "em_count": 56,
+      "executable_rate": 0.9777777777777777,
+      "execution_accuracy": 0.6888888888888889,
+      "spider_em": 0.6222222222222222,
+      "spider_em_normalized": 0.6222222222222222,
+      "em_normalized_status_counts": {
+        "ok": 87,
+        "gold_parse_error": 1,
+        "prediction_parse_error": 2
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 88,
+        "error": 2
+      },
+      "gold_status_counts": {
+        "ok": 90
+      },
+      "em_status_counts": {
+        "ok": 88,
+        "prediction_parse_error": 2
+      },
+      "reliable_execution_subset": {
+        "total": 90,
+        "coverage": 1.0,
+        "execution_match_count": 62,
+        "execution_accuracy": 0.6888888888888889,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 90
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "train",
+      "run_kind": "model_evaluation",
+      "full_processed_split": false,
+      "matches_default_reference_file": false,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/before_training/control_packet/evaluation_gold.jsonl",
+      "gold_sha256": "cf4d48f8e6c629263cfb373c326e6d5b6699436b7288f95183d5316570f35656",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/before_training/control_packet/predictions.jsonl",
+      "predictions_sha256": "8597e84f4fe743a91d4431a3334cf125317bd2949b809db44cec80156e49b9c9",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "activity_1": "9e32fff45bbcf0d0f4304bf646d52c651063f3c128d974d72cb751d5cf105c83",
+        "aircraft": "2b92973e99d8348a324e318fd4d62645ebe428e7346b51277e78385d1ad3b1ef",
+        "allergy_1": "d3ce73d649463526f6f6b04f457f40a778c8c192b8451cc2837437dc7a18a207",
+        "architecture": "ea405f3511d01a3f7d688fbec2b214b7fb82ed9f5795f424a0e1a655f704d406",
+        "baseball_1": "cbeb49298ffc84465f7a27f3477fe73e05a2ced8d4c3c972d20d75c25820f29b",
+        "behavior_monitoring": "689af3fbf11164f50d02f4a75ff6c9a7fb419938de861a1c26477ae577c1443a",
+        "bike_1": "f5ae0e24e3a9d860a38ec6256828e3b9e37691c80931ef554adc202f8eb2950c",
+        "browser_web": "ced1ee75f531e02adf66f387ced5997f416653adbcf519c037813aa69599f17a",
+        "chinook_1": "70b3eb8c3ffb5351eb7943e3bf05b693a5397c22d200ff022ef99e2ca18ab7b9",
+        "cinema": "9fbcc850e33d813a792417291ddfb1cebc4a31716621284ed28ef53df360a14e",
+        "college_1": "5bf3ee598b9f10b4d9bef9a2d390f1391bccbcb64986c88241fad24452695d18",
+        "college_2": "cb729920ad0b7f06d38a12f6f678307964acc7d3417af83d98c519c65c90d386",
+        "college_3": "9f47b8f927f27a63ba4aa35fcf6cc8360fd68bfd267e6cf05c04430f19cd773e",
+        "company_office": "4514dd10d9257ccaa08acff4d272595b6d92819575c736393f89e72f956c9915",
+        "county_public_safety": "d608ce42a7b28ecb7500c4ded8096ade65a57dae6c5eefd56709ba96c3015d4a",
+        "cre_Doc_Control_Systems": "8451c4a097dcbf8fabf7993e70e91df3d825c3c941ba96eb41faa8d236897d30",
+        "cre_Docs_and_Epenses": "87b83375d433672b428afaffa8f586fd73456b5e49f2609c1feae42d90cd4c79",
+        "cre_Theme_park": "ea37aa49d5cd7905f04eb76c2638f706fab1ef3cd8ce41234507b457a660d261",
+        "csu_1": "c66e85b742a4941118aab88183c4be7f3e238f9d2558a5e68f8818c504e2710d",
+        "culture_company": "d73d31db2c91dadeb67b8ed0c9366fbbe7658774dfa110161c168ee13e781820",
+        "customer_deliveries": "e4d269a357190432d3f0b154070dccf1cc5f7f7715571c1597e2fdd9ee47d485",
+        "customers_card_transactions": "c2cde3ed8c5a33dd1f708a657ef9fab552c1a74ce19010bcc0dbff37ce708d62",
+        "department_store": "48cd35afc5b1b2eb9c10817ef20e5ce77f607d5cf27d8aeff6171446f2b904a2",
+        "document_management": "6f1909fa7b9c40160a1c0bcf147fdd73310e3518c739622c507e439f43f7cc31",
+        "e_government": "3fd703754d0334da78878f0f2544c7b44c75a7e86dee938d4f0ebd033c265636",
+        "election": "9446dd051f33eb9e009c287564f900d61e18893f4307623326edd5170dd2034b",
+        "flight_4": "4885150ab97173411aee5b73009ac2a28ce1748ce1218331608b939d9d54330e",
+        "flight_company": "5a200a8093486ebafe6d8020585d3dbb4dd136625ea7e7fd3b8c76d363bb69dd",
+        "game_injury": "5c4ab959ae9249dbdd075b639b740e5fa3397f25645904d80479b886d34238be",
+        "gas_company": "8800c43067ed4de67c7ca9bea0f8188a65b1cb9f41400b1f3c0d1cfdff85c32b",
+        "hospital_1": "9814885b9c315749a4b57d4532e489260640eb79daf3f06b8de465aa27416dd1",
+        "imdb": "c84df167fd43cd471701ddc4ae9bbcbc146fc7fbe11abff0fd75dbe0c30741e7",
+        "inn_1": "96c5f2c08f90a0c378960e320c53d74ddcf8b40e4d75c831a689547b7ecc2569",
+        "insurance_policies": "78d46ef4ac473552b94ae9b380aec85c33bf98a8512e24612cdc05c60405d2e4",
+        "journal_committee": "669e6bc2ca07838e7a3d225b190387fc003e267d3a9fc4ae03056f5699dfae39",
+        "loan_1": "b5142ff67a31901ebea4003f89ab8e9d8182217721072cf3aa0f86916feee663",
+        "local_govt_and_lot": "6b3f0b4d537e6a784df4c0b17445ae891075a099fcdc172024524ed6e4dc8005",
+        "local_govt_in_alabama": "f019a15a37c83e9bf3d6fb3831f242714a5629b5e83886201dbf65fb1a6d35fa",
+        "match_season": "51f029a0762ce7cf2957ba38666da08f1a185f8db7f66f9d4c056d0fb6b527e5",
+        "movie_1": "71b33287968e5238593ea7154e4e38a03be3680ff84bf338d9cbb3206cf6ea3e",
+        "music_1": "e6f56185952431c5cf6c036e463a8e8755ea9ff3e2cbe14f5ac3ebe2e850b603",
+        "music_4": "9218150008f10c4dbb97395116dab00f68e646c90f839e00698a876ff5b7d17d",
+        "phone_1": "d4c874e411976e7b8a971cdb3f0685dc5d2f40f4ab225260aa8cd143b4ab76f7",
+        "phone_market": "eb035586e49616661b170ed754960f64306b38839dc20a758a5aaedfc8022050",
+        "pilot_record": "dd48d8266693a1ea33b2af4fba49787a0d36bb35686d8497da5ea72bc82edd4e",
+        "products_gen_characteristics": "5b964952f7d61b20885b5a90e0cde1e5d2bceb19ee57bdb21fc8f2fdd2ade331",
+        "roller_coaster": "d0b3dcaf97a601063cf65b05fd251b223d22e75e7f05d4bad9539f0fb368b6c6",
+        "ship_1": "41d181f77e213f55a8ad8d17ab904870b24706dd6f145ce3972cda5601ef4afe",
+        "shop_membership": "50b9361db2f9bedff4bc0546fe00b3d68d36afb94d8e7fbe0f974e4b7170b27f",
+        "soccer_1": "402ea587e7cc71051f4479b5c2b70dcda1ac75176af15b3a1932febee4a528e5",
+        "soccer_2": "3726fe9687d5019d22332ce917c87bb586e9a9f0c410e96ab6a09b699cb86811",
+        "sports_competition": "ae8f322b30d1634e2cf0e3e9f033082096d469152a567e0e3014c000386f7c2f",
+        "storm_record": "049c32b9dbe9973e4a054e53359ef3b3ff48d28c846ca9a59b9fa1a79f1d3c17",
+        "student_1": "671cc99b3e2cbc52547377eecdcbb365347aa4a3ff706243d48520bcd24658df",
+        "student_assessment": "23977676ac6170ea91819d6e1a9389942335bb224fbd0a953e4cba0e25dec748",
+        "swimming": "1670e8ffa96ee64266eba1b012dd3d24d4a81edbac1b11ea51e1898293a82c1a",
+        "tracking_orders": "218482989e7b3ff71c89c9a46bab802e17a5628433d9f3a9b2948aadc05813f4",
+        "tracking_software_problems": "a394607a1a212b5e6e6a356171fdb7969300b3f08a5b5b563c69fcafedc9b0de",
+        "university_basketball": "1e80df40a33f074844fb89fc7ebc7586467643e24c8b87b0839818dca1c1da4c",
+        "wrestler": "ef538c66862d997561619be1ac1b0c488bc54e7171ad33f7fe6195e903619ae4"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    }
+  },
+  "training_manifest": {
+    "groups": {
+      "uniform_replay": {
+        "rows": 1024,
+        "unique_ids": 857,
+        "databases": 145,
+        "max_tokens": 3000,
+        "mean_tokens": 485.9169921875,
+        "total_tokens_per_pass": 497579,
+        "train_file_sha256": "d93ba019601c66e971ba6e952c23d841686a01288691ce6d5408492d24c64d09",
+        "replay_distribution": [
+          3,
+          3,
+          0,
+          4,
+          4,
+          5,
+          4,
+          3,
+          2,
+          6,
+          4,
+          1,
+          3,
+          3,
+          1,
+          2,
+          1,
+          4,
+          3,
+          5,
+          1,
+          2,
+          3,
+          2,
+          4,
+          2,
+          2,
+          5,
+          7,
+          2,
+          1,
+          2,
+          3,
+          4,
+          2,
+          1,
+          9,
+          4,
+          4,
+          5,
+          5,
+          4,
+          1,
+          1,
+          4,
+          2,
+          3,
+          3,
+          4,
+          2,
+          3,
+          1,
+          1,
+          2,
+          7,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3,
+          6,
+          1,
+          1,
+          4,
+          3,
+          7,
+          2,
+          3,
+          4,
+          4,
+          6,
+          3,
+          1,
+          1,
+          1,
+          1,
+          4,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      "audited_replay": {
+        "rows": 1024,
+        "unique_ids": 857,
+        "databases": 145,
+        "max_tokens": 3000,
+        "mean_tokens": 486.5234375,
+        "total_tokens_per_pass": 498200,
+        "train_file_sha256": "dccb4a1aca70f2c33f349977b75376cba446993c834a0f5b7511354b2f691f9c",
+        "replay_distribution": [
+          3,
+          3,
+          0,
+          4,
+          4,
+          5,
+          4,
+          3,
+          2,
+          6,
+          4,
+          1,
+          3,
+          3,
+          1,
+          2,
+          1,
+          4,
+          3,
+          5,
+          1,
+          2,
+          3,
+          2,
+          4,
+          2,
+          2,
+          5,
+          7,
+          2,
+          1,
+          2,
+          3,
+          4,
+          2,
+          1,
+          9,
+          4,
+          4,
+          5,
+          5,
+          4,
+          1,
+          1,
+          4,
+          2,
+          3,
+          3,
+          4,
+          2,
+          3,
+          1,
+          1,
+          2,
+          7,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3,
+          6,
+          1,
+          1,
+          4,
+          3,
+          7,
+          2,
+          3,
+          4,
+          4,
+          6,
+          3,
+          1,
+          1,
+          1,
+          1,
+          4,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "paired_packet": [
+      {
+        "cleaned_id": "cspider_train_04090_clarified",
+        "source_id": "cspider_train_04090",
+        "control_id": "cspider_train_04091",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01804_clarified",
+        "source_id": "cspider_train_01804",
+        "control_id": "cspider_train_02494",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06237_clarified",
+        "source_id": "cspider_train_06237",
+        "control_id": "cspider_train_06249",
+        "replays": 0,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06498_clarified",
+        "source_id": "cspider_train_06498",
+        "control_id": "cspider_train_02503",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06516_clarified",
+        "source_id": "cspider_train_06516",
+        "control_id": "cspider_train_05020",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02492_clarified",
+        "source_id": "cspider_train_02492",
+        "control_id": "cspider_train_02493",
+        "replays": 5,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02317_clarified",
+        "source_id": "cspider_train_02317",
+        "control_id": "cspider_train_06212",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06514_clarified",
+        "source_id": "cspider_train_06514",
+        "control_id": "cspider_train_01856",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01177_clarified",
+        "source_id": "cspider_train_01177",
+        "control_id": "cspider_train_02630",
+        "replays": 2,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_00516_clarified",
+        "source_id": "cspider_train_00516",
+        "control_id": "cspider_train_00656",
+        "replays": 6,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_00655_clarified",
+        "source_id": "cspider_train_00655",
+        "control_id": "cspider_train_00494",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_04611_clarified",
+        "source_id": "cspider_train_04611",
+        "control_id": "cspider_train_02723",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04608_clarified",
+        "source_id": "cspider_train_04608",
+        "control_id": "cspider_train_01989",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01674_clarified",
+        "source_id": "cspider_train_01674",
+        "control_id": "cspider_train_06958",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06534_clarified",
+        "source_id": "cspider_train_06534",
+        "control_id": "cspider_train_02558",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06613_clarified",
+        "source_id": "cspider_train_06613",
+        "control_id": "cspider_train_03070",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_00950_clarified",
+        "source_id": "cspider_train_00950",
+        "control_id": "cspider_train_03052",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06607_clarified",
+        "source_id": "cspider_train_06607",
+        "control_id": "cspider_train_03025",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01642_clarified",
+        "source_id": "cspider_train_01642",
+        "control_id": "cspider_train_01839",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06165_clarified",
+        "source_id": "cspider_train_06165",
+        "control_id": "cspider_train_06201",
+        "replays": 5,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_03395_clarified",
+        "source_id": "cspider_train_03395",
+        "control_id": "cspider_train_04543",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06202_clarified",
+        "source_id": "cspider_train_06202",
+        "control_id": "cspider_train_06176",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06199_clarified",
+        "source_id": "cspider_train_06199",
+        "control_id": "cspider_train_04581",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01938_clarified",
+        "source_id": "cspider_train_01938",
+        "control_id": "cspider_train_01021",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01016_clarified",
+        "source_id": "cspider_train_01016",
+        "control_id": "cspider_train_01943",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04562_clarified",
+        "source_id": "cspider_train_04562",
+        "control_id": "cspider_train_06371",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04107_clarified",
+        "source_id": "cspider_train_04107",
+        "control_id": "cspider_train_01289",
+        "replays": 2,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01278_clarified",
+        "source_id": "cspider_train_01278",
+        "control_id": "cspider_train_02151",
+        "replays": 5,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02771_clarified",
+        "source_id": "cspider_train_02771",
+        "control_id": "cspider_train_02762",
+        "replays": 7,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01292_clarified",
+        "source_id": "cspider_train_01292",
+        "control_id": "cspider_train_02093",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06985_clarified",
+        "source_id": "cspider_train_06985",
+        "control_id": "cspider_train_06967",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06855_clarified",
+        "source_id": "cspider_train_06855",
+        "control_id": "cspider_train_01043",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01892_clarified",
+        "source_id": "cspider_train_01892",
+        "control_id": "cspider_train_02008",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06871_clarified",
+        "source_id": "cspider_train_06871",
+        "control_id": "cspider_train_06872",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02026_clarified",
+        "source_id": "cspider_train_02026",
+        "control_id": "cspider_train_02015",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05609_clarified",
+        "source_id": "cspider_train_05609",
+        "control_id": "cspider_train_05617",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01083_clarified",
+        "source_id": "cspider_train_01083",
+        "control_id": "cspider_train_01073",
+        "replays": 9,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06744_clarified",
+        "source_id": "cspider_train_06744",
+        "control_id": "cspider_train_03585",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06789_clarified",
+        "source_id": "cspider_train_06789",
+        "control_id": "cspider_train_05432",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03603_clarified",
+        "source_id": "cspider_train_03603",
+        "control_id": "cspider_train_06780",
+        "replays": 5,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_03556_clarified",
+        "source_id": "cspider_train_03556",
+        "control_id": "cspider_train_03582",
+        "replays": 5,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_03599_clarified",
+        "source_id": "cspider_train_03599",
+        "control_id": "cspider_train_03559",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05483_clarified",
+        "source_id": "cspider_train_05483",
+        "control_id": "cspider_train_02380",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05498_clarified",
+        "source_id": "cspider_train_05498",
+        "control_id": "cspider_train_02350",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_02356_clarified",
+        "source_id": "cspider_train_02356",
+        "control_id": "cspider_train_02357",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_03356_clarified",
+        "source_id": "cspider_train_03356",
+        "control_id": "cspider_train_00686",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03382_clarified",
+        "source_id": "cspider_train_03382",
+        "control_id": "cspider_train_03381",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_00737_clarified",
+        "source_id": "cspider_train_00737",
+        "control_id": "cspider_train_00738",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03863_clarified",
+        "source_id": "cspider_train_03863",
+        "control_id": "cspider_train_03861",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04814_clarified",
+        "source_id": "cspider_train_04814",
+        "control_id": "cspider_train_04813",
+        "replays": 2,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_04817_clarified",
+        "source_id": "cspider_train_04817",
+        "control_id": "cspider_train_04818",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05871_clarified",
+        "source_id": "cspider_train_05871",
+        "control_id": "cspider_train_06436",
+        "replays": 1,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_05868_clarified",
+        "source_id": "cspider_train_05868",
+        "control_id": "cspider_train_06421",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05867_clarified",
+        "source_id": "cspider_train_05867",
+        "control_id": "cspider_train_06422",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05884_clarified",
+        "source_id": "cspider_train_05884",
+        "control_id": "cspider_train_00162",
+        "replays": 7,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_07956_clarified",
+        "source_id": "cspider_train_07956",
+        "control_id": "cspider_train_00110",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_06412_clarified",
+        "source_id": "cspider_train_06412",
+        "control_id": "cspider_train_00177",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_00113_clarified",
+        "source_id": "cspider_train_00113",
+        "control_id": "cspider_train_00183",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_00192_clarified",
+        "source_id": "cspider_train_00192",
+        "control_id": "cspider_train_00190",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03801_clarified",
+        "source_id": "cspider_train_03801",
+        "control_id": "cspider_train_04677",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_00332_clarified",
+        "source_id": "cspider_train_00332",
+        "control_id": "cspider_train_06890",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04689_clarified",
+        "source_id": "cspider_train_04689",
+        "control_id": "cspider_train_05596",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05379_clarified",
+        "source_id": "cspider_train_05379",
+        "control_id": "cspider_train_05378",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03229_clarified",
+        "source_id": "cspider_train_03229",
+        "control_id": "cspider_train_03264",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03258_clarified",
+        "source_id": "cspider_train_03258",
+        "control_id": "cspider_train_03257",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03267_clarified",
+        "source_id": "cspider_train_03267",
+        "control_id": "cspider_train_03326",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03312_clarified",
+        "source_id": "cspider_train_03312",
+        "control_id": "cspider_train_03317",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_04526_clarified",
+        "source_id": "cspider_train_04526",
+        "control_id": "cspider_train_04525",
+        "replays": 6,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01974_clarified",
+        "source_id": "cspider_train_01974",
+        "control_id": "cspider_train_00102",
+        "replays": 1,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_04168_clarified",
+        "source_id": "cspider_train_04168",
+        "control_id": "cspider_train_08503",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_00857_clarified",
+        "source_id": "cspider_train_00857",
+        "control_id": "cspider_train_00851",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_00840_clarified",
+        "source_id": "cspider_train_00840",
+        "control_id": "cspider_train_06317",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_06329_clarified",
+        "source_id": "cspider_train_06329",
+        "control_id": "cspider_train_06346",
+        "replays": 7,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01322_clarified",
+        "source_id": "cspider_train_01322",
+        "control_id": "cspider_train_01326",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01386_clarified",
+        "source_id": "cspider_train_01386",
+        "control_id": "cspider_train_01451",
+        "replays": 3,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_01385_clarified",
+        "source_id": "cspider_train_01385",
+        "control_id": "cspider_train_01383",
+        "replays": 4,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01387_clarified",
+        "source_id": "cspider_train_01387",
+        "control_id": "cspider_train_01368",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02109_clarified",
+        "source_id": "cspider_train_02109",
+        "control_id": "cspider_train_02117",
+        "replays": 6,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02130_clarified",
+        "source_id": "cspider_train_02130",
+        "control_id": "cspider_train_02126",
+        "replays": 3,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01296_clarified",
+        "source_id": "cspider_train_01296",
+        "control_id": "cspider_train_01295",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01302_clarified",
+        "source_id": "cspider_train_01302",
+        "control_id": "cspider_train_04774",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_01303_clarified",
+        "source_id": "cspider_train_01303",
+        "control_id": "cspider_train_04858",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_04726_clarified",
+        "source_id": "cspider_train_04726",
+        "control_id": "cspider_train_02854",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_02857_clarified",
+        "source_id": "cspider_train_02857",
+        "control_id": "cspider_train_03104",
+        "replays": 4,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_02851_clarified",
+        "source_id": "cspider_train_02851",
+        "control_id": "cspider_train_03123",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_05898_clarified",
+        "source_id": "cspider_train_05898",
+        "control_id": "cspider_train_05897",
+        "replays": 2,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_05960_clarified",
+        "source_id": "cspider_train_05960",
+        "control_id": "cspider_train_05959",
+        "replays": 1,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_02228_clarified",
+        "source_id": "cspider_train_02228",
+        "control_id": "cspider_train_03903",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      },
+      {
+        "cleaned_id": "cspider_train_03951_clarified",
+        "source_id": "cspider_train_03951",
+        "control_id": "cspider_train_03943",
+        "replays": 2,
+        "cleaned_precheck_ex": 0
+      },
+      {
+        "cleaned_id": "cspider_train_03637_clarified",
+        "source_id": "cspider_train_03637",
+        "control_id": "cspider_train_03649",
+        "replays": 2,
+        "cleaned_precheck_ex": 1
+      }
+    ],
+    "source": {
+      "status": "precheck_prepared",
+      "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+      "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+      "review_sha256": "c5f83b5668834c7b8be522222508a4c9191289ff67387e3ae4c07021affe4127",
+      "audited_rows": 163,
+      "clarified_rows": 90,
+      "quarantined_rows": 73,
+      "common_rows": 768,
+      "common_databases": 145,
+      "packet_rows": 90,
+      "packet_strata_control_match": true,
+      "seed": 20261201,
+      "initial_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+      "configs": {
+        "cleaned_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/cleaned_packet/inference.json",
+        "control_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/control_packet/inference.json",
+        "validation": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/validation/inference.json"
+      },
+      "test_set_used": false,
+      "all_163_excluded_from_common_and_control": true,
+      "notes": "90条为助手语义审阅后的派生问句，原SQL不变；未宣称独立人工认证。73条未充分核查项隔离，不自动重标。目标策略同时包含问句澄清与困难例回放，不能单独归因于其中一项。"
+    },
+    "training_only_hard_mining": true,
+    "same_examples_and_replay_counts": true,
+    "additional_quarantine_source_ids": [
+      "cspider_train_06237"
+    ],
+    "audit_revision": 2,
+    "same_token_budget": false,
+    "note": "两组同1024条，唯一ID数量见groups、相同复制次数，共享768条背景；数据库覆盖见groups，匹配SQL关键词结构及近似长度，但总token不完全相同。"
+  },
+  "current_micro_batch": 2,
+  "training_attempts": [
+    [
+      {
+        "label": "audited_replay",
+        "micro_batch": 4,
+        "oom": true,
+        "returncode": 1,
+        "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_audited_replay/logs/training_batch4.log"
+      },
+      {
+        "label": "uniform_replay",
+        "micro_batch": 4,
+        "status": "not_started_coordinator_context_wait"
+      }
+    ],
+    [
+      {
+        "label": "uniform_replay",
+        "gpu_index": 0,
+        "micro_batch": 2,
+        "returncode": 0,
+        "oom": false,
+        "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_uniform_replay/logs/training_batch2.log"
+      },
+      {
+        "label": "audited_replay",
+        "gpu_index": 1,
+        "micro_batch": 2,
+        "returncode": 0,
+        "oom": false,
+        "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_audited_replay/logs/training_batch2.log"
+      }
+    ]
+  ],
+  "next_micro_batch": 2,
+  "scheduler_fix": "主进程CUDA_VISIBLE_DEVICES设为空，仅训练/推理子进程分配实际GPU；恢复已完成预诊断和固定数据，两组统一batch2。",
+  "audit_revision": {
+    "revision": 2,
+    "excluded_source_ids": [
+      "cspider_train_06237"
+    ],
+    "reason": "数据库实际Class为舰船类别、Rank为军衔；派生问句级别有歧义。该题及配对控制项不进入正式回放；排除依据来自训练DB，未查看本轮验证结果选数据。",
+    "previous_training_manifest": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/audited_replay/data/training_manifest_audit_v1.json",
+    "previous_attempts_kept": true
+  },
+  "final_micro_batch": 2,
+  "final_export_proof": {
+    "uniform_replay": {
+      "final_global_step": 128,
+      "load_best_model_at_end": false,
+      "final_export": "/data/SchemaTune-Qwen/outputs/cspider/sft_uniform_replay/adapter",
+      "final_export_sha256": "b2a2f6a3336a0f91f1a971f97f11a1dfa6cb0de12f41367797df30c416935170",
+      "checkpoint64_sha256": "a5ed5b8b3723ed703f898945d289e0444656adea4f7b5ac331ed51d5d17221b6",
+      "reason": "框架save_total_limit=1清理了编号128检查点，但在128步完成后导出的根目录Adapter是实际终点权重，且与64步权重不同。"
+    },
+    "audited_replay": {
+      "final_global_step": 128,
+      "load_best_model_at_end": false,
+      "final_export": "/data/SchemaTune-Qwen/outputs/cspider/sft_audited_replay/adapter",
+      "final_export_sha256": "57922e10c42b8625ea40cf7f41d4f266c6f867f81afb7db25d1153404f8b1f91",
+      "checkpoint64_sha256": "3417a2dad2ebb34e7d357634c12569d397b97f3a6b6fed5d66ee557ad1a1ff6a",
+      "reason": "框架save_total_limit=1清理了编号128检查点，但在128步完成后导出的根目录Adapter是实际终点权重，且与64步权重不同。"
+    }
+  },
+  "validation_batch_metadata": {
+    "uniform_replay": {
+      "generation_seconds": 290.753,
+      "peak_gpu_memory_gib": 17.773,
+      "actual_batch_sizes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        10
+      ],
+      "batch_size_changes": []
+    },
+    "audited_replay": {
+      "generation_seconds": 341.169,
+      "peak_gpu_memory_gib": 17.773,
+      "actual_batch_sizes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        10
+      ],
+      "batch_size_changes": []
+    }
+  },
+  "metrics": {
+    "initial_model": {
+      "total": 1034,
+      "executable_count": 969,
+      "execution_match_count": 681,
+      "em_count": 639,
+      "executable_rate": 0.937137330754352,
+      "execution_accuracy": 0.6586073500967118,
+      "spider_em": 0.6179883945841392,
+      "spider_em_normalized": 0.6179883945841392,
+      "em_normalized_status_counts": {
+        "ok": 959,
+        "prediction_parse_error": 72,
+        "gold_parse_error": 2,
+        "invalid_single_query": 1
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 969,
+        "error": 65
+      },
+      "gold_status_counts": {
+        "ok": 1034
+      },
+      "em_status_counts": {
+        "ok": 963,
+        "prediction_parse_error": 70,
+        "invalid_single_query": 1
+      },
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 494,
+        "execution_accuracy": 0.7027027027027027,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "dev",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/initial_model/validation/evaluation_gold.jsonl",
+      "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/initial_model/validation/predictions.jsonl",
+      "predictions_sha256": "ac0a0cb5db513f4397832e7a37fe3d652cd3c5ae184d52b3817cf9ac7acefe53",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "uniform_replay": {
+      "total": 1034,
+      "executable_count": 970,
+      "execution_match_count": 663,
+      "em_count": 638,
+      "executable_rate": 0.9381044487427466,
+      "execution_accuracy": 0.6411992263056093,
+      "spider_em": 0.6170212765957447,
+      "spider_em_normalized": 0.6170212765957447,
+      "em_normalized_status_counts": {
+        "ok": 957,
+        "prediction_parse_error": 73,
+        "gold_parse_error": 2,
+        "invalid_single_query": 2
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 970,
+        "error": 64
+      },
+      "gold_status_counts": {
+        "ok": 1034
+      },
+      "em_status_counts": {
+        "ok": 962,
+        "prediction_parse_error": 70,
+        "invalid_single_query": 2
+      },
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 479,
+        "execution_accuracy": 0.6813655761024182,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "dev",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/uniform_replay/validation/evaluation_gold.jsonl",
+      "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/uniform_replay/validation/predictions.jsonl",
+      "predictions_sha256": "022d7ff99da5f29e72c0fa32ec192f95e86e1b17797ef52e872c02ac71043882",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "audited_replay": {
+      "total": 1034,
+      "executable_count": 970,
+      "execution_match_count": 685,
+      "em_count": 638,
+      "executable_rate": 0.9381044487427466,
+      "execution_accuracy": 0.6624758220502901,
+      "spider_em": 0.6170212765957447,
+      "spider_em_normalized": 0.6170212765957447,
+      "em_normalized_status_counts": {
+        "ok": 960,
+        "prediction_parse_error": 69,
+        "gold_parse_error": 1,
+        "invalid_single_query": 4
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 970,
+        "error": 64
+      },
+      "gold_status_counts": {
+        "ok": 1034
+      },
+      "em_status_counts": {
+        "ok": 964,
+        "prediction_parse_error": 66,
+        "invalid_single_query": 4
+      },
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 488,
+        "execution_accuracy": 0.6941678520625889,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "dev",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/audited_replay/validation/evaluation_gold.jsonl",
+      "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/audited_replay/validation/predictions.jsonl",
+      "predictions_sha256": "cff7e250f665157839c3ea74880189a80476d43ed098285452c206ca666149f3",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    }
+  },
+  "comparisons": {
+    "initial_vs_uniform": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/initial_model/validation",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/uniform_replay/validation",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 0,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.937137330754352,
+          "candidate": 0.9381044487427466,
+          "change_percentage_points": 0.09671179883945502
+        },
+        "execution_accuracy": {
+          "baseline": 0.6586073500967118,
+          "candidate": 0.6411992263056093,
+          "change_percentage_points": -1.7408123791102459
+        },
+        "spider_em": {
+          "baseline": 0.6179883945841392,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": -0.09671179883945502
+        },
+        "spider_em_normalized": {
+          "baseline": 0.6179883945841392,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": -0.09671179883945502
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.7027027027027027,
+          "candidate": 0.6813655761024182,
+          "total": 703,
+          "coverage": 0.6798839458413927,
+          "baseline_correct": 494,
+          "candidate_correct": 479,
+          "change_percentage_points": -2.133712660028453
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 645,
+        "both_wrong": 335,
+        "regressed": 36,
+        "fixed": 18
+      },
+      "reliable_subset_changes": {
+        "both_correct": 468,
+        "both_wrong": 198,
+        "regressed": 26,
+        "fixed": 11
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 959,
+          "prediction_parse_error": 72,
+          "gold_parse_error": 2,
+          "invalid_single_query": 1
+        },
+        "candidate": {
+          "ok": 957,
+          "prediction_parse_error": 73,
+          "gold_parse_error": 2,
+          "invalid_single_query": 2
+        }
+      }
+    },
+    "initial_vs_audited": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/initial_model/validation",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/audited_replay/validation",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 1,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.937137330754352,
+          "candidate": 0.9381044487427466,
+          "change_percentage_points": 0.09671179883945502
+        },
+        "execution_accuracy": {
+          "baseline": 0.6586073500967118,
+          "candidate": 0.6624758220502901,
+          "change_percentage_points": 0.3868471953578312
+        },
+        "spider_em": {
+          "baseline": 0.6179883945841392,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": -0.09671179883945502
+        },
+        "spider_em_normalized": {
+          "baseline": 0.6179883945841392,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": -0.09671179883945502
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.7027027027027027,
+          "candidate": 0.6941678520625889,
+          "total": 703,
+          "coverage": 0.6798839458413927,
+          "baseline_correct": 494,
+          "candidate_correct": 488,
+          "change_percentage_points": -0.8534850640113834
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 651,
+        "both_wrong": 319,
+        "regressed": 30,
+        "fixed": 34
+      },
+      "reliable_subset_changes": {
+        "both_correct": 469,
+        "both_wrong": 190,
+        "regressed": 25,
+        "fixed": 19
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 959,
+          "prediction_parse_error": 72,
+          "gold_parse_error": 2,
+          "invalid_single_query": 1
+        },
+        "candidate": {
+          "ok": 960,
+          "prediction_parse_error": 69,
+          "gold_parse_error": 1,
+          "invalid_single_query": 4
+        }
+      }
+    },
+    "uniform_vs_audited": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/uniform_replay/validation",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/audited_replay/audited_replay/validation",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 1,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.9381044487427466,
+          "candidate": 0.9381044487427466,
+          "change_percentage_points": 0.0
+        },
+        "execution_accuracy": {
+          "baseline": 0.6411992263056093,
+          "candidate": 0.6624758220502901,
+          "change_percentage_points": 2.127659574468077
+        },
+        "spider_em": {
+          "baseline": 0.6170212765957447,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": 0.0
+        },
+        "spider_em_normalized": {
+          "baseline": 0.6170212765957447,
+          "candidate": 0.6170212765957447,
+          "change_percentage_points": 0.0
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.6813655761024182,
+          "candidate": 0.6941678520625889,
+          "total": 703,
+          "coverage": 0.6798839458413927,
+          "baseline_correct": 479,
+          "candidate_correct": 488,
+          "change_percentage_points": 1.2802275960170695
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 644,
+        "both_wrong": 330,
+        "fixed": 41,
+        "regressed": 19
+      },
+      "reliable_subset_changes": {
+        "both_correct": 465,
+        "both_wrong": 201,
+        "fixed": 23,
+        "regressed": 14
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 957,
+          "prediction_parse_error": 73,
+          "gold_parse_error": 2,
+          "invalid_single_query": 2
+        },
+        "candidate": {
+          "ok": 960,
+          "prediction_parse_error": 69,
+          "gold_parse_error": 1,
+          "invalid_single_query": 4
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "decision": "保留原候选；审计回放优于普通回放，但未同时改善起点的来源一致EX和JOIN。",
+    "initial_to_audited_full_net": 4,
+    "initial_to_audited_source_consistent_net": -6,
+    "uniform_to_audited_full_net": 22,
+    "uniform_to_audited_source_consistent_net": 9,
+    "feature_source_consistent": {
+      "JOIN": {
+        "initial_vs_uniform": {
+          "total": 253,
+          "baseline_correct": 142,
+          "candidate_correct": 138,
+          "fixed": 7,
+          "regressed": 11
+        },
+        "initial_vs_audited": {
+          "total": 253,
+          "baseline_correct": 142,
+          "candidate_correct": 139,
+          "fixed": 11,
+          "regressed": 14
+        },
+        "uniform_vs_audited": {
+          "total": 253,
+          "baseline_correct": 138,
+          "candidate_correct": 139,
+          "fixed": 8,
+          "regressed": 7
+        }
+      },
+      "WHERE": {
+        "initial_vs_uniform": {
+          "total": 168,
+          "baseline_correct": 112,
+          "candidate_correct": 106,
+          "fixed": 1,
+          "regressed": 7
+        },
+        "initial_vs_audited": {
+          "total": 168,
+          "baseline_correct": 112,
+          "candidate_correct": 107,
+          "fixed": 3,
+          "regressed": 8
+        },
+        "uniform_vs_audited": {
+          "total": 168,
+          "baseline_correct": 106,
+          "candidate_correct": 107,
+          "fixed": 5,
+          "regressed": 4
+        }
+      },
+      "GROUP_BY": {
+        "initial_vs_uniform": {
+          "total": 261,
+          "baseline_correct": 158,
+          "candidate_correct": 156,
+          "fixed": 7,
+          "regressed": 9
+        },
+        "initial_vs_audited": {
+          "total": 261,
+          "baseline_correct": 158,
+          "candidate_correct": 159,
+          "fixed": 13,
+          "regressed": 12
+        },
+        "uniform_vs_audited": {
+          "total": 261,
+          "baseline_correct": 156,
+          "candidate_correct": 159,
+          "fixed": 11,
+          "regressed": 8
+        }
+      }
+    },
+    "test_set_used": false,
+    "claim_limit": "单种子、短续训；问句对齐/失败选择/回放整体干预，不能单独归因。"
+  },
+  "report": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/audited_replay/results.md"
+}

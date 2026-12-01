@@ -1,0 +1,23 @@
+{
+  "status": "precheck_prepared",
+  "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+  "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+  "review_sha256": "c5f83b5668834c7b8be522222508a4c9191289ff67387e3ae4c07021affe4127",
+  "audited_rows": 163,
+  "clarified_rows": 90,
+  "quarantined_rows": 73,
+  "common_rows": 768,
+  "common_databases": 145,
+  "packet_rows": 90,
+  "packet_strata_control_match": true,
+  "seed": 20261201,
+  "initial_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+  "configs": {
+    "cleaned_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/cleaned_packet/inference.json",
+    "control_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/control_packet/inference.json",
+    "validation": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/validation/inference.json"
+  },
+  "test_set_used": false,
+  "all_163_excluded_from_common_and_control": true,
+  "notes": "90条为助手语义审阅后的派生问句，原SQL不变；未宣称独立人工认证。73条未充分核查项隔离，不自动重标。目标策略同时包含问句澄清与困难例回放，不能单独归因于其中一项。"
+}

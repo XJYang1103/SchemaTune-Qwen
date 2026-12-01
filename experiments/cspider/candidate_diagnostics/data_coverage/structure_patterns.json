@@ -1,0 +1,41 @@
+{
+  "before_filter": {
+    "total": 8597,
+    "patterns": {
+      "WHERE": 2243,
+      "none_of_three": 1609,
+      "WHERE+JOIN": 2406,
+      "GROUP BY": 820,
+      "JOIN+GROUP BY": 741,
+      "JOIN": 390,
+      "WHERE+GROUP BY": 130,
+      "WHERE+JOIN+GROUP BY": 258
+    }
+  },
+  "after_filter": {
+    "total": 5233,
+    "patterns": {
+      "WHERE": 971,
+      "none_of_three": 1608,
+      "GROUP BY": 818,
+      "JOIN+GROUP BY": 740,
+      "JOIN": 387,
+      "WHERE+JOIN": 509,
+      "WHERE+GROUP BY": 86,
+      "WHERE+JOIN+GROUP BY": 114
+    }
+  },
+  "diagnostic_sample": {
+    "total": 1024,
+    "patterns": {
+      "none_of_three": 219,
+      "WHERE": 183,
+      "WHERE+JOIN": 125,
+      "JOIN+GROUP BY": 148,
+      "WHERE+GROUP BY": 38,
+      "GROUP BY": 165,
+      "JOIN": 116,
+      "WHERE+JOIN+GROUP BY": 30
+    }
+  }
+}

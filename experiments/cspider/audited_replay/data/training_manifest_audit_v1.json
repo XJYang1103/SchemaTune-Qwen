@@ -1,0 +1,865 @@
+{
+  "groups": {
+    "uniform_replay": {
+      "rows": 1024,
+      "unique_ids": 858,
+      "databases": 145,
+      "max_tokens": 3000,
+      "mean_tokens": 485.064453125,
+      "total_tokens_per_pass": 496706,
+      "train_file_sha256": "f596238f5647732f47a5e8575a3c16253d510e55f6e3cc02ab91b02838ac365f",
+      "replay_distribution": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        6,
+        2,
+        1,
+        5,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        4,
+        2,
+        6,
+        2,
+        2,
+        4,
+        2,
+        2,
+        1,
+        4,
+        7,
+        3,
+        2,
+        3,
+        2,
+        1,
+        4,
+        3,
+        4,
+        10,
+        1,
+        3,
+        4,
+        7,
+        1,
+        1,
+        1,
+        5,
+        1,
+        5,
+        5,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        7,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        6,
+        2,
+        6,
+        1,
+        5,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2
+      ]
+    },
+    "audited_replay": {
+      "rows": 1024,
+      "unique_ids": 858,
+      "databases": 145,
+      "max_tokens": 3000,
+      "mean_tokens": 485.615234375,
+      "total_tokens_per_pass": 497270,
+      "train_file_sha256": "92aab667af3a9f38e32376ab85623f2cb59aa5c688d2f9e331edbf2fa1a9d932",
+      "replay_distribution": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        6,
+        2,
+        1,
+        5,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        4,
+        2,
+        6,
+        2,
+        2,
+        4,
+        2,
+        2,
+        1,
+        4,
+        7,
+        3,
+        2,
+        3,
+        2,
+        1,
+        4,
+        3,
+        4,
+        10,
+        1,
+        3,
+        4,
+        7,
+        1,
+        1,
+        1,
+        5,
+        1,
+        5,
+        5,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        7,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        6,
+        2,
+        6,
+        1,
+        5,
+        5,
+        3,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2
+      ]
+    }
+  },
+  "paired_packet": [
+    {
+      "cleaned_id": "cspider_train_04090_clarified",
+      "source_id": "cspider_train_04090",
+      "control_id": "cspider_train_04091",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01804_clarified",
+      "source_id": "cspider_train_01804",
+      "control_id": "cspider_train_02494",
+      "replays": 4,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06237_clarified",
+      "source_id": "cspider_train_06237",
+      "control_id": "cspider_train_06249",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06498_clarified",
+      "source_id": "cspider_train_06498",
+      "control_id": "cspider_train_02503",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06516_clarified",
+      "source_id": "cspider_train_06516",
+      "control_id": "cspider_train_05020",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02492_clarified",
+      "source_id": "cspider_train_02492",
+      "control_id": "cspider_train_02493",
+      "replays": 6,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02317_clarified",
+      "source_id": "cspider_train_02317",
+      "control_id": "cspider_train_06212",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06514_clarified",
+      "source_id": "cspider_train_06514",
+      "control_id": "cspider_train_01856",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01177_clarified",
+      "source_id": "cspider_train_01177",
+      "control_id": "cspider_train_02630",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_00516_clarified",
+      "source_id": "cspider_train_00516",
+      "control_id": "cspider_train_00656",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_00655_clarified",
+      "source_id": "cspider_train_00655",
+      "control_id": "cspider_train_00494",
+      "replays": 3,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_04611_clarified",
+      "source_id": "cspider_train_04611",
+      "control_id": "cspider_train_02723",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04608_clarified",
+      "source_id": "cspider_train_04608",
+      "control_id": "cspider_train_01989",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01674_clarified",
+      "source_id": "cspider_train_01674",
+      "control_id": "cspider_train_06958",
+      "replays": 2,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06534_clarified",
+      "source_id": "cspider_train_06534",
+      "control_id": "cspider_train_02558",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06613_clarified",
+      "source_id": "cspider_train_06613",
+      "control_id": "cspider_train_03070",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_00950_clarified",
+      "source_id": "cspider_train_00950",
+      "control_id": "cspider_train_03052",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06607_clarified",
+      "source_id": "cspider_train_06607",
+      "control_id": "cspider_train_03025",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01642_clarified",
+      "source_id": "cspider_train_01642",
+      "control_id": "cspider_train_01839",
+      "replays": 2,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06165_clarified",
+      "source_id": "cspider_train_06165",
+      "control_id": "cspider_train_06201",
+      "replays": 6,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_03395_clarified",
+      "source_id": "cspider_train_03395",
+      "control_id": "cspider_train_04543",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06202_clarified",
+      "source_id": "cspider_train_06202",
+      "control_id": "cspider_train_06176",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06199_clarified",
+      "source_id": "cspider_train_06199",
+      "control_id": "cspider_train_04581",
+      "replays": 4,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01938_clarified",
+      "source_id": "cspider_train_01938",
+      "control_id": "cspider_train_01021",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01016_clarified",
+      "source_id": "cspider_train_01016",
+      "control_id": "cspider_train_01943",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04562_clarified",
+      "source_id": "cspider_train_04562",
+      "control_id": "cspider_train_06371",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04107_clarified",
+      "source_id": "cspider_train_04107",
+      "control_id": "cspider_train_01289",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01278_clarified",
+      "source_id": "cspider_train_01278",
+      "control_id": "cspider_train_02151",
+      "replays": 7,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02771_clarified",
+      "source_id": "cspider_train_02771",
+      "control_id": "cspider_train_02762",
+      "replays": 3,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01292_clarified",
+      "source_id": "cspider_train_01292",
+      "control_id": "cspider_train_02093",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06985_clarified",
+      "source_id": "cspider_train_06985",
+      "control_id": "cspider_train_06967",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06855_clarified",
+      "source_id": "cspider_train_06855",
+      "control_id": "cspider_train_01043",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01892_clarified",
+      "source_id": "cspider_train_01892",
+      "control_id": "cspider_train_02008",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06871_clarified",
+      "source_id": "cspider_train_06871",
+      "control_id": "cspider_train_06872",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02026_clarified",
+      "source_id": "cspider_train_02026",
+      "control_id": "cspider_train_02015",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05609_clarified",
+      "source_id": "cspider_train_05609",
+      "control_id": "cspider_train_05617",
+      "replays": 4,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01083_clarified",
+      "source_id": "cspider_train_01083",
+      "control_id": "cspider_train_01073",
+      "replays": 10,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06744_clarified",
+      "source_id": "cspider_train_06744",
+      "control_id": "cspider_train_03585",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06789_clarified",
+      "source_id": "cspider_train_06789",
+      "control_id": "cspider_train_05432",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03603_clarified",
+      "source_id": "cspider_train_03603",
+      "control_id": "cspider_train_06780",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_03556_clarified",
+      "source_id": "cspider_train_03556",
+      "control_id": "cspider_train_03582",
+      "replays": 7,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_03599_clarified",
+      "source_id": "cspider_train_03599",
+      "control_id": "cspider_train_03559",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05483_clarified",
+      "source_id": "cspider_train_05483",
+      "control_id": "cspider_train_02380",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05498_clarified",
+      "source_id": "cspider_train_05498",
+      "control_id": "cspider_train_02350",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_02356_clarified",
+      "source_id": "cspider_train_02356",
+      "control_id": "cspider_train_02357",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_03356_clarified",
+      "source_id": "cspider_train_03356",
+      "control_id": "cspider_train_00686",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03382_clarified",
+      "source_id": "cspider_train_03382",
+      "control_id": "cspider_train_03381",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_00737_clarified",
+      "source_id": "cspider_train_00737",
+      "control_id": "cspider_train_00738",
+      "replays": 5,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03863_clarified",
+      "source_id": "cspider_train_03863",
+      "control_id": "cspider_train_03861",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04814_clarified",
+      "source_id": "cspider_train_04814",
+      "control_id": "cspider_train_04813",
+      "replays": 3,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_04817_clarified",
+      "source_id": "cspider_train_04817",
+      "control_id": "cspider_train_04818",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05871_clarified",
+      "source_id": "cspider_train_05871",
+      "control_id": "cspider_train_06436",
+      "replays": 2,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_05868_clarified",
+      "source_id": "cspider_train_05868",
+      "control_id": "cspider_train_06421",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05867_clarified",
+      "source_id": "cspider_train_05867",
+      "control_id": "cspider_train_06422",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05884_clarified",
+      "source_id": "cspider_train_05884",
+      "control_id": "cspider_train_00162",
+      "replays": 7,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_07956_clarified",
+      "source_id": "cspider_train_07956",
+      "control_id": "cspider_train_00110",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_06412_clarified",
+      "source_id": "cspider_train_06412",
+      "control_id": "cspider_train_00177",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_00113_clarified",
+      "source_id": "cspider_train_00113",
+      "control_id": "cspider_train_00183",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_00192_clarified",
+      "source_id": "cspider_train_00192",
+      "control_id": "cspider_train_00190",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03801_clarified",
+      "source_id": "cspider_train_03801",
+      "control_id": "cspider_train_04677",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_00332_clarified",
+      "source_id": "cspider_train_00332",
+      "control_id": "cspider_train_06890",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04689_clarified",
+      "source_id": "cspider_train_04689",
+      "control_id": "cspider_train_05596",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05379_clarified",
+      "source_id": "cspider_train_05379",
+      "control_id": "cspider_train_05378",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03229_clarified",
+      "source_id": "cspider_train_03229",
+      "control_id": "cspider_train_03264",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03258_clarified",
+      "source_id": "cspider_train_03258",
+      "control_id": "cspider_train_03257",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03267_clarified",
+      "source_id": "cspider_train_03267",
+      "control_id": "cspider_train_03326",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03312_clarified",
+      "source_id": "cspider_train_03312",
+      "control_id": "cspider_train_03317",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_04526_clarified",
+      "source_id": "cspider_train_04526",
+      "control_id": "cspider_train_04525",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01974_clarified",
+      "source_id": "cspider_train_01974",
+      "control_id": "cspider_train_00102",
+      "replays": 1,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_04168_clarified",
+      "source_id": "cspider_train_04168",
+      "control_id": "cspider_train_08503",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_00857_clarified",
+      "source_id": "cspider_train_00857",
+      "control_id": "cspider_train_00851",
+      "replays": 3,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_00840_clarified",
+      "source_id": "cspider_train_00840",
+      "control_id": "cspider_train_06317",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_06329_clarified",
+      "source_id": "cspider_train_06329",
+      "control_id": "cspider_train_06346",
+      "replays": 6,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01322_clarified",
+      "source_id": "cspider_train_01322",
+      "control_id": "cspider_train_01326",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01386_clarified",
+      "source_id": "cspider_train_01386",
+      "control_id": "cspider_train_01451",
+      "replays": 6,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_01385_clarified",
+      "source_id": "cspider_train_01385",
+      "control_id": "cspider_train_01383",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01387_clarified",
+      "source_id": "cspider_train_01387",
+      "control_id": "cspider_train_01368",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02109_clarified",
+      "source_id": "cspider_train_02109",
+      "control_id": "cspider_train_02117",
+      "replays": 5,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02130_clarified",
+      "source_id": "cspider_train_02130",
+      "control_id": "cspider_train_02126",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01296_clarified",
+      "source_id": "cspider_train_01296",
+      "control_id": "cspider_train_01295",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01302_clarified",
+      "source_id": "cspider_train_01302",
+      "control_id": "cspider_train_04774",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_01303_clarified",
+      "source_id": "cspider_train_01303",
+      "control_id": "cspider_train_04858",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_04726_clarified",
+      "source_id": "cspider_train_04726",
+      "control_id": "cspider_train_02854",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_02857_clarified",
+      "source_id": "cspider_train_02857",
+      "control_id": "cspider_train_03104",
+      "replays": 4,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_02851_clarified",
+      "source_id": "cspider_train_02851",
+      "control_id": "cspider_train_03123",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_05898_clarified",
+      "source_id": "cspider_train_05898",
+      "control_id": "cspider_train_05897",
+      "replays": 2,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_05960_clarified",
+      "source_id": "cspider_train_05960",
+      "control_id": "cspider_train_05959",
+      "replays": 1,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_02228_clarified",
+      "source_id": "cspider_train_02228",
+      "control_id": "cspider_train_03903",
+      "replays": 3,
+      "cleaned_precheck_ex": 1
+    },
+    {
+      "cleaned_id": "cspider_train_03951_clarified",
+      "source_id": "cspider_train_03951",
+      "control_id": "cspider_train_03943",
+      "replays": 1,
+      "cleaned_precheck_ex": 0
+    },
+    {
+      "cleaned_id": "cspider_train_03637_clarified",
+      "source_id": "cspider_train_03637",
+      "control_id": "cspider_train_03649",
+      "replays": 2,
+      "cleaned_precheck_ex": 1
+    }
+  ],
+  "source": {
+    "status": "precheck_prepared",
+    "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+    "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+    "review_sha256": "c5f83b5668834c7b8be522222508a4c9191289ff67387e3ae4c07021affe4127",
+    "audited_rows": 163,
+    "clarified_rows": 90,
+    "quarantined_rows": 73,
+    "common_rows": 768,
+    "common_databases": 145,
+    "packet_rows": 90,
+    "packet_strata_control_match": true,
+    "seed": 20261201,
+    "initial_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-984",
+    "configs": {
+      "cleaned_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/cleaned_packet/inference.json",
+      "control_packet": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/control_packet/inference.json",
+      "validation": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/audited_replay/before_training/validation/inference.json"
+    },
+    "test_set_used": false,
+    "all_163_excluded_from_common_and_control": true,
+    "notes": "90条为助手语义审阅后的派生问句，原SQL不变；未宣称独立人工认证。73条未充分核查项隔离，不自动重标。目标策略同时包含问句澄清与困难例回放，不能单独归因于其中一项。"
+  },
+  "training_only_hard_mining": true,
+  "same_examples_and_replay_counts": true,
+  "same_token_budget": false,
+  "note": "两组同1024条/858个唯一ID、相同复制次数，共享768条背景；数据库覆盖见groups，匹配SQL关键词结构及近似长度，但总token不完全相同。"
+}

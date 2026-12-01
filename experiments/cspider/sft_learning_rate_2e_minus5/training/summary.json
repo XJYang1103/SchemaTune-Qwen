@@ -1,0 +1,296 @@
+{
+  "name": "sft_learning_rate_2e_minus5",
+  "status": "completed",
+  "changed_factor": "learning_rate",
+  "candidate_value": 2e-05,
+  "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_learning_rate_2e_minus5/train.yaml",
+  "config_sha256": "42861e5c26676dc7da642b8de74f3f63076b7c69356a34d12a2a9ab2e3809575",
+  "config_differences": {
+    "learning_rate": {
+      "baseline": 5e-05,
+      "candidate": 2e-05
+    },
+    "output_dir": {
+      "baseline": "/data/SchemaTune-Qwen/outputs/cspider/sft_lower_learning_rate/adapter",
+      "candidate": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter"
+    }
+  },
+  "output_directory": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter",
+  "inference_config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/sft_learning_rate_2e_minus5/inference.json",
+  "evaluation_directory": "/data/SchemaTune-Qwen/evaluations/cspider/sft_learning_rate_2e_minus5/validation_batch16",
+  "hypothesis": "减小更新步幅，检验能否减少泛化退步",
+  "gpu_index": 1,
+  "pid": 3933954,
+  "current_log": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/logs/inference.log",
+  "process_history": [
+    {
+      "stage": "training",
+      "gpu_index": 1,
+      "pid": 3869544,
+      "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/logs/training.log"
+    },
+    {
+      "stage": "inference",
+      "gpu_index": 1,
+      "pid": 3933954,
+      "log": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/logs/inference.log"
+    }
+  ],
+  "last_observed_step": 984,
+  "best_checkpoint": "/data/SchemaTune-Qwen/outputs/cspider/sft_learning_rate_2e_minus5/adapter/checkpoint-328",
+  "best_eval_loss": 0.22817698121070862,
+  "epoch_evaluations": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.22817698121070862,
+      "eval_runtime": 141.1719,
+      "eval_samples_per_second": 4.98,
+      "eval_steps_per_second": 4.98,
+      "step": 328
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.22865593433380127,
+      "eval_runtime": 141.188,
+      "eval_samples_per_second": 4.979,
+      "eval_steps_per_second": 4.979,
+      "step": 656
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 0.23400485515594482,
+      "eval_runtime": 141.1052,
+      "eval_samples_per_second": 4.982,
+      "eval_steps_per_second": 4.982,
+      "step": 984
+    }
+  ],
+  "train_results": {
+    "epoch": 3.0,
+    "total_flos": 2.2146232268771328e+17,
+    "train_loss": 0.2585891169927469,
+    "train_runtime": 12451.1753,
+    "train_samples_per_second": 1.261,
+    "train_steps_per_second": 0.079
+  },
+  "inference_metadata": {
+    "generation_seconds": 380.129,
+    "peak_gpu_memory_gib": 12.652,
+    "actual_batch_sizes": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      10
+    ],
+    "batch_size_changes": []
+  },
+  "metrics": {
+    "execution_accuracy": 0.655705996131528,
+    "executable_rate": 0.941972920696325,
+    "spider_em": 0.59284332688588,
+    "spider_em_normalized": 0.5918762088974855,
+    "reliable_execution_subset": {
+      "total": 703,
+      "coverage": 0.6798839458413927,
+      "execution_match_count": 484,
+      "execution_accuracy": 0.6884779516358464,
+      "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+    }
+  },
+  "comparisons": {
+    "current_best": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/sft_lower_learning_rate/validation_batch16",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/sft_learning_rate_2e_minus5/validation_batch16",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 1,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.9274661508704062,
+          "candidate": 0.941972920696325,
+          "change_percentage_points": 1.4506769825918808
+        },
+        "execution_accuracy": {
+          "baseline": 0.6615087040618955,
+          "candidate": 0.655705996131528,
+          "change_percentage_points": -0.5802707930367523
+        },
+        "spider_em": {
+          "baseline": 0.6083172147001934,
+          "candidate": 0.59284332688588,
+          "change_percentage_points": -1.5473887814313358
+        },
+        "spider_em_normalized": {
+          "baseline": 0.6083172147001934,
+          "candidate": 0.5918762088974855,
+          "change_percentage_points": -1.6441005802707909
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.6970128022759602,
+          "candidate": 0.6884779516358464,
+          "total": 703,
+          "coverage": 0.6798839458413927,
+          "baseline_correct": 490,
+          "candidate_correct": 484,
+          "change_percentage_points": -0.8534850640113834
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 627,
+        "both_wrong": 299,
+        "regressed": 57,
+        "fixed": 51
+      },
+      "reliable_subset_changes": {
+        "both_correct": 446,
+        "both_wrong": 175,
+        "regressed": 44,
+        "fixed": 38
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 949,
+          "prediction_parse_error": 83,
+          "gold_parse_error": 2
+        },
+        "candidate": {
+          "ok": 958,
+          "prediction_parse_error": 74,
+          "gold_parse_error": 2
+        }
+      }
+    },
+    "base_model": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/base_model/validation_batch16",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/sft_learning_rate_2e_minus5/validation_batch16",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 1,
+        "candidate": 1,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.9709864603481625,
+          "candidate": 0.941972920696325,
+          "change_percentage_points": -2.9013539651837505
+        },
+        "execution_accuracy": {
+          "baseline": 0.6431334622823984,
+          "candidate": 0.655705996131528,
+          "change_percentage_points": 1.2572533849129597
+        },
+        "spider_em": {
+          "baseline": 0.14313346228239845,
+          "candidate": 0.59284332688588,
+          "change_percentage_points": 44.97098646034816
+        },
+        "spider_em_normalized": {
+          "baseline": 0.38781431334622823,
+          "candidate": 0.5918762088974855,
+          "change_percentage_points": 20.406189555125724
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.6699857752489331,
+          "candidate": 0.6884779516358464,
+          "total": 703,
+          "coverage": 0.6798839458413927,
+          "baseline_correct": 471,
+          "candidate_correct": 484,
+          "change_percentage_points": 1.849217638691325
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 563,
+        "both_wrong": 254,
+        "regressed": 102,
+        "fixed": 115
+      },
+      "reliable_subset_changes": {
+        "both_correct": 400,
+        "regressed": 71,
+        "fixed": 84,
+        "both_wrong": 148
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 720,
+          "prediction_parse_error": 312,
+          "gold_parse_error": 2
+        },
+        "candidate": {
+          "ok": 958,
+          "prediction_parse_error": 74,
+          "gold_parse_error": 2
+        }
+      }
+    }
+  },
+  "test_set_used": false
+}

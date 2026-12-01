@@ -1,0 +1,80 @@
+{
+  "decision": "保留原候选；审计回放优于普通回放，但未同时改善起点的来源一致EX和JOIN。",
+  "initial_to_audited_full_net": 4,
+  "initial_to_audited_source_consistent_net": -6,
+  "uniform_to_audited_full_net": 22,
+  "uniform_to_audited_source_consistent_net": 9,
+  "feature_source_consistent": {
+    "JOIN": {
+      "initial_vs_uniform": {
+        "total": 253,
+        "baseline_correct": 142,
+        "candidate_correct": 138,
+        "fixed": 7,
+        "regressed": 11
+      },
+      "initial_vs_audited": {
+        "total": 253,
+        "baseline_correct": 142,
+        "candidate_correct": 139,
+        "fixed": 11,
+        "regressed": 14
+      },
+      "uniform_vs_audited": {
+        "total": 253,
+        "baseline_correct": 138,
+        "candidate_correct": 139,
+        "fixed": 8,
+        "regressed": 7
+      }
+    },
+    "WHERE": {
+      "initial_vs_uniform": {
+        "total": 168,
+        "baseline_correct": 112,
+        "candidate_correct": 106,
+        "fixed": 1,
+        "regressed": 7
+      },
+      "initial_vs_audited": {
+        "total": 168,
+        "baseline_correct": 112,
+        "candidate_correct": 107,
+        "fixed": 3,
+        "regressed": 8
+      },
+      "uniform_vs_audited": {
+        "total": 168,
+        "baseline_correct": 106,
+        "candidate_correct": 107,
+        "fixed": 5,
+        "regressed": 4
+      }
+    },
+    "GROUP_BY": {
+      "initial_vs_uniform": {
+        "total": 261,
+        "baseline_correct": 158,
+        "candidate_correct": 156,
+        "fixed": 7,
+        "regressed": 9
+      },
+      "initial_vs_audited": {
+        "total": 261,
+        "baseline_correct": 158,
+        "candidate_correct": 159,
+        "fixed": 13,
+        "regressed": 12
+      },
+      "uniform_vs_audited": {
+        "total": 261,
+        "baseline_correct": 156,
+        "candidate_correct": 159,
+        "fixed": 11,
+        "regressed": 8
+      }
+    }
+  },
+  "test_set_used": false,
+  "claim_limit": "单种子、短续训；问句对齐/失败选择/回放整体干预，不能单独归因。"
+}

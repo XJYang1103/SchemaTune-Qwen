@@ -1,0 +1,1974 @@
+{
+  "source_file": "/data/SchemaTune-Qwen/evaluations/cspider/candidate_diagnostics/shared_training_failures/details.jsonl",
+  "source_sha256": "3d1f8c3715b09e00bee12450f5cbff2ce74eabf937626e3ebd80404b157830c9",
+  "all_cases_surface_reviewed": 163,
+  "rephrased_cases": 90,
+  "records": [
+    {
+      "id": "cspider_train_04092",
+      "db_id": "student_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "找出教最多学生的老师的名字。",
+      "gold_sql": "SELECT T2.firstname ,  T2.lastname FROM list AS T1 JOIN teachers AS T2 ON T1.classroom  =  T2.classroom GROUP BY T2.firstname ,  T2.lastname ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04090",
+      "db_id": "student_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回每个“四年级”教室的学生总数。",
+      "gold_sql": "SELECT classroom ,  count(*) FROM list WHERE grade  =  \"4\" GROUP BY classroom",
+      "revised_question": "按教室统计四年级学生数，依次返回教室编号和学生人数。"
+    },
+    {
+      "id": "cspider_train_04478",
+      "db_id": "network_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "朋友的平均年龄最大的人是哪位？",
+      "gold_sql": "SELECT T2.name ,  avg(T1.age) FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.friend GROUP BY T2.name ORDER BY avg(T1.age) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04465",
+      "db_id": "network_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "比所有朋友中平均年龄小的朋友的不同名字是什么？",
+      "gold_sql": "SELECT DISTINCT T2.name FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.friend WHERE T1.age  <  (SELECT avg(age) FROM person)"
+    },
+    {
+      "id": "cspider_train_00217",
+      "db_id": "book_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "出版含义与Issues字段对应不明确。",
+      "original_question": "书的题目和出版是什么？",
+      "gold_sql": "SELECT Title ,  Issues FROM book"
+    },
+    {
+      "id": "cspider_train_05349",
+      "db_id": "manufactory_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "分组中选取非聚合产品名及并列最大值需核查。",
+      "original_question": "对于每个制造商的名字，他们最贵的产品的名称和价格是什么？",
+      "gold_sql": "SELECT T1.Name ,  max(T1.Price) ,  T2.name FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer  =  T2.code GROUP BY T2.name"
+    },
+    {
+      "id": "cspider_train_01804",
+      "db_id": "small_bank_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "查找每个帐户名称的支票帐户数。",
+      "gold_sql": "SELECT count(*) ,  T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid GROUP BY T1.name",
+      "revised_question": "按账户名称统计关联的支票账户记录数，依次返回记录数、账户名称。"
+    },
+    {
+      "id": "cspider_train_06237",
+      "db_id": "ship_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回每个班队长的平均年龄和最小年龄。",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  CLASS FROM captain GROUP BY CLASS",
+      "revised_question": "按船长的级别统计年龄，依次返回平均年龄、最小年龄、级别。"
+    },
+    {
+      "id": "cspider_train_06236",
+      "db_id": "ship_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "不同级别的船长平均年龄和最小年龄是多少？",
+      "gold_sql": "SELECT avg(age) ,  min(age) ,  CLASS FROM captain GROUP BY CLASS"
+    },
+    {
+      "id": "cspider_train_01815",
+      "db_id": "small_bank_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "存款余额最低的账户的名称和支票余额是多少？",
+      "gold_sql": "SELECT T2.balance ,  T1.name FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid JOIN savings AS T3 ON T1.custid  =  T3.custid ORDER BY T3.balance LIMIT 1"
+    },
+    {
+      "id": "cspider_train_01794",
+      "db_id": "small_bank_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "查找存款余额高于平均存款余额的账户的支票余额。",
+      "gold_sql": "SELECT T2.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid WHERE T1.name IN (SELECT T1.name FROM accounts AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid WHERE T2.balance  >  (SELECT avg(balance) FROM savings))"
+    },
+    {
+      "id": "cspider_train_06498",
+      "db_id": "scientist_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "需要300小时以上的项目的名称是什么？每个项目分配多少科学家？",
+      "gold_sql": "SELECT count(*) ,  T1.name FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project WHERE T1.hours  >  300 GROUP BY T1.name",
+      "revised_question": "对于所需工时超过300的项目，按项目名称统计分配记录数，依次返回分配数量和项目名称。"
+    },
+    {
+      "id": "cspider_train_06516",
+      "db_id": "scientist_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "需要最少的小时数的项目名称，以及被指派给它的科学家的名字是什么？",
+      "gold_sql": "SELECT T2.name ,  T3.name FROM assignedto AS T1 JOIN projects AS T2 ON T1.project  =  T2.code JOIN scientists AS T3 ON T1.scientist  =  T3.SSN WHERE T2.hours  =  (SELECT min(hours) FROM projects)",
+      "revised_question": "列出所需工时等于全部项目最小工时的项目，以及分配给这些项目的科学家，依次返回项目名称、科学家姓名。"
+    },
+    {
+      "id": "cspider_train_02492",
+      "db_id": "movie_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "除了导演为“空”之外，那些只拍了一部电影的导演叫什么名字？",
+      "gold_sql": "SELECT director FROM Movie WHERE director != \"null\" GROUP BY director HAVING count(*)  =  1",
+      "revised_question": "排除导演字段为文本null的记录，找出只导演过一部电影的导演姓名。"
+    },
+    {
+      "id": "cspider_train_01872",
+      "db_id": "wrestler",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题问摔跤手，SQL返回Reign众数。",
+      "original_question": "请展示统治最多的摔跤手。",
+      "gold_sql": "SELECT Reign FROM wrestler GROUP BY Reign ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04993",
+      "db_id": "soccer_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "分组最小值对应学校及并列处理需核查。",
+      "original_question": "每个省招生规模最小的学校叫什么名字？",
+      "gold_sql": "SELECT cName ,  state ,  min(enr) FROM college GROUP BY state"
+    },
+    {
+      "id": "cspider_train_05039",
+      "db_id": "soccer_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "其他大学量词与小于最大招生数不完全对应。",
+      "original_question": "那些招生人数比其他大学少的大学所在的省是什么？",
+      "gold_sql": "SELECT DISTINCT state FROM college WHERE enr  <  (SELECT max(enr) FROM college)"
+    },
+    {
+      "id": "cspider_train_02317",
+      "db_id": "perpetrator",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "哪些国家至少有两个犯罪者？",
+      "gold_sql": "SELECT Country ,  COUNT(*) FROM perpetrator GROUP BY Country HAVING COUNT(*)  >=  2",
+      "revised_question": "按国家统计犯罪者，返回犯罪者至少两人的国家及其人数，国家在前、人数在后。"
+    },
+    {
+      "id": "cspider_train_02502",
+      "db_id": "movie_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "列重复、分组非聚合输出及并列最高评分需核查。",
+      "original_question": "对于每个导演，返回导演的姓名以及他们导演所有电影中评价最高的片名以及该评价的值。忽略导演为“空”的电影。",
+      "gold_sql": "SELECT T2.title ,  T1.stars ,  T2.director ,  max(T1.stars) FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID  =  T2.mID WHERE director != \"null\" GROUP BY director"
+    },
+    {
+      "id": "cspider_train_01862",
+      "db_id": "wrestler",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "淘汰次数与Time字段含义有歧义。",
+      "original_question": "显示保持天数超过50天的摔跤选手的淘汰次数。",
+      "gold_sql": "SELECT T1.Time FROM elimination AS T1 JOIN wrestler AS T2 ON T1.Wrestler_ID  =  T2.Wrestler_ID WHERE T2.Days_held  >  50"
+    },
+    {
+      "id": "cspider_train_01863",
+      "db_id": "wrestler",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "淘汰次数与Time字段含义有歧义。",
+      "original_question": "保持天数超过50的摔跤运动员的淘汰次数是多少？",
+      "gold_sql": "SELECT T1.Time FROM elimination AS T1 JOIN wrestler AS T2 ON T1.Wrestler_ID  =  T2.Wrestler_ID WHERE T2.Days_held  >  50"
+    },
+    {
+      "id": "cspider_train_06514",
+      "db_id": "scientist_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按照项目名称的字母顺序而后按科学家姓名排序，所有科学家的姓名，他们的项目名称，以及科学家在每个项目上工作的时间是什么？",
+      "gold_sql": "SELECT T1.Name ,  T3.Name ,  T3.Hours FROM Scientists AS T1 JOIN AssignedTo AS T2 ON T1.SSN = T2.Scientist JOIN Projects AS T3 ON T2.Project = T3.Code ORDER BY T3.Name ,  T1.Name",
+      "revised_question": "列出科学家及其参与的项目，依次返回科学家姓名、项目名称、项目所需工时，按项目名称、科学家姓名依次升序排列。"
+    },
+    {
+      "id": "cspider_train_01177",
+      "db_id": "election_representative",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "选举的最低和最高票数是多少？",
+      "gold_sql": "SELECT min(Vote_Percent) ,  max(Vote_Percent) FROM election",
+      "revised_question": "查询选举记录中最低和最高的得票百分比，最低值在前。"
+    },
+    {
+      "id": "cspider_train_02633",
+      "db_id": "inn_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "三个最高价房间的名字和ID是什么？",
+      "gold_sql": "SELECT RoomId ,  roomName FROM Rooms ORDER BY basePrice DESC LIMIT 3;"
+    },
+    {
+      "id": "cspider_train_02418",
+      "db_id": "candidate_poll",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "哪个性别的平均不确定率最高。",
+      "gold_sql": "SELECT t1.sex FROM people AS t1 JOIN candidate AS t2 ON t1.people_id  =  t2.people_id GROUP BY t1.sex ORDER BY avg(t2.unsure_rate) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_00516",
+      "db_id": "allergy_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "每种过敏反应有多少学生？",
+      "gold_sql": "SELECT Allergy ,  count(*) FROM Has_allergy GROUP BY Allergy",
+      "revised_question": "按过敏类型统计过敏记录数，依次返回过敏类型和记录数。"
+    },
+    {
+      "id": "cspider_train_02582",
+      "db_id": "inn_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "分组后未聚合Rate排序与最高房价不严格对应。",
+      "original_question": "列出房价最高的房间的全名、房价、入住和退房日期。",
+      "gold_sql": "SELECT T2.roomName ,  T1.Rate ,  T1.CheckIn ,  T1.CheckOut FROM Reservations AS T1 JOIN Rooms AS T2 ON T1.Room  =  T2.RoomId GROUP BY T1.Room ORDER BY T1.Rate DESC LIMIT 1;"
+    },
+    {
+      "id": "cspider_train_00655",
+      "db_id": "journal_committee",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "编辑有哪些不同的年龄？每一个年龄段有多少编辑。",
+      "gold_sql": "SELECT Age ,  COUNT(*) FROM editor GROUP BY Age",
+      "revised_question": "按编辑年龄统计人数，依次返回年龄和编辑人数。"
+    },
+    {
+      "id": "cspider_train_00278",
+      "db_id": "twitter_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "f1/f2的关注方向及是否输出用户标识需核查。",
+      "original_question": "查找每个用户的追随者数量。",
+      "gold_sql": "SELECT count(*) FROM follows GROUP BY f1"
+    },
+    {
+      "id": "cspider_train_04611",
+      "db_id": "entertainment_awards",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "展示至少有两项艺术品提名的艺术节的名称和标识。",
+      "gold_sql": "SELECT T1.Festival_ID ,  T3.Festival_Name FROM nomination AS T1 JOIN artwork AS T2 ON T1.Artwork_ID  =  T2.Artwork_ID JOIN festival_detail AS T3 ON T1.Festival_ID  =  T3.Festival_ID GROUP BY T1.Festival_ID HAVING COUNT(*)  >=  2",
+      "revised_question": "列出至少有两条艺术品提名记录的艺术节，依次返回艺术节编号、艺术节名称。"
+    },
+    {
+      "id": "cspider_train_04608",
+      "db_id": "entertainment_awards",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "展示不同类型在2007的艺术节中被提名的艺术品。",
+      "gold_sql": "SELECT DISTINCT T2.Type FROM nomination AS T1 JOIN artwork AS T2 ON T1.Artwork_ID  =  T2.Artwork_ID JOIN festival_detail AS T3 ON T1.Festival_ID  =  T3.Festival_ID WHERE T3.Year  =  2007",
+      "revised_question": "列出2007年艺术节提名艺术品的不同类型。"
+    },
+    {
+      "id": "cspider_train_02813",
+      "db_id": "news_report",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题未指定排序字段，SQL按Event_Attendance排序。",
+      "original_question": "按升序显示记者姓名和他们报道的事件的名称。",
+      "gold_sql": "SELECT T3.Name ,  T2.Name FROM news_report AS T1 JOIN event AS T2 ON T1.Event_ID  =  T2.Event_ID JOIN journalist AS T3 ON T1.journalist_ID  =  T3.journalist_ID ORDER BY T2.Event_Attendance ASC"
+    },
+    {
+      "id": "cspider_train_03717",
+      "db_id": "mountain_photos",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题遗漏height>4000限制。",
+      "original_question": "有照片的山的id和名字是什么？",
+      "gold_sql": "SELECT T1.id ,  T1.name FROM mountain AS T1 JOIN photos AS T2 ON T1.id  =  T2.mountain_id WHERE T1.height  >  4000"
+    },
+    {
+      "id": "cspider_train_06948",
+      "db_id": "architecture",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "桥的平均长度是多少？",
+      "gold_sql": "SELECT avg(length_feet) FROM bridge"
+    },
+    {
+      "id": "cspider_train_01674",
+      "db_id": "theme_gallery",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回票价高于平均水平的艺术家姓名及其展览主题。",
+      "gold_sql": "SELECT T1.theme ,  T2.name FROM exhibition AS T1 JOIN artist AS T2 ON T1.artist_id  =  T2.artist_id WHERE T1.ticket_price  >  (SELECT avg(ticket_price) FROM exhibition)",
+      "revised_question": "列出票价高于全部展览平均票价的展览及其艺术家，依次返回展览主题、艺术家姓名。"
+    },
+    {
+      "id": "cspider_train_06518",
+      "db_id": "wine_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "最高分问题与SQL默认升序矛盾，英文来源也存在该矛盾。",
+      "original_question": "给出最高得分的葡萄酒的名称。",
+      "gold_sql": "SELECT Name FROM WINE ORDER BY Score LIMIT 1"
+    },
+    {
+      "id": "cspider_train_06534",
+      "db_id": "wine_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "“红”酒酿造的葡萄酒叫什么名字？",
+      "gold_sql": "SELECT DISTINCT T2.Name FROM GRAPES AS T1 JOIN WINE AS T2 ON T1.Grape  =  T2.Grape WHERE T1.Color  =  \"Red\"",
+      "revised_question": "列出由红色葡萄品种酿造的葡萄酒名称，名称去重。"
+    },
+    {
+      "id": "cspider_train_06520",
+      "db_id": "wine_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "最高分问题与SQL默认升序矛盾。",
+      "original_question": "最高的葡萄酒是在什么酿造厂被制造的？",
+      "gold_sql": "SELECT Winery FROM WINE ORDER BY SCORE LIMIT 1"
+    },
+    {
+      "id": "cspider_train_02554",
+      "db_id": "county_public_safety",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "显示在警察数量最多的省的城市名称。",
+      "gold_sql": "SELECT name FROM city WHERE county_ID  =  (SELECT county_ID FROM county_public_safety ORDER BY Police_officers DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_01703",
+      "db_id": "epinions_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "评分和rank/rating各字段语义需核查。",
+      "original_question": "查找评分高于3且平均评分高于5的项目的名称。",
+      "gold_sql": "SELECT T1.title FROM item AS T1 JOIN review AS T2 ON T1.i_id  =  T2.i_id WHERE T2.rank  >  3 INTERSECT SELECT T1.title FROM item AS T1 JOIN review AS T2 ON T1.i_id  =  T2.i_id GROUP BY T2.i_id HAVING avg(T2.rating)  >  5"
+    },
+    {
+      "id": "cspider_train_06613",
+      "db_id": "train_station",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示每列火车的列车名称和车站名称。",
+      "gold_sql": "SELECT T2.name ,  T3.name FROM train_station AS T1 JOIN station AS T2 ON T1.station_id  =  T2.station_id JOIN train AS T3 ON T3.train_id  =  T1.train_id",
+      "revised_question": "列出列车与车站的关联记录，依次返回车站名称、列车名称。"
+    },
+    {
+      "id": "cspider_train_00950",
+      "db_id": "medicine_enzyme_interaction",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每个药物ID，可以与一种以上酶相互作用的药物的名称是什么？",
+      "gold_sql": "SELECT T1.id ,  T1.Name FROM medicine AS T1 JOIN medicine_enzyme_interaction AS T2 ON T2.medicine_id  =  T1.id GROUP BY T1.id HAVING count(*)  >=  2",
+      "revised_question": "按药物编号统计药物与酶的关联记录，返回至少有两条关联记录的药物编号、名称。"
+    },
+    {
+      "id": "cspider_train_06607",
+      "db_id": "train_station",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示所有没有至少15个站台的火车站的位置。",
+      "gold_sql": "SELECT LOCATION FROM station EXCEPT SELECT LOCATION FROM station WHERE number_of_platforms  >=  15",
+      "revised_question": "列出车站所在的不同地点，但排除任何拥有至少15个站台的车站所在地点。"
+    },
+    {
+      "id": "cspider_train_01642",
+      "db_id": "wedding",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示除了在第2015年举行婚礼的那些教堂外，其他所有教堂的名字。",
+      "gold_sql": "SELECT name FROM church EXCEPT SELECT T1.name FROM church AS T1 JOIN wedding AS T2 ON T1.church_id  =  T2.church_id WHERE T2.year  =  2015",
+      "revised_question": "列出所有教堂名称，但排除曾举办2015年婚礼的教堂名称。"
+    },
+    {
+      "id": "cspider_train_03064",
+      "db_id": "loan_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题要求余额，SQL输出acc_type。",
+      "original_question": "查找贷款总额超过5000的客户的姓名和账户余额。",
+      "gold_sql": "SELECT T1.cust_name ,  T1.acc_type FROM customer AS T1 JOIN loan AS T2 ON T1.cust_id  =  T2.cust_id GROUP BY T1.cust_name HAVING sum(T2.amount)  >  5000"
+    },
+    {
+      "id": "cspider_train_06165",
+      "db_id": "music_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "请显示超过两周登顶的专辑典礼日期。",
+      "gold_sql": "SELECT T1.Date_of_ceremony FROM music_festival AS T1 JOIN volume AS T2 ON T1.Volume  =  T2.Volume_ID WHERE T2.Weeks_on_Top  >  2",
+      "revised_question": "列出登顶周数超过两周的专辑对应的音乐节典礼日期。"
+    },
+    {
+      "id": "cspider_train_03395",
+      "db_id": "manufacturer",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "哪个制造商的商店最多？列出其名称和开业年份。",
+      "gold_sql": "SELECT open_year ,  name FROM manufacturer ORDER BY num_of_shops DESC LIMIT 1",
+      "revised_question": "找出商店数量最多的一家制造商，依次返回开业年份和名称。"
+    },
+    {
+      "id": "cspider_train_00991",
+      "db_id": "university_basketball",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "创建时间最长的学校的队名和常规赛成绩是多少？",
+      "gold_sql": "SELECT t2.team_name ,  t2.ACC_Regular_Season FROM university AS t1 JOIN basketball_match AS t2 ON t1.school_id  =  t2.school_id ORDER BY t1.founded LIMIT 1"
+    },
+    {
+      "id": "cspider_train_06202",
+      "db_id": "music_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回23岁或更年轻的艺术家专辑的发行日期。",
+      "gold_sql": "SELECT Issue_Date FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  <=  23",
+      "revised_question": "列出23岁及以下艺术家所发行专辑的发行日期。"
+    },
+    {
+      "id": "cspider_train_01950",
+      "db_id": "cinema",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "DAT表述不明，sum次数与问题单位需核查。",
+      "original_question": "每家影院每台DAT的显示次数是多少？",
+      "gold_sql": "SELECT T2.name ,  sum(T1.show_times_per_day) FROM schedule AS T1 JOIN cinema AS T2 ON T1.cinema_id  =  T2.cinema_id GROUP BY T1.cinema_id"
+    },
+    {
+      "id": "cspider_train_06199",
+      "db_id": "music_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "请显示音乐节的结果和以此计数的音乐节的数量。",
+      "gold_sql": "SELECT RESULT ,  COUNT(*) FROM music_festival GROUP BY RESULT ORDER BY COUNT(*) DESC",
+      "revised_question": "按音乐节结果统计记录数，依次返回结果和数量，并按数量降序排列。"
+    },
+    {
+      "id": "cspider_train_01938",
+      "db_id": "cinema",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按开张年份降序，显示所有的电影名称和开张年份。",
+      "gold_sql": "SELECT name ,  openning_year FROM cinema ORDER BY openning_year DESC",
+      "revised_question": "列出影院名称和开业年份，按开业年份降序排列。"
+    },
+    {
+      "id": "cspider_train_00434",
+      "db_id": "flight_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "至少5人条件写在ORDER BY布尔表达式而非HAVING。",
+      "original_question": "能飞5000距离、至少5人能飞的飞机的名字和距离是多少？",
+      "gold_sql": "SELECT T2.name FROM Certificate AS T1 JOIN Aircraft AS T2 ON T2.aid  =  T1.aid WHERE T2.distance  >  5000 GROUP BY T1.aid ORDER BY count(*)  >=  5"
+    },
+    {
+      "id": "cspider_train_01016",
+      "db_id": "university_basketball",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed",
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "有哪些不同的附属形式，每种类型在1850年后建立的学校的总招生人数是多少，？",
+      "gold_sql": "SELECT sum(Enrollment) ,  affiliation FROM university WHERE founded  >  1850 GROUP BY affiliation",
+      "revised_question": "对1850年后成立的学校按隶属类型分组，依次返回招生人数之和、隶属类型。"
+    },
+    {
+      "id": "cspider_train_04562",
+      "db_id": "company_office",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每个公司，返回其办公室所在的建筑物的名称和公司名称。",
+      "gold_sql": "SELECT T3.name ,  T2.name FROM Office_locations AS T1 JOIN buildings AS T2 ON T1.building_id  =  T2.id JOIN Companies AS T3 ON T1.company_id  =  T3.id",
+      "revised_question": "列出公司与其办公室建筑的关联记录，依次返回公司名称、建筑物名称。"
+    },
+    {
+      "id": "cspider_train_04107",
+      "db_id": "company_employee",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按照员工工作的年限的降序显示公司和员工的姓名。",
+      "gold_sql": "SELECT T3.Name ,  T2.Name FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID ORDER BY T1.Year_working",
+      "revised_question": "列出公司与员工的雇佣记录，依次返回公司名称、员工姓名，按工作年限从少到多排列。"
+    },
+    {
+      "id": "cspider_train_04111",
+      "db_id": "company_employee",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题要求销售额降序，SQL销售额默认升序。",
+      "original_question": "按销售额和利润的降序列出销售量超过200的公司的名称。",
+      "gold_sql": "SELECT name FROM company WHERE Sales_in_Billion  >  200 ORDER BY Sales_in_Billion ,  Profits_in_Billion DESC"
+    },
+    {
+      "id": "cspider_train_02787",
+      "db_id": "election",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "哪个县有两个以上代表？给我县的名字。",
+      "gold_sql": "SELECT T1.County_name FROM county AS T1 JOIN election AS T2 ON T1.County_id  =  T2.District GROUP BY T1.County_id HAVING COUNT(*)  >=  2"
+    },
+    {
+      "id": "cspider_train_01278",
+      "db_id": "game_injury",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "容量百分比高于100%的体育场馆的平均出勤率是多少？",
+      "gold_sql": "SELECT average_attendance FROM stadium WHERE capacity_percentage  >  100",
+      "revised_question": "列出容量百分比超过100%的各场馆的平均到场人数，不再对这些场馆求平均。"
+    },
+    {
+      "id": "cspider_train_02771",
+      "db_id": "election",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "查找与第1区或第2区的代表相关的各党。谁担任这些政党的监查官？",
+      "gold_sql": "SELECT T2.Comptroller FROM election AS T1 JOIN party AS T2 ON T1.Party  =  T2.Party_ID WHERE T1.District  =  1 OR T1.District  =  2",
+      "revised_question": "找出选区1或2的代表所属政党的审计长姓名。"
+    },
+    {
+      "id": "cspider_train_01292",
+      "db_id": "game_injury",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每次受伤事故，找出比赛日期和比赛中受伤球员的姓名，并将结果按赛季的顺序进行排序。",
+      "gold_sql": "SELECT T1.date ,  T2.player FROM game AS T1 JOIN injury_accident AS T2 ON T1.id  =  T2.game_id ORDER BY T1.season DESC",
+      "revised_question": "列出每条受伤事故对应的比赛日期、受伤球员姓名，按比赛赛季降序排列。"
+    },
+    {
+      "id": "cspider_train_06020",
+      "db_id": "game_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "有奖学金的学生最多参加的运动是什么？",
+      "gold_sql": "SELECT sportname FROM Sportsinfo WHERE onscholarship  =  \"Y\" GROUP BY sportname ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_06985",
+      "db_id": "culture_company",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "统计不同导游的人数。",
+      "gold_sql": "SELECT COUNT (DISTINCT director) FROM movie",
+      "revised_question": "统计电影表中不同导演的数量。"
+    },
+    {
+      "id": "cspider_train_06855",
+      "db_id": "flight_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "列出拥有一个以上机场的城市城市的数量。",
+      "gold_sql": "SELECT city ,  count(*) FROM airports GROUP BY city HAVING count(*)  >  1",
+      "revised_question": "按城市统计机场，依次返回拥有超过一个机场的城市名称、机场数量。"
+    },
+    {
+      "id": "cspider_train_01892",
+      "db_id": "school_finance",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示每个县学校数量和总入学人数。",
+      "gold_sql": "SELECT county ,  count(*) ,  sum(enrollment) FROM school GROUP BY county",
+      "revised_question": "按县统计学校，依次返回县名、学校数量、总入学人数。"
+    },
+    {
+      "id": "cspider_train_06836",
+      "db_id": "flight_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "对于航线数量最多的前10名航空公司，他们的名字是什么？",
+      "gold_sql": "SELECT T1.name ,  T2.alid FROM airlines AS T1 JOIN routes AS T2 ON T1.alid  =  T2.alid GROUP BY T2.alid ORDER BY count(*) DESC LIMIT 10"
+    },
+    {
+      "id": "cspider_train_01908",
+      "db_id": "school_finance",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题少于8.5，SQL条件大于8.5。",
+      "original_question": "查找有不止一个捐赠者少于8.5的学校的数量。",
+      "gold_sql": "SELECT count(*) FROM (SELECT * FROM endowment WHERE amount  >  8.5 GROUP BY school_id HAVING count(*)  >  1)"
+    },
+    {
+      "id": "cspider_train_06871",
+      "db_id": "flight_4",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回由名为“山东航空公司”运营的以“意大利”机场为目的地的航线数。",
+      "gold_sql": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.name  =  \"American Airlines\"",
+      "revised_question": "由美国航空公司运营、目的地机场位于意大利的航线共有多少条？"
+    },
+    {
+      "id": "cspider_train_02026",
+      "db_id": "gas_company",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "没有加油站的公司的主要行业是什么？",
+      "gold_sql": "SELECT company ,  main_industry FROM company WHERE company_id NOT IN (SELECT company_id FROM station_company)",
+      "revised_question": "列出没有关联加油站的公司，依次返回公司名称、主要行业。"
+    },
+    {
+      "id": "cspider_train_05757",
+      "db_id": "dorm_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "子查询选取外层T2.dormid，作用域语义可疑。",
+      "original_question": "住在设施最多的宿舍的所有学生的名字是什么？",
+      "gold_sql": "SELECT T1.fname FROM student AS T1 JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid WHERE T2.dormid IN (SELECT T2.dormid FROM dorm AS T3 JOIN has_amenity AS T4 ON T3.dormid  =  T4.dormid JOIN dorm_amenity AS T5 ON T4.amenid  =  T5.amenid GROUP BY T3.dormid ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_05609",
+      "db_id": "swimming",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "哪个国家有最多3个体育场馆在名单上？",
+      "gold_sql": "SELECT country FROM stadium GROUP BY country HAVING count(*)  <=  3",
+      "revised_question": "列出场馆记录数量不超过三个的国家。"
+    },
+    {
+      "id": "cspider_train_05629",
+      "db_id": "swimming",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题未要求最高次数，SQL有排序和LIMIT1。",
+      "original_question": "找出那些游泳运动员去过的体育场馆的名称。",
+      "gold_sql": "SELECT t3.name FROM record AS t1 JOIN event AS t2 ON t1.event_id  =  t2.id JOIN stadium AS t3 ON t3.id  =  t2.stadium_id GROUP BY t2.stadium_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_01083",
+      "db_id": "match_season",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "不同的球员是谁，他们参与什么赛季，他们所在的球队叫什么名字？",
+      "gold_sql": "SELECT T1.Season ,  T1.Player ,  T2.Name FROM match_season AS T1 JOIN team AS T2 ON T1.Team  =  T2.Team_id",
+      "revised_question": "列出赛季球员与球队的关联记录，依次返回赛季、球员、球队名称，不做去重。"
+    },
+    {
+      "id": "cspider_train_06744",
+      "db_id": "activity_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "我们每个年级有多少教员和性别？",
+      "gold_sql": "SELECT rank ,  sex ,  count(*) FROM Faculty GROUP BY rank ,  sex",
+      "revised_question": "按教员职级和性别分组统计人数，依次返回职级、性别、人数。"
+    },
+    {
+      "id": "cspider_train_06789",
+      "db_id": "activity_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示所有20岁以下参加活动的学生ID 。",
+      "gold_sql": "SELECT StuID FROM Participates_in INTERSECT SELECT StuID FROM Student WHERE age  <  20",
+      "revised_question": "列出未满20岁并且参加过活动的学生编号，编号去重。"
+    },
+    {
+      "id": "cspider_train_03603",
+      "db_id": "music_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按体裁分组并排序的歌曲的最短持续时间和最低评级是什么？",
+      "gold_sql": "SELECT min(T1.duration) ,  min(T2.rating) ,  T2.genre_is FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id GROUP BY T2.genre_is ORDER BY T2.genre_is",
+      "revised_question": "按歌曲流派分组，依次返回最短时长、最低评分、流派，并按流派升序排列。"
+    },
+    {
+      "id": "cspider_train_03556",
+      "db_id": "music_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "可用“mp4”格式且分辨率低于1000的歌曲的ID是什么？",
+      "gold_sql": "SELECT f_id FROM files WHERE formats  =  \"mp4\" INTERSECT SELECT f_id FROM song WHERE resolution  <  1000",
+      "revised_question": "找出文件格式为mp4且歌曲分辨率低于1000的文件编号，编号去重。"
+    },
+    {
+      "id": "cspider_train_03599",
+      "db_id": "music_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "持续时间为“3”分钟的歌曲的最大分辨率和最小分辨率是什么？",
+      "gold_sql": "SELECT max(T2.resolution) ,  min(T2.resolution) FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id WHERE T1.duration LIKE \"3:%\"",
+      "revised_question": "在时长文本以3:开头的歌曲中，依次查询最大分辨率、最小分辨率。"
+    },
+    {
+      "id": "cspider_train_04918",
+      "db_id": "store_product",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "找到人口最多的地区所有的商店。",
+      "gold_sql": "SELECT t1.store_name FROM store AS t1 JOIN store_district AS t2 ON t1.store_id  =  t2.store_id WHERE district_id  =  (SELECT district_id FROM district ORDER BY city_population DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_04939",
+      "db_id": "store_product",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "product与max_page_size的比较语义可疑。",
+      "original_question": "不是最常使用的最大页面大小的所有产品的名称是什么？",
+      "gold_sql": "SELECT product FROM product WHERE product != (SELECT max_page_size FROM product GROUP BY max_page_size ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_05475",
+      "db_id": "voter_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题问主席票，SQL关联CLASS_Senator_VOTE。",
+      "original_question": "有学生会主席投票的学生的不同的名字是什么？",
+      "gold_sql": "SELECT DISTINCT T1.Fname FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  T2.CLASS_Senator_VOTE"
+    },
+    {
+      "id": "cspider_train_02349",
+      "db_id": "csu_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "campus编号与大学名称输出需核查。",
+      "original_question": "什么大学的学位授予数最高？",
+      "gold_sql": "SELECT campus FROM degrees GROUP BY campus ORDER BY sum(degrees) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_05483",
+      "db_id": "voter_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "所有有主席选票的“女性”性别学生的名字和姓氏是什么？",
+      "gold_sql": "SELECT DISTINCT T1.Fname ,  T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  T2.President_VOTE WHERE T1.sex  =  \"F\"",
+      "revised_question": "列出总统选票记录中被投票的女生的名和姓，结果去重，名在前、姓在后。"
+    },
+    {
+      "id": "cspider_train_05498",
+      "db_id": "voter_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "找出所有有主席选票且导师是“8741”的学生的姓氏。",
+      "gold_sql": "SELECT DISTINCT T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  PRESIDENT_Vote INTERSECT SELECT DISTINCT LName FROM STUDENT WHERE Advisor  =  \"8741\"",
+      "revised_question": "列出总统选票中被投票且导师编号为8741的学生姓氏，姓氏去重。"
+    },
+    {
+      "id": "cspider_train_02356",
+      "db_id": "csu_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "报告1998至2002年间授予的学位总数。",
+      "gold_sql": "SELECT T1.campus ,  sum(T2.degrees) FROM campuses AS T1 JOIN degrees AS T2 ON T1.id  =  T2.campus WHERE T2.year  >=  1998 AND T2.year  <=  2002 GROUP BY T1.campus",
+      "revised_question": "按学校统计1998年至2002年（含两端）的授予学位数，依次返回学校名称、学位总数。"
+    },
+    {
+      "id": "cspider_train_03356",
+      "db_id": "sports_competition",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "所有俱乐部的名字和球员是什么？",
+      "gold_sql": "SELECT T1.name ,  T2.Player_id FROM club AS T1 JOIN player AS T2 ON T1.Club_ID  =  T2.Club_ID",
+      "revised_question": "列出俱乐部与其球员的关联记录，依次返回俱乐部名称、球员编号。"
+    },
+    {
+      "id": "cspider_train_03382",
+      "db_id": "sports_competition",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "每个位置的得分少于30的球员的数量是多少？",
+      "gold_sql": "SELECT count(*) ,  POSITION FROM player WHERE points  <  30 GROUP BY POSITION",
+      "revised_question": "对得分低于30的球员按位置统计人数，依次返回人数、位置。"
+    },
+    {
+      "id": "cspider_train_00737",
+      "db_id": "customers_card_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "交易的平均成交金额是多少？",
+      "gold_sql": "SELECT avg(transaction_amount) ,  sum(transaction_amount) FROM Financial_transactions",
+      "revised_question": "依次查询所有金融交易金额的平均值和总和。"
+    },
+    {
+      "id": "cspider_train_00718",
+      "db_id": "customers_card_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "客户卡数量和账户数量不一致，并列最少及零账户需核查。",
+      "original_question": "返回帐户最少的客户的ID和全名。",
+      "gold_sql": "SELECT T1.customer_id ,  T2.customer_first_name ,  T2.customer_last_name FROM Customers_cards AS T1 JOIN Customers AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_03863",
+      "db_id": "insurance_policies",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回索赔金额不超过平均金额的索赔开始日期",
+      "gold_sql": "SELECT Date_Claim_Made FROM Claims WHERE Amount_Settled  <=  ( SELECT avg(Amount_Settled) FROM Claims )",
+      "revised_question": "列出已结算金额不超过所有索赔平均已结算金额的索赔日期。"
+    },
+    {
+      "id": "cspider_train_05800",
+      "db_id": "customer_complaints",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "客户最多的客户类型有多少客户？",
+      "gold_sql": "SELECT count(*) FROM customers GROUP BY customer_type_code ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04838",
+      "db_id": "aircraft",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "本轮不用于困难回放，避免将未充分核查项作为可靠监督。",
+      "original_question": "获胜次数最多的30岁以下的飞行员的姓名和年龄是多少？",
+      "gold_sql": "SELECT t1.name ,  t1.age FROM pilot AS t1 JOIN MATCH AS t2 ON t1.pilot_id  =  t2.winning_pilot WHERE t1.age  <  30 GROUP BY t2.winning_pilot ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04814",
+      "db_id": "aircraft",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按字母降序排列的所有30岁或30岁的飞行员的名字是什么？",
+      "gold_sql": "SELECT Name FROM pilot WHERE Age  <=  30 ORDER BY Name DESC",
+      "revised_question": "列出年龄不超过30岁的飞行员姓名，按姓名降序排列。"
+    },
+    {
+      "id": "cspider_train_04817",
+      "db_id": "aircraft",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "请出示与总旅客数超过10万人的机场有关的飞机的名称和说明。",
+      "gold_sql": "SELECT T1.Aircraft ,  T1.Description FROM aircraft AS T1 JOIN airport_aircraft AS T2 ON T1.Aircraft_ID  =  T2.Aircraft_ID JOIN airport AS T3 ON T2.Airport_ID  =  T3.Airport_ID WHERE T3.Total_Passengers  >  10000000",
+      "revised_question": "列出关联机场总旅客数超过一千万的飞机名称和说明。"
+    },
+    {
+      "id": "cspider_train_07212",
+      "db_id": "geo",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "中文把美国地理库本地化为中国。",
+      "original_question": "中国最高海拔是多少？",
+      "gold_sql": "SELECT MAX ( highest_elevation ) FROM highlow;"
+    },
+    {
+      "id": "cspider_train_05871",
+      "db_id": "tracking_share_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示不同批次的平均交易量。",
+      "gold_sql": "SELECT T2.lot_id ,  avg(amount_of_transaction) FROM TRANSACTIONS AS T1 JOIN Transactions_Lots AS T2 ON T1.transaction_id  =  T2.transaction_id GROUP BY T2.lot_id",
+      "revised_question": "按批次编号统计关联交易金额的平均值，依次返回批次编号、平均交易金额。"
+    },
+    {
+      "id": "cspider_train_05868",
+      "db_id": "tracking_share_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示不同投资者的平均交易份额数。",
+      "gold_sql": "SELECT investor_id ,  avg(share_count) FROM TRANSACTIONS GROUP BY investor_id",
+      "revised_question": "按投资者编号统计平均交易股数，依次返回投资者编号、平均股数。"
+    },
+    {
+      "id": "cspider_train_05867",
+      "db_id": "tracking_share_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "显示不同交易类型的最大和最小份额数。",
+      "gold_sql": "SELECT transaction_type_code ,  max(share_count) ,  min(share_count) FROM TRANSACTIONS GROUP BY transaction_type_code",
+      "revised_question": "按交易类型统计交易股数，依次返回交易类型、最大股数、最小股数。"
+    },
+    {
+      "id": "cspider_train_05884",
+      "db_id": "tracking_share_transactions",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "什么是在任何交易中不使用的批次的细节？",
+      "gold_sql": "SELECT lot_details FROM Lots EXCEPT SELECT T1.lot_details FROM Lots AS T1 JOIN transactions_lots AS T2 ON T1.lot_id  =  T2.lot_id",
+      "revised_question": "找出从未用于任何交易的批次，返回批次详情，结果去重。"
+    },
+    {
+      "id": "cspider_train_07956",
+      "db_id": "scholar",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "2014年论文数",
+      "gold_sql": "SELECT DISTINCT paperid FROM paper WHERE YEAR  =  2014;",
+      "revised_question": "列出2014年论文的不同编号。"
+    },
+    {
+      "id": "cspider_train_06412",
+      "db_id": "cre_Docs_and_Epenses",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "每个项目ID对应多少文件？",
+      "gold_sql": "SELECT project_id ,  count(*) FROM Documents GROUP BY project_id",
+      "revised_question": "按项目编号统计文档数量，依次返回项目编号、文档数量。"
+    },
+    {
+      "id": "cspider_train_00113",
+      "db_id": "bike_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每一个城市，返回所有车站的最高纬度。",
+      "gold_sql": "SELECT city ,  max(lat) FROM station GROUP BY city",
+      "revised_question": "按城市查询站点的最高纬度，依次返回城市、最高纬度。"
+    },
+    {
+      "id": "cspider_train_00188",
+      "db_id": "bike_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题问最长一条，SQL返回前三条。",
+      "original_question": "持续时间最长的路线ID是什么？路线时间多长？",
+      "gold_sql": "SELECT id ,  duration FROM trip ORDER BY duration DESC LIMIT 3"
+    },
+    {
+      "id": "cspider_train_00914",
+      "db_id": "insurance_fnol",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "按姓名筛选并列最多客户可能有同名问题。",
+      "original_question": "列出保险单中登记次数最多的客户的所有保险单类型。",
+      "gold_sql": "SELECT DISTINCT t3.policy_type_code FROM customers AS t1 JOIN customers_policies AS t2 ON t1.customer_id  =  t2.customer_id JOIN available_policies AS t3 ON t2.policy_id  =  t3.policy_id WHERE t1.customer_name  =  (SELECT t1.customer_name FROM customers AS t1 JOIN customers_policies AS t2 ON t1.customer_id  =  t2.customer_id GROUP BY t1.customer_name ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_00192",
+      "db_id": "bike_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每个终点站ID，它的名称、纬度和以此为终点站的路线的最短持续时间是什么？",
+      "gold_sql": "SELECT T1.name ,  T1.lat ,  min(T2.duration) FROM station AS T1 JOIN trip AS T2 ON T1.id  =  T2.end_station_id GROUP BY T2.end_station_id",
+      "revised_question": "对每个作为终点站出现的站点，依次返回站点名称、纬度、到达该站的行程最短时长。"
+    },
+    {
+      "id": "cspider_train_00898",
+      "db_id": "insurance_fnol",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "available_policies中的customer_phone语义需核查。",
+      "original_question": "查找使用可用保险单中最常见保险单类型的客户的电话号码。",
+      "gold_sql": "SELECT customer_phone FROM available_policies WHERE policy_type_code  =  (SELECT policy_type_code FROM available_policies GROUP BY policy_type_code ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_03783",
+      "db_id": "e_learning",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题不同课程数量，SQL没有DISTINCT且问句不清。",
+      "original_question": "超出有学生参加的不同课程的数量。",
+      "gold_sql": "SELECT count(course_id) FROM Student_Course_Enrolment"
+    },
+    {
+      "id": "cspider_train_03801",
+      "db_id": "e_learning",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每一个不同的测试结果，找出得到结果的学生的数量。",
+      "gold_sql": "SELECT test_result ,  COUNT(*) FROM Student_Tests_Taken GROUP BY test_result ORDER BY COUNT(*) DESC",
+      "revised_question": "按测试结果统计测试记录数，依次返回测试结果、记录数，并按记录数降序排列。"
+    },
+    {
+      "id": "cspider_train_00315",
+      "db_id": "product_catalog",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题属性、目录与SQL attribute_value对应需核查。",
+      "original_question": "具有最多条目所具有的属性所属的目录的条目名称是什么？",
+      "gold_sql": "SELECT t1.catalog_entry_name FROM Catalog_Contents AS t1 JOIN Catalog_Contents_Additional_Attributes AS t2 ON t1.catalog_entry_id  =  t2.catalog_entry_id WHERE t2.attribute_value  =  (SELECT attribute_value FROM Catalog_Contents_Additional_Attributes GROUP BY attribute_value ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_00332",
+      "db_id": "product_catalog",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "哪些目录内容的长度低于3或大于5？查找目录条目名称。",
+      "gold_sql": "SELECT catalog_entry_name FROM catalog_contents WHERE LENGTH  <  3 OR width  >  5",
+      "revised_question": "列出长度小于3或者宽度大于5的目录条目名称。"
+    },
+    {
+      "id": "cspider_train_04689",
+      "db_id": "college_3",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "找到所有注册学生的名字、姓氏和分数。",
+      "gold_sql": "SELECT T3.Fname ,  T3.LName ,  T2.gradepoint FROM ENROLLED_IN AS T1 JOIN GRADECONVERSION AS T2 JOIN STUDENT AS T3 ON T1.Grade  =  T2.lettergrade AND T1.StuID  =  T3.StuID",
+      "revised_question": "列出课程注册记录中对应的学生名、姓和该成绩对应的绩点，依次输出这三列。"
+    },
+    {
+      "id": "cspider_train_05592",
+      "db_id": "products_gen_characteristics",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "最少使用的颜色是否应包含零产品颜色需核查。",
+      "original_question": "对最少产品使用的颜色描述是什么？",
+      "gold_sql": "SELECT t2.color_description FROM products AS t1 JOIN ref_colors AS t2 ON t1.color_code  =  t2.color_code GROUP BY t2.color_description ORDER BY count(*) ASC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_01220",
+      "db_id": "apartment_rentals",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "SQL把booking_start_date重复返回，缺结束日期；英文来源同样有问题。",
+      "original_question": "显示所有公寓预订的公寓号码、开始日期和结束日期。",
+      "gold_sql": "SELECT T2.apt_number ,  T1.booking_start_date ,  T1.booking_start_date FROM Apartment_Bookings AS T1 JOIN Apartments AS T2 ON T1.apt_id  =  T2.apt_id"
+    },
+    {
+      "id": "cspider_train_03481",
+      "db_id": "hr_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "查询输出employee及department全部列，问题仅说员工详情。",
+      "original_question": "获取管理部门的员工的详细信息。",
+      "gold_sql": "SELECT DISTINCT * FROM employees AS T1 JOIN departments AS T2 ON T1.department_id  =  T2.department_id WHERE T1.employee_id  =  T2.manager_id"
+    },
+    {
+      "id": "cspider_train_06131",
+      "db_id": "customers_and_addresses",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题订单总量最大，SQL默认升序；英文来源同样矛盾。",
+      "original_question": "找出总订单数量最大的产品的名称和ID。",
+      "gold_sql": "SELECT t2.product_details ,  t2.product_id FROM order_items AS t1 JOIN products AS t2 ON t1.product_id  =  t2.product_id GROUP BY t1.product_id ORDER BY sum(t1.order_quantity) LIMIT 1"
+    },
+    {
+      "id": "cspider_train_06104",
+      "db_id": "customers_and_addresses",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "日期文本相减的SQLite语义需核查。",
+      "original_question": "返回活动持续时间最长的客户联系渠道的信道代码和联系号码。",
+      "gold_sql": "SELECT channel_code ,  contact_number FROM customer_contact_channels WHERE active_to_date - active_from_date  =  (SELECT active_to_date - active_from_date FROM customer_contact_channels ORDER BY (active_to_date - active_from_date) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_01517",
+      "db_id": "insurance_and_eClaims",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题最新创建，SQL选最早日期。",
+      "original_question": "查找最近创建的文档中索赔的总金额。",
+      "gold_sql": "SELECT sum(t1.amount_claimed) FROM claim_headers AS t1 JOIN claims_documents AS t2 ON t1.claim_header_id  =  t2.claim_id WHERE t2.created_date  =  (SELECT created_date FROM claims_documents ORDER BY created_date LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_05379",
+      "db_id": "tracking_software_problems",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "在“1986-11-13”之后有哪些产品出现了问题？给我产品ID和“1986-11-13”后报告的问题数。",
+      "gold_sql": "SELECT count(*) ,  T2.product_id FROM problems AS T1 JOIN product AS T2 ON T1.product_id = T2.product_id WHERE T1.date_problem_reported > \"1986-11-13\" GROUP BY T2.product_id",
+      "revised_question": "按产品编号统计1986年11月13日之后报告的问题数，依次返回问题数、产品编号。"
+    },
+    {
+      "id": "cspider_train_03229",
+      "db_id": "college_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "有多少课程？",
+      "gold_sql": "SELECT count(DISTINCT crs_code) FROM CLASS",
+      "revised_question": "已开设的班级涉及多少个不同的课程代码？"
+    },
+    {
+      "id": "cspider_train_03207",
+      "db_id": "college_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "class记录数与课程数量、school_code含义需澄清。",
+      "original_question": "找出每个学校的课程数量。",
+      "gold_sql": "SELECT count(*) ,  T3.school_code FROM CLASS AS T1 JOIN course AS T2 ON T1.crs_code  =  T2.crs_code JOIN department AS T3 ON T2.dept_code  =  T3.dept_code GROUP BY T3.school_code"
+    },
+    {
+      "id": "cspider_train_03258",
+      "db_id": "college_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "教室“KLR209”上过的所有课程的代码是什么？",
+      "gold_sql": "SELECT class_code FROM CLASS WHERE class_room  =  'KLR209'",
+      "revised_question": "列出在KLR209教室上课的班级代码。"
+    },
+    {
+      "id": "cspider_train_03267",
+      "db_id": "college_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "在任何课程中获得成绩是“C”的学生的名字是什么？",
+      "gold_sql": "SELECT DISTINCT stu_fname FROM student AS T1 JOIN enroll AS T2 ON T1.stu_num  =  T2.stu_num WHERE enroll_grade  =  'C'",
+      "revised_question": "列出至少一门课成绩为C的学生的不同名字。"
+    },
+    {
+      "id": "cspider_train_03312",
+      "db_id": "college_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "所有教过课程的老师的姓名是什么，相应的课程描述是什么？",
+      "gold_sql": "SELECT T2.emp_fname ,  T3.crs_description FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num JOIN course AS T3 ON T1.crs_code  =  T3.crs_code",
+      "revised_question": "列出实际授课记录对应的教师名字、课程描述。"
+    },
+    {
+      "id": "cspider_train_04526",
+      "db_id": "document_management",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "没有任何图像的文档的名称是什么？",
+      "gold_sql": "SELECT document_name FROM documents EXCEPT SELECT t1.document_name FROM documents AS t1 JOIN document_sections AS t2 ON t1.document_code  =  t2.document_code JOIN document_sections_images AS t3 ON t2.section_id  =  t3.section_id",
+      "revised_question": "列出没有任何关联图片的文档名称，结果去重。"
+    },
+    {
+      "id": "cspider_train_04534",
+      "db_id": "document_management",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "已登录状态编码user_login=1需要数据解释。",
+      "original_question": "在已经登录的用户中，最流行的角色描述是什么？",
+      "gold_sql": "SELECT role_description FROM ROLES WHERE role_code  =  (SELECT role_code FROM users WHERE user_login  =  1 GROUP BY role_code ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_01974",
+      "db_id": "products_for_hire",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "有多少产品的预定数量从没超过200？",
+      "gold_sql": "SELECT count(*) FROM Products_for_hire WHERE product_id NOT IN ( SELECT product_id FROM products_booked WHERE booked_amount  >  200 )",
+      "revised_question": "统计从来没有任何一次预订数量超过200的出租产品数量。"
+    },
+    {
+      "id": "cspider_train_01963",
+      "db_id": "products_for_hire",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "支付记录数最多的并列及未支付记录范围需核查。",
+      "original_question": "支付次数最多的预订的ID和退款额是多少？",
+      "gold_sql": "SELECT T1.booking_id ,  T1.amount_of_refund FROM Bookings AS T1 JOIN Payments AS T2 ON T1.booking_id  =  T2.booking_id GROUP BY T1.booking_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_04168",
+      "db_id": "cre_Doc_Tracking_DB",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "文档类型代码是“RV”的文档名称和描述是什么？",
+      "gold_sql": "SELECT document_type_name ,  document_type_description FROM Ref_document_types WHERE document_type_code  =  \"RV\"",
+      "revised_question": "查询代码RV对应的文档类型名称和文档类型描述，名称在前。"
+    },
+    {
+      "id": "cspider_train_00835",
+      "db_id": "chinook_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "最常见流派并列时LIMIT1返回不稳定。",
+      "original_question": "所有曲目中最常见的类型是什么？",
+      "gold_sql": "SELECT T1.Name FROM GENRE AS T1 JOIN TRACK AS T2 ON T1.GenreId  =  T2.GenreId GROUP BY T2.GenreId ORDER BY COUNT(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_00857",
+      "db_id": "chinook_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "查找所有发票总额没有大于20的客户姓氏。",
+      "gold_sql": "SELECT LastName FROM CUSTOMER EXCEPT SELECT T1.LastName FROM CUSTOMER AS T1 JOIN Invoice AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.total  >  20",
+      "revised_question": "找出没有任何一张金额超过20的发票的客户姓氏，姓氏去重。"
+    },
+    {
+      "id": "cspider_train_00840",
+      "db_id": "chinook_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "包含单价大于1的歌曲的专辑的标题和ID是什么？",
+      "gold_sql": "SELECT T1.Title ,  T2.AlbumID FROM ALBUM AS T1 JOIN TRACK AS T2 ON T1.AlbumId  =  T2.AlbumId WHERE T2.UnitPrice  >  1 GROUP BY T2.AlbumID",
+      "revised_question": "列出包含单价大于1的曲目的专辑，依次返回专辑标题和专辑编号，每个专辑编号一行。"
+    },
+    {
+      "id": "cspider_train_06329",
+      "db_id": "e_government",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "那些从未使用过的服务的名称是什么？",
+      "gold_sql": "SELECT service_name FROM services EXCEPT SELECT t1.service_name FROM services AS t1 JOIN party_services AS t2 ON t1.service_id  =  t2.service_id",
+      "revised_question": "列出从未被使用过的服务名称，名称去重。"
+    },
+    {
+      "id": "cspider_train_06316",
+      "db_id": "e_government",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "组织形式适用的主体范围与表语义需核查。",
+      "original_question": "找处最流行的组织形式的组织电子邮件。",
+      "gold_sql": "SELECT t1.party_email FROM parties AS t1 JOIN party_forms AS t2 ON t1.party_id  =  t2.party_id WHERE t2.form_id  =  (SELECT form_id FROM party_forms GROUP BY form_id ORDER BY count(*) DESC LIMIT 1)"
+    },
+    {
+      "id": "cspider_train_01322",
+      "db_id": "college_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "找到拥有容量超过50的房间的建筑物。",
+      "gold_sql": "SELECT DISTINCT building FROM classroom WHERE capacity  >  50",
+      "revised_question": "列出拥有容量超过50的教室的不同建筑物名称。"
+    },
+    {
+      "id": "cspider_train_01369",
+      "db_id": "college_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "中文2009、2010是或还是同时两个年份不明。",
+      "original_question": "参加2009、2010年课程的学生的名字是什么？",
+      "gold_sql": "SELECT DISTINCT T1.name FROM student AS T1 JOIN takes AS T2 ON T1.id  =  T2.id WHERE YEAR  =  2009 OR YEAR  =  2010"
+    },
+    {
+      "id": "cspider_train_01386",
+      "db_id": "college_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按字母顺序列出2008年所有课程名称及其老师姓名。",
+      "gold_sql": "SELECT T1.title ,  T3.name FROM course AS T1 JOIN teaches AS T2 ON T1.course_id  =  T2.course_id JOIN instructor AS T3 ON T2.id  =  T3.id WHERE YEAR  =  2008 ORDER BY T1.title",
+      "revised_question": "列出2008年授课记录的课程名称和教师姓名，按课程名称升序排列。"
+    },
+    {
+      "id": "cspider_train_01385",
+      "db_id": "college_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按学分从少到大的顺序排列的学生及其所属院系的名称是什么？",
+      "gold_sql": "SELECT name ,  dept_name FROM student ORDER BY tot_cred",
+      "revised_question": "列出学生姓名和所属院系名称，按已修总学分从少到多排列。"
+    },
+    {
+      "id": "cspider_train_01387",
+      "db_id": "college_2",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "按照名称的字母顺序，显示2008年所有课程的名称和导师的姓名。",
+      "gold_sql": "SELECT T1.title ,  T3.name FROM course AS T1 JOIN teaches AS T2 ON T1.course_id  =  T2.course_id JOIN instructor AS T3 ON T2.id  =  T3.id WHERE YEAR  =  2008 ORDER BY T1.title",
+      "revised_question": "查询2008年授课记录中的课程名称及教师姓名，按课程名称字母升序排列。"
+    },
+    {
+      "id": "cspider_train_04384",
+      "db_id": "tracking_grants_for_research",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题遗漏组织项目数量最多这一条件。",
+      "original_question": "列出由组织发起的项目的项目细节",
+      "gold_sql": "SELECT project_details FROM Projects WHERE organisation_id IN ( SELECT organisation_id FROM Projects GROUP BY organisation_id ORDER BY count(*) DESC LIMIT 1 )"
+    },
+    {
+      "id": "cspider_train_04385",
+      "db_id": "tracking_grants_for_research",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "organisation_id与组织项目数量的筛选结构需独立复核。",
+      "original_question": "项目最多的组织发起的项目的细节是什么？",
+      "gold_sql": "SELECT project_details FROM Projects WHERE organisation_id IN ( SELECT organisation_id FROM Projects GROUP BY organisation_id ORDER BY count(*) DESC LIMIT 1 )"
+    },
+    {
+      "id": "cspider_train_02109",
+      "db_id": "cre_Doc_Control_Systems",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "每个角色有多少员工？列出员工的角色描述、ID和数量。",
+      "gold_sql": "SELECT T1.role_description ,  T2.role_code ,  count(*) FROM ROLES AS T1 JOIN Employees AS T2 ON T1.role_code = T2.role_code GROUP BY T2.role_code;",
+      "revised_question": "按员工角色代码统计人数，依次返回角色描述、角色代码、员工人数。"
+    },
+    {
+      "id": "cspider_train_02129",
+      "db_id": "cre_Doc_Control_Systems",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "按文档版本分组却返回员工名，和问题员工出现最多不对应。",
+      "original_question": "哪个雇员在流通文件中出现的最多。列出员工姓名、文件草稿和复印件的数量。",
+      "gold_sql": "SELECT Employees.employee_name , count(*) FROM Employees JOIN Circulation_History ON Circulation_History.employee_id = Employees.employee_id GROUP BY Circulation_History.document_id , Circulation_History.draft_number , Circulation_History.copy_number ORDER BY count(*) DESC LIMIT 1;"
+    },
+    {
+      "id": "cspider_train_02130",
+      "db_id": "cre_Doc_Control_Systems",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "对于每个文档，列出在该文档的流通史中出现的雇员人数、文档ID和员工数量。",
+      "gold_sql": "SELECT document_id ,  count(DISTINCT employee_id) FROM Circulation_History GROUP BY document_id;",
+      "revised_question": "按文档编号统计流通历史中出现的不同员工数量，依次返回文档编号、员工数量。"
+    },
+    {
+      "id": "cspider_train_01568",
+      "db_id": "customers_and_invoices",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "零账户与并列最少处理未说明。",
+      "original_question": "返回帐号最多的客户的ID和全名。",
+      "gold_sql": "SELECT T1.customer_id ,  T2.customer_first_name ,  T2.customer_last_name FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_01305",
+      "db_id": "soccer_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "DISTINCT与LIMIT3不保证三个不同球员的最高评分排序。",
+      "original_question": "总得分前3名的球员都是谁？",
+      "gold_sql": "SELECT DISTINCT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id  =  T2.player_api_id ORDER BY overall_rating DESC LIMIT 3"
+    },
+    {
+      "id": "cspider_train_01298",
+      "db_id": "soccer_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "dribbling与max(overall_rating)比较，疑似字段用错。",
+      "original_question": "最好的运球运动员的名字是什么？",
+      "gold_sql": "SELECT DISTINCT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.dribbling  =  ( SELECT max(overall_rating) FROM Player_Attributes)"
+    },
+    {
+      "id": "cspider_train_01296",
+      "db_id": "soccer_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "所有球员的最大和最小高度是多少？",
+      "gold_sql": "SELECT max(weight) ,  min(weight) FROM Player",
+      "revised_question": "依次查询所有球员的最大体重和最小体重。"
+    },
+    {
+      "id": "cspider_train_01302",
+      "db_id": "soccer_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "在总得分高于80的球员中，有多少是右脚和左脚的？",
+      "gold_sql": "SELECT preferred_foot ,  count(*) FROM Player_Attributes WHERE overall_rating  >  80 GROUP BY preferred_foot",
+      "revised_question": "对总评分高于80的球员属性记录按惯用脚分组，依次返回惯用脚、记录数。"
+    },
+    {
+      "id": "cspider_train_01303",
+      "db_id": "soccer_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "列出所有身高至少为180厘米和总分高于85的球员ID。",
+      "gold_sql": "SELECT player_api_id FROM Player WHERE height  >=  180 INTERSECT SELECT player_api_id FROM Player_Attributes WHERE overall_rating  >  85",
+      "revised_question": "列出身高至少180厘米且有总评分高于85的属性记录的球员编号，编号去重。"
+    },
+    {
+      "id": "cspider_train_04726",
+      "db_id": "department_store",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "column_order_protocol_difference_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "返回每个产品类型的平均价格。",
+      "gold_sql": "SELECT product_type_code ,  avg(product_price) FROM products GROUP BY product_type_code",
+      "revised_question": "按产品类型统计平均价格，依次返回产品类型代码、平均价格。"
+    },
+    {
+      "id": "cspider_train_02857",
+      "db_id": "customer_deliveries",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "列出每个州的名字和居住人数。",
+      "gold_sql": "SELECT t2.state_province_county ,  count(*) FROM customer_addresses AS t1 JOIN addresses AS t2 ON t1.address_id  =  t2.address_id GROUP BY t2.state_province_county",
+      "revised_question": "统计客户地址记录在各州、省或县的数量，依次返回州省县名称、地址记录数。"
+    },
+    {
+      "id": "cspider_train_02851",
+      "db_id": "customer_deliveries",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "发现没有任何雇员在他们的记录中的状态。",
+      "gold_sql": "SELECT state_province_county FROM addresses WHERE address_id NOT IN (SELECT employee_address_id FROM Employees)",
+      "revised_question": "列出没有作为任何员工地址使用的地址所属州省县名称。"
+    },
+    {
+      "id": "cspider_train_05898",
+      "db_id": "cre_Theme_park",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "“5”星级酒店允许宠物的平均价格范围是多少？",
+      "gold_sql": "SELECT avg(price_range) FROM HOTELS WHERE star_rating_code  =  \"5\" AND pets_allowed_yn  =  1",
+      "revised_question": "允许宠物入住的五星级酒店，其价格范围字段的平均值是多少？"
+    },
+    {
+      "id": "cspider_train_05960",
+      "db_id": "cre_Theme_park",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "找出有停车或购物作为特色细节的旅游景点。景点名称是什么？",
+      "gold_sql": "SELECT T1.Name FROM Tourist_Attractions AS T1 JOIN Tourist_Attraction_Features AS T2 ON T1.tourist_attraction_id  =  T2.tourist_attraction_id JOIN Features AS T3 ON T2.Feature_ID  =  T3.Feature_ID WHERE T3.feature_Details  =  \"park\" UNION SELECT T1.Name FROM Tourist_Attractions AS T1 JOIN Tourist_Attraction_Features AS T2 ON T1.tourist_attraction_id  =  T2.tourist_attraction_id JOIN Features AS T3 ON T2.Feature_ID  =  T3.Feature_ID WHERE T3.feature_Details  =  \"shopping\"",
+      "revised_question": "列出特色详情为park或shopping的旅游景点名称，结果去重。"
+    },
+    {
+      "id": "cspider_train_02228",
+      "db_id": "formula_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "参加过至少2场比赛的所有驾驶员的ID、姓氏和比赛次数是多少？",
+      "gold_sql": "SELECT T1.driverid ,  T1.forename ,  count(*) FROM drivers AS T1 JOIN results AS T2 ON T1.driverid = T2.driverid JOIN races AS T3 ON T2.raceid = T3.raceid GROUP BY T1.driverid HAVING count(*)  >=  2",
+      "revised_question": "列出至少参加两条比赛结果记录的车手，依次返回车手编号、名（非姓）、参赛记录数。"
+    },
+    {
+      "id": "cspider_train_02223",
+      "db_id": "formula_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题2004，SQL2014，英文来源也不一致；分组年份非聚合输出需核查。",
+      "original_question": "按年份排序，在2004年以后按比赛名称分组的比赛最快圈速是多少？",
+      "gold_sql": "SELECT max(T2.fastestlapspeed) ,  T1.name ,  T1.year FROM races AS T1 JOIN results AS T2 ON T1.raceid = T2.raceid WHERE T1.year > 2014 GROUP BY T1.name ORDER BY T1.year"
+    },
+    {
+      "id": "cspider_train_02225",
+      "db_id": "formula_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题2004且未明确之后，SQL2014之后；英文来源同样不一致。",
+      "original_question": "按年份排序，在2004年按比赛名称分组举办的比赛平均最快圈速是多少？",
+      "gold_sql": "SELECT avg(T2.fastestlapspeed) ,  T1.name ,  T1.year FROM races AS T1 JOIN results AS T2 ON T1.raceid = T2.raceid WHERE T1.year > 2014 GROUP BY T1.name ORDER BY T1.year"
+    },
+    {
+      "id": "cspider_train_03949",
+      "db_id": "hospital_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "问题最近，SQL默认日期升序。",
+      "original_question": "哪个病人最近正在接受最新的治疗？",
+      "gold_sql": "SELECT patient FROM undergoes ORDER BY dateundergoes LIMIT 1"
+    },
+    {
+      "id": "cspider_train_03924",
+      "db_id": "hospital_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "staystart的日期并列及是否只输出患者编号需核查。",
+      "original_question": "找到最近一次住在111房间的病人。",
+      "gold_sql": "SELECT patient FROM stay WHERE room  =  111 ORDER BY staystart DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_03951",
+      "db_id": "hospital_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "住在111号房间并正在接受治疗的病人的名字是什么？",
+      "gold_sql": "SELECT DISTINCT T2.name FROM undergoes AS T1 JOIN patient AS T2 ON T1.patient = T2.SSN JOIN stay AS T3 ON T1.Stay  =  T3.StayID WHERE T3.room  =  111",
+      "revised_question": "列出入住111号房间且有相关治疗记录的患者姓名，姓名去重。"
+    },
+    {
+      "id": "cspider_train_02935",
+      "db_id": "sakila_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "城市名、计数、ID的投影顺序需明确。",
+      "original_question": "拥有最多地址的城市相对应的城市名称、id和地址的数量是什么？",
+      "gold_sql": "SELECT T2.city ,  count(*) ,  T1.city_id FROM address AS T1 JOIN city AS T2 ON T1.city_id  =  T2.city_id GROUP BY T1.city_id ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "id": "cspider_train_05147",
+      "db_id": "cre_Drama_Workshop_Groups",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [
+        "prediction_execution_error_observed"
+      ],
+      "review_outcome": "requires_further_semantic_or_schema_review",
+      "note": "产品单价大于1000与订单总价大于1000不同。",
+      "original_question": "查找订单价格高于1000的订单日期。",
+      "gold_sql": "SELECT T1.Order_Date FROM Customer_Orders AS T1 JOIN ORDER_ITEMS AS T2 ON T1.Order_ID  =  T2.Order_ID JOIN Products AS T3 ON T2.Product_ID  =  T3.Product_ID WHERE T3.Product_price  >  1000"
+    },
+    {
+      "id": "cspider_train_03637",
+      "db_id": "baseball_1",
+      "reviewer": "assistant_surface_semantic_review",
+      "review_scope": "中文问题与参考SQL逐条文字/逻辑核对；不声称经过独立人工审核或证明全部数据库语义。",
+      "observed_flags": [],
+      "review_outcome": "question_rephrased_to_match_sql",
+      "note": "明确问题中的输出列、顺序、条件与SQL意图；SQL保持原样。",
+      "original_question": "每年有多少球员进入名人堂？",
+      "gold_sql": "SELECT yearid ,  count(*) FROM hall_of_fame GROUP BY yearid;",
+      "revised_question": "按年份统计名人堂表的记录数，依次返回年份、记录数。"
+    }
+  ]
+}

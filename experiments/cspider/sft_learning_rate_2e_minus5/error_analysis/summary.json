@@ -1,0 +1,78 @@
+{
+  "method": "缺失字段按数据库Schema核对；DISTINCT/列顺序仅在其余规范化结构一致时自动确认；复杂语义原因留待人工复核。分类不修改预测或分数。",
+  "groups": {
+    "full": {
+      "regressions": 57,
+      "regression_categories": {
+        "complex_query_requires_review": 12,
+        "existing_column_wrong_qualifier_or_scope": 13,
+        "real_column_renamed": 1,
+        "other_executable_mismatch_requires_review": 24,
+        "output_column_order_only": 6,
+        "table_not_in_schema": 1
+      },
+      "regression_databases": {
+        "concert_singer": 3,
+        "pets_1": 2,
+        "car_1": 3,
+        "flight_2": 2,
+        "employee_hire_evaluation": 3,
+        "cre_Doc_Template_Mgt": 4,
+        "course_teach": 4,
+        "museum_visit": 1,
+        "wta_1": 6,
+        "student_transcripts_tracking": 5,
+        "tvshow": 3,
+        "poker_player": 1,
+        "world_1": 10,
+        "orchestra": 1,
+        "network_1": 2,
+        "dog_kennels": 5,
+        "singer": 2
+      },
+      "new_execution_errors": 21,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 16,
+        "real_column_renamed": 2,
+        "column_not_in_schema": 2,
+        "table_not_in_schema": 1
+      },
+      "execution_errors_fixed": 36
+    },
+    "reference_checked": {
+      "regressions": 44,
+      "regression_categories": {
+        "complex_query_requires_review": 9,
+        "existing_column_wrong_qualifier_or_scope": 10,
+        "real_column_renamed": 1,
+        "other_executable_mismatch_requires_review": 18,
+        "output_column_order_only": 6
+      },
+      "regression_databases": {
+        "concert_singer": 3,
+        "pets_1": 1,
+        "car_1": 3,
+        "employee_hire_evaluation": 3,
+        "cre_Doc_Template_Mgt": 4,
+        "course_teach": 4,
+        "museum_visit": 1,
+        "wta_1": 5,
+        "student_transcripts_tracking": 4,
+        "tvshow": 1,
+        "poker_player": 1,
+        "world_1": 5,
+        "orchestra": 1,
+        "network_1": 2,
+        "dog_kennels": 4,
+        "singer": 2
+      },
+      "new_execution_errors": 15,
+      "new_error_categories": {
+        "existing_column_wrong_qualifier_or_scope": 13,
+        "real_column_renamed": 1,
+        "column_not_in_schema": 1
+      },
+      "execution_errors_fixed": 20
+    }
+  }
+}

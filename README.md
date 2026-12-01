@@ -1,7 +1,11 @@
 # SchemaTune-Qwen
 
-> **Schema实验进度**：两组针对性训练已完成，均采用第1轮最佳检查点；六组同提示验证已启动。实时状态与结果见 [评价记录](experiments/cspider/schema_grounding/validation/summary.json)，方案见 [实验说明](experiments/cspider/schema_grounding/README.md)。
-> **当前进展**：两组消融训练及统一评价均已完成。学习率减半组来源一致EX **69.70%（490/703）**、全量EX **66.15%（684/1034）**，为当前最高；但可执行率92.75%仍低于原模型。仅Q/V组来源一致EX68.85%、可执行率94.20%。详见 [消融结果与限制](experiments/cspider/training_ablations/README.md)。
+> **审计回放实验完成**：共同失败163题已审阅，最终89条SQL对齐派生任务进入配对回放、74条隔离出本轮；双卡各续训128步并同batch32验证。起点/普通回放/审计回放的全量EX为65.86%/64.12%/66.25%，来源一致EX为70.27%/68.14%/69.42%。审计优于普通回放，但子集与JOIN未超过起点，保留原候选，不宣称全面提升。详见 [完整结果](experiments/cspider/audited_replay/results.md) 和 [任务状态](experiments/cspider/audited_replay/summary.json)。
+> **候选诊断完成**：双卡从batch32起步完成1024条训练覆盖样本，EX分别79.59%、79.49%，共同失败163题；存在真实表列错误及输出列顺序等协议差异。详见 [结果与下一轮数据依据](experiments/cspider/candidate_diagnostics/results.md)。
+> **检查点核查完成**：lr2e-5第3轮来源一致EX **70.13%（493/703）**、全量EX65.76%、可执行率93.62%；它提高子集分数但全量略低于lr5e-5第1轮。最低Loss确实漏选了更高EX，保留两个候选，详见 [结果与取舍](experiments/cspider/checkpoint_selection/results.md)。
+> **参数优化结果**：两组训练及评价已完成。学习率2e-5的来源一致EX为68.85%，dropout0.05为68.14%，均未超过旧最佳69.70%。当前保留5e-5/dropout0候选；详见 [结果与分析](experiments/cspider/parameter_optimization/results.md)。
+> **Schema实验进度**：两组针对性训练已完成，均采用第1轮最佳检查点；六组同提示验证已完成，未超过旧最佳。实时状态与结果见 [评价记录](experiments/cspider/schema_grounding/validation/summary.json)，方案见 [实验说明](experiments/cspider/schema_grounding/README.md)。
+> **当前进展**：两组消融训练及统一评价均已完成。学习率减半组来源一致EX **69.70%（490/703）**、全量EX **66.15%（684/1034）**，为既有batch16对照中的全量EX最高；本轮batch32结果单独比较，见文首。可执行率92.75%仍低于原模型。仅Q/V组来源一致EX68.85%、可执行率94.20%。详见 [消融结果与限制](experiments/cspider/training_ablations/README.md)。
 
 > **评分校正与错误分析**：旧评分含参考SQL超时，双方统一10秒重评后，来源一致EX为67.00%→68.99%，全量EX为64.31%→64.70%；真实子集退步71题。可执行率仍下降。当前以 [错误分析](experiments/cspider/error_analysis/README.md) 和最新summary为准。两组消融评价已完成，详见文首结果。
 

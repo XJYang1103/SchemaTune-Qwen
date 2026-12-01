@@ -1,0 +1,6 @@
+{
+  "total": 163,
+  "details_file": "/data/SchemaTune-Qwen/evaluations/cspider/candidate_diagnostics/shared_training_failures/details.jsonl",
+  "purpose": "后续训练数据审计候选，未自动作为错误标签或加入训练；须区分参考歧义、协议差异和真实模型错误。",
+  "test_set_used": false
+}

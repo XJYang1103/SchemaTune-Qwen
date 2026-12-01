@@ -1,0 +1,62 @@
+{
+  "method": "按WHERE/JOIN/GROUP BY是否出现划分互斥的关键词组合；不代表SQL语义难度，7题等小组不作稳定性推断。",
+  "reference_consistent_only": true,
+  "groups": {
+    "GROUP BY": {
+      "total": 110,
+      "old_correct": 77,
+      "new_correct": 73,
+      "fixed": 1,
+      "regressed": 5
+    },
+    "JOIN": {
+      "total": 57,
+      "old_correct": 36,
+      "new_correct": 37,
+      "fixed": 7,
+      "regressed": 6
+    },
+    "JOIN+GROUP BY": {
+      "total": 138,
+      "old_correct": 76,
+      "new_correct": 81,
+      "fixed": 13,
+      "regressed": 8
+    },
+    "WHERE": {
+      "total": 104,
+      "old_correct": 84,
+      "new_correct": 85,
+      "fixed": 5,
+      "regressed": 4
+    },
+    "WHERE+GROUP BY": {
+      "total": 6,
+      "old_correct": 3,
+      "new_correct": 2,
+      "fixed": 0,
+      "regressed": 1
+    },
+    "WHERE+JOIN": {
+      "total": 51,
+      "old_correct": 21,
+      "new_correct": 24,
+      "fixed": 4,
+      "regressed": 1
+    },
+    "WHERE+JOIN+GROUP BY": {
+      "total": 7,
+      "old_correct": 1,
+      "new_correct": 1,
+      "fixed": 0,
+      "regressed": 0
+    },
+    "none_of_three": {
+      "total": 230,
+      "old_correct": 192,
+      "new_correct": 190,
+      "fixed": 3,
+      "regressed": 5
+    }
+  }
+}
