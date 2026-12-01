@@ -1,0 +1,2037 @@
+{
+  "candidate_pool_sha256": "2b7b26eda6b93dd71ae0ab1f14710ad0de41b98aeba3069d6e40d256eb33b4b9",
+  "reviewer": "assistant，非独立人工认证",
+  "preliminary_source_review": [
+    {
+      "id": "cspider_train_06058",
+      "question": "返回不同客户的总数。",
+      "sql": "SELECT count(*) FROM customers",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02321",
+      "question": "犯罪者有几个不同的位置？",
+      "sql": "SELECT count(DISTINCT LOCATION) FROM perpetrator",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05306",
+      "question": "找出每个创始人的公司总收益。",
+      "sql": "SELECT sum(revenue) ,  founder FROM manufacturers GROUP BY founder",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06209",
+      "question": "过山车的平均速度是多少？",
+      "sql": "SELECT avg(Speed) FROM roller_coaster",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_00018",
+      "question": "按升序列出农场里的马的总数。",
+      "sql": "SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04907",
+      "question": "市区面积大于10或居住10万人以上的地区名称是什么？",
+      "sql": "SELECT district_name FROM district WHERE city_area  >  10 OR City_Population  >  100000",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05206",
+      "question": "最常用的乐器是什么？",
+      "sql": "SELECT instrument FROM instruments GROUP BY instrument ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04938",
+      "question": "查找不使用最常用最大页面大小的产品的名称。",
+      "sql": "SELECT product FROM product WHERE product != (SELECT max_page_size FROM product GROUP BY max_page_size ORDER BY count(*) DESC LIMIT 1)",
+      "decision": "quarantine_requires_review",
+      "reason": "问题要求按最大页面大小筛产品，SQL却比较product产品名与max_page_size，字段语义明显冲突。"
+    },
+    {
+      "id": "cspider_train_05793",
+      "question": "返回具有每个类别代码的产品的平均价格。",
+      "sql": "SELECT avg(product_price) ,  product_category_code FROM products GROUP BY product_category_code",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05438",
+      "question": "6级会员的购买总额是多少？",
+      "sql": "SELECT count(*) FROM purchase AS T1 JOIN member AS T2 ON T1.member_id  =  T2.member_id WHERE T2.level  =  6",
+      "decision": "quarantine_requires_review",
+      "reason": "中文购买总额与count(*)购买记录数含义不一致，需核对题意，暂不作为可靠正例。"
+    },
+    {
+      "id": "cspider_train_05714",
+      "question": "找出年龄小于平均年龄的学生的名字和姓氏。",
+      "sql": "SELECT fname ,  lname FROM student WHERE age  <  (SELECT avg(age) FROM student)",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04991",
+      "question": "有前3大规模班级的学校名称是什么？",
+      "sql": "SELECT cName FROM college ORDER BY enr DESC LIMIT 3",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_01581",
+      "question": "“337”号账户有多少交易？",
+      "sql": "SELECT count(*) FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id  =  T2.account_id WHERE T2.account_name  =  \"337\"",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04393",
+      "question": "在“2003-04-19 15:06:20”和“2016-03-15 00:33:18”之间，员工扮演什么角色？",
+      "sql": "SELECT role_code FROM Project_Staff WHERE date_from  >  '2003-04-19 15:06:20' AND date_to  <  '2016-03-15 00:33:18'",
+      "decision": "quarantine_requires_review",
+      "reason": "时间区间内角色与任职区间完全包含/相交的含义不够明确，保守隔离。"
+    },
+    {
+      "id": "cspider_train_00846",
+      "question": "查找电子邮件“luisg@embraer.com.br”的客户的全名。",
+      "sql": "SELECT FirstName ,  LastName FROM CUSTOMER WHERE Email  =  \"luisg@embraer.com.br\"",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04955",
+      "question": "球员平均训练多少小时？",
+      "sql": "SELECT avg(HS) FROM Player",
+      "decision": "quarantine_requires_review",
+      "reason": "HS缩写与训练小时数对应关系未核查，暂不将该参考当可靠正例。"
+    },
+    {
+      "id": "cspider_train_04695",
+      "question": "在DNO 140系辅修的学生的名字和姓氏是什么？",
+      "sql": "SELECT T2.Fname ,  T2.Lname FROM MINOR_IN AS T1 JOIN STUDENT AS T2 ON T1.StuID  =  T2.StuID WHERE T1.DNO  =  140",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04276",
+      "question": "哪一个俱乐部拥有最多主修“600”的会员？",
+      "sql": "SELECT t1.clubname FROM club AS t1 JOIN member_of_club AS t2 ON t1.clubid  =  t2.clubid JOIN student AS t3 ON t2.stuid  =  t3.stuid WHERE t3.major  =  \"600\" GROUP BY t1.clubname ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05814",
+      "question": "有多少提交意见？",
+      "sql": "SELECT count(*) FROM submission",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03257",
+      "question": "列出“KLR209”教室中上过的所有课程的代码。",
+      "sql": "SELECT class_code FROM CLASS WHERE class_room  =  'KLR209'",
+      "decision": "quarantine_requires_review",
+      "reason": "课程代码与班级class_code含义可能混淆，需核查中文问题与Schema。"
+    },
+    {
+      "id": "cspider_train_06471",
+      "question": "找出所有项目的总时间。",
+      "sql": "SELECT sum(hours) FROM projects",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05913",
+      "question": "价格超过10000的酒店星级评级描述是什么？",
+      "sql": "SELECT T2.star_rating_description FROM HOTELS AS T1 JOIN Ref_Hotel_Star_Ratings AS T2 ON T1.star_rating_code  =  T2.star_rating_code WHERE T1.price_range  >  10000",
+      "decision": "quarantine_requires_review",
+      "reason": "price_range可能是文本价格区间，直接与10000比较的业务含义不明，需核查数据类型与取值。"
+    },
+    {
+      "id": "cspider_train_01813",
+      "question": "按总余额排序，所有客户的支票余额和储蓄余额总和是多少？",
+      "sql": "SELECT T1.balance + T2.balance FROM checking AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid ORDER BY T1.balance + T2.balance",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04878",
+      "question": "对于每个球员，显示他们所在的队伍和学校的所在地。",
+      "sql": "SELECT T1.Team ,  T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID  =  T2.School_ID",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03496",
+      "question": "对于工资高于最低限度而且低于2500的员工，他们的所有信息是什么？",
+      "sql": "SELECT * FROM employees WHERE salary BETWEEN (SELECT MIN(salary) FROM employees) AND 2500",
+      "decision": "quarantine_requires_review",
+      "reason": "问工资高于最低且低于2500，BETWEEN包含两端，严格/包含边界不一致。"
+    },
+    {
+      "id": "cspider_train_00992",
+      "question": "返回最早成立的学校的球队名称和在常规赛期间的ACC。",
+      "sql": "SELECT t2.team_name ,  t2.ACC_Regular_Season FROM university AS t1 JOIN basketball_match AS t2 ON t1.school_id  =  t2.school_id ORDER BY t1.founded LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05221",
+      "question": "最频繁出现的声乐类型是什么？",
+      "sql": "SELECT TYPE FROM vocals GROUP BY TYPE ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04156",
+      "question": "有最高市场估计的电影的标题是什么。",
+      "sql": "SELECT t1.title FROM film AS T1 JOIN film_market_estimation AS T2  ON T1.Film_ID  =  T2.Film_ID ORDER BY high_estimate DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02922",
+      "question": "按照姓氏的字母顺序排序检索所有作者的名字和姓氏。",
+      "sql": "SELECT fname ,  lname FROM authors ORDER BY lname",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02039",
+      "question": "我们有多少个地区？",
+      "sql": "SELECT count(*) FROM region",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04140",
+      "question": "列出每一部电影的制片厂和该电影制片厂制作的电影数量。",
+      "sql": "SELECT Studio ,  COUNT(*) FROM film GROUP BY Studio",
+      "decision": "quarantine_requires_review",
+      "reason": "每部电影与按Studio聚合的结果粒度可能不一致，暂待语义复核。"
+    },
+    {
+      "id": "cspider_train_03152",
+      "question": "哪家公司最早开始有维修合同？显示公司名称。",
+      "sql": "SELECT T1.company_name FROM Third_Party_Companies AS T1 JOIN Maintenance_Contracts AS T2 ON T1.company_id  =  T2.maintenance_contract_company_id ORDER BY T2.contract_start_date ASC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04499",
+      "question": "按照文档名称的字母顺序查找所有文档的名称和访问次数。",
+      "sql": "SELECT document_name ,  access_count FROM documents ORDER BY document_name",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_00199",
+      "question": "平均海平面气压在30.3到31之间的日期是什么？",
+      "sql": "SELECT date FROM weather WHERE mean_sea_level_pressure_inches BETWEEN 30.3 AND 31",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02861",
+      "question": "统计机构数量。",
+      "sql": "SELECT count(*) FROM inst",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06413",
+      "question": "有最少文档的项目的ID是什么？",
+      "sql": "SELECT project_id FROM Documents GROUP BY project_id ORDER BY count(*) ASC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06846",
+      "question": "按降序列出每个国家经营有多少家航空公司？",
+      "sql": "SELECT country ,  count(*) FROM airlines GROUP BY country ORDER BY count(*) DESC",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03201",
+      "question": "每个系提供的总学分是多少？",
+      "sql": "SELECT sum(crs_credit) ,  dept_code FROM course GROUP BY dept_code",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04032",
+      "question": "找出在108教室学习的学生的名字。",
+      "sql": "SELECT firstname FROM list WHERE classroom  =  108",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05684",
+      "question": "那儿有多少学生？",
+      "sql": "SELECT count(*) FROM student",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    }
+  ],
+  "quarantined_prompts": {
+    "cspider_train_04938": "问题要求按最大页面大小筛产品，SQL却比较product产品名与max_page_size，字段语义明显冲突。",
+    "cspider_train_05438": "中文购买总额与count(*)购买记录数含义不一致，需核对题意，暂不作为可靠正例。",
+    "cspider_train_03496": "问工资高于最低且低于2500，BETWEEN包含两端，严格/包含边界不一致。",
+    "cspider_train_03257": "课程代码与班级class_code含义可能混淆，需核查中文问题与Schema。",
+    "cspider_train_05913": "price_range可能是文本价格区间，直接与10000比较的业务含义不明，需核查数据类型与取值。",
+    "cspider_train_04140": "每部电影与按Studio聚合的结果粒度可能不一致，暂待语义复核。",
+    "cspider_train_04393": "时间区间内角色与任职区间完全包含/相交的含义不够明确，保守隔离。",
+    "cspider_train_04955": "HS缩写与训练小时数对应关系未核查，暂不将该参考当可靠正例。",
+    "cspider_train_05914": "同库相同SQL的已知风险族：price_range可能是文本价格区间，直接与10000比较的业务含义不明，需核查数据类型与取值。",
+    "cspider_train_05345": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_02482": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_02487": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_02486": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01860": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_06219": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_02575": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01646": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_05740": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_05733": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01068": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03541": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03600": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03601": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03594": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03604": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01521": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03208": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03314": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01403": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_01621": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_05921": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03954": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03640": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03639": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_03701": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。",
+    "cspider_train_04970": "HS与训练小时的业务含义尚未核查。",
+    "cspider_train_06407": "问产品ID，参考却按项目project_id分组，翻译/字段对象冲突。",
+    "cspider_train_00050": "同一城市人口>1500且<500不可能，参考按Status集合交集，题意与集合实体不清。",
+    "cspider_train_05338": "所有产品数据是否包括制造商全部字段不清，不强迫select*join胜过products*。",
+    "cspider_train_04859": "居民的日期指入住/搬离/不同日期不明确。",
+    "cspider_train_03391": "SUM聚合后的ORDER BY/LIMIT2不会只加总市场率前2，参考不符合问题。",
+    "cspider_train_02183": "问获胜，wins=1与wins>0含义不同，参考的恰好一次限制未由问题明确支持。",
+    "cspider_train_05828": "问题问Author，参考返回College，字段错配。",
+    "cspider_train_02002": "每个公司与全表聚合粒度冲突。",
+    "cspider_train_05417": "未明确降序按哪个字段，参考按LEVEL与模型按卡号都不能单凭评分判错。",
+    "cspider_train_02052": "只说按上任时间顺序，参考DESC与模型ASC谁正确不明确。",
+    "cspider_train_06844": "起始状态与active标志的翻译对应不明。",
+    "cspider_train_02341": "COUNT(csu_fees行)未去重campus，可能将多个年份的同一大学重复计数。",
+    "cspider_train_01720": "问按运动员名字升序，参考按Votes，模型按名字可能更符合问题。",
+    "cspider_train_00197": "问题要求在邮编94103中找路线，参考仅将邮编用于子查询平均，外层未限制邮编。",
+    "cspider_train_00000": "部门中的人数与head表全部记录、管理关系人数的范围不明确。",
+    "cspider_train_02190": "constructorStandings与constructorResults计比赛数的业务粒度未核查。",
+    "cspider_train_01036": "问手机推出年份，参考使用芯片Launch_year，模型使用phone.Date，来源层级可能不一致。",
+    "cspider_train_06286": "最高气温并列时MAX返回全部并列与LIMIT1均可能合理，不作负例。",
+    "cspider_train_00138": "平均能见度的单位与中文8天措辞冲突，问题不清。",
+    "cspider_train_03975": "问题问执行过手术，参考通过trained_in资格表而非实际手术记录关联，可能监督错误。",
+    "cspider_train_06225": "等级Class/Rank仍有业务歧义。",
+    "cspider_train_06916": "问订单寄来日期，参考给下单日期，模型给发货日期可能更符合问题。",
+    "cspider_train_03638": "Hall_of_fame是否含未入选提名记录需核查；不盲目认定COUNT全表等于入选人数。",
+    "cspider_train_02635": "哪些房间可用roomName或roomID表示，不能仅因表示方式不同直接标错。"
+  },
+  "records": [
+    {
+      "candidate_key": "e76d17b0fad82b8fe5b51cc465bae5a4a959cf17803fdbc5d6cebeee483e881f",
+      "id": "cspider_train_01393",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每栋建筑有多少房间容量超过50？",
+      "reference_sql": "SELECT count(*) ,  building FROM classroom WHERE capacity  >  50 GROUP BY building",
+      "candidate": "SELECT building ,  count(*) FROM classroom WHERE capacity  >  50 GROUP BY building",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "5713d0b7f99639b59b8ef4cd7a711982efbcd438a94789a0cb62ce36d12f28a0",
+      "id": "cspider_train_04970",
+      "decision": "pending_semantic_review",
+      "reason": "HS与训练小时的业务含义尚未核查。",
+      "question": "训练时间在500到1500之间的球员的名字是什么？",
+      "reference_sql": "SELECT pName FROM Player WHERE HS BETWEEN 500 AND 1500",
+      "candidate": "SELECT T1.pName FROM Player AS T1 JOIN Tryout AS T2 ON T1.pID  =  T2.pID WHERE T2.decision  =  \"yes\" AND T1.HS BETWEEN 500 AND 1500",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "a1221d86b648a58956dc7976b6a14aba4ad8e236a28169c0d266c3e30761fa41",
+      "id": "cspider_train_06407",
+      "decision": "pending_semantic_review",
+      "reason": "问产品ID，参考却按项目project_id分组，翻译/字段对象冲突。",
+      "question": "对于每个产品ID，文档类型代码为“BK”的有多少文档？",
+      "reference_sql": "SELECT count(*) ,  project_id FROM Documents WHERE document_type_code  =  \"BK\" GROUP BY project_id",
+      "candidate": "SELECT count(*) ,  T1.project_id FROM Documents AS T1 JOIN Ref_Document_Types AS T2 ON T1.document_type_code  =  T2.document_type_code WHERE T2.document_type_name  =  \"BK\" GROUP BY T1.project_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "7640524b2c7eef492e081953591f8609b4ec10288769fe874c5d004e94f9fbc6",
+      "id": "cspider_train_00050",
+      "decision": "pending_semantic_review",
+      "reason": "同一城市人口>1500且<500不可能，参考按Status集合交集，题意与集合实体不清。",
+      "question": "显示人口大于1500和小于500的城市的状态。",
+      "reference_sql": "SELECT Status FROM city WHERE Population  >  1500 INTERSECT SELECT Status FROM city WHERE Population  <  500",
+      "candidate": "SELECT Status FROM city WHERE Population  >  1500 AND Population  <  500",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "cd2113232fa487b666058912ee32e3847743007b307a512f309fbc70d90cb8ee",
+      "id": "cspider_train_02766",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "显示代表和他们所属政党的名称。",
+      "reference_sql": "SELECT T1.Delegate ,  T2.Party FROM election AS T1 JOIN party AS T2 ON T1.Party  =  T2.Party_ID",
+      "candidate": "SELECT T2.Party ,  T1.Delegate FROM election AS T1 JOIN party AS T2 ON T1.Party  =  T2.Party_ID",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4fb23a98c2f3624b4dd88f5dfeea6e04cd15421a522e8d3f4f93467f4d037354",
+      "id": "cspider_train_05338",
+      "decision": "pending_semantic_review",
+      "reason": "所有产品数据是否包括制造商全部字段不清，不强迫select*join胜过products*。",
+      "question": "从每个产品的制造商中选择所有产品数据。",
+      "reference_sql": "SELECT * FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer  =  T2.code",
+      "candidate": "SELECT * FROM products",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "98e415880bfbd563954b2c432eb6f7f8acf9a320416d705aa00b4d3f7a9a890b",
+      "id": "cspider_train_00600",
+      "decision": "accept_semantic_negative",
+      "reason": "最年轻应按出生日期降序；预测按出生日期升序变成最年长。",
+      "question": "最年轻的雇员的名字和姓是什么？",
+      "reference_sql": "SELECT first_name , last_name FROM employees ORDER BY birth_date DESC LIMIT 1;",
+      "candidate": "SELECT first_name ,  last_name FROM employees ORDER BY birth_date LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "2642023b0327ded3f71d0d8f1065b13f41066119428a37ff4365c2185443a6c4",
+      "id": "cspider_train_01410",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "找到每个院系的学生总数。",
+      "reference_sql": "SELECT count(*) ,  dept_name FROM student GROUP BY dept_name",
+      "candidate": "SELECT dept_name ,  count(*) FROM student GROUP BY dept_name",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "19650d9ece92c0e1d4e674c777d10ca33f80d2b4cba6d12441fe00d925fdb04c",
+      "id": "cspider_train_02550",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "显示城市名称和所在省的名称。",
+      "reference_sql": "SELECT T1.Name ,  T2.Name FROM city AS T1 JOIN county_public_safety AS T2 ON T1.County_ID  =  T2.County_ID",
+      "candidate": "SELECT T2.Name ,  T1.Name FROM city AS T1 JOIN county_public_safety AS T2 ON T1.County_ID  =  T2.County_ID",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "283bdc684a20c547522c52d368666237e9321d4bb624e4cf7a1969a0bf07d00e",
+      "id": "cspider_train_04539",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "查找每个角色中的用户数。",
+      "reference_sql": "SELECT count(*) ,  role_code FROM users GROUP BY role_code",
+      "candidate": "SELECT role_code ,  COUNT(*) FROM users GROUP BY role_code",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d7c43b21446f1381aaf75476a434672849c76c14ea21a89bceb8754cbd9074b8",
+      "id": "cspider_train_04859",
+      "decision": "pending_semantic_review",
+      "reason": "居民的日期指入住/搬离/不同日期不明确。",
+      "question": "居民的日期有什么不同？",
+      "reference_sql": "SELECT DISTINCT date_moved_in FROM residents",
+      "candidate": "SELECT date_moved_in FROM Residents WHERE date_moved_in != date_moved_out",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4ffc4a266a8048685d9c08e7257a9cb38b3d27d995678c74be52460ef8f25f46",
+      "id": "cspider_train_00251",
+      "decision": "accept_semantic_negative",
+      "reason": "要求演员姓名与音乐剧名称，预测用角色Character替换演员姓名。",
+      "question": "演员和他们出演的音乐剧的名字是什么？",
+      "reference_sql": "SELECT T1.Name ,  T2.Name FROM actor AS T1 JOIN musical AS T2 ON T1.Musical_ID  =  T2.Musical_ID",
+      "candidate": "SELECT T2.Name ,  T1.Character FROM actor AS T1 JOIN musical AS T2 ON T1.Musical_ID  =  T2.Musical_ID",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "f4c3e58aefccdec454ac2afb701a1aca6df85d596942fc61d3e9d95c12c05d18",
+      "id": "cspider_train_01350",
+      "decision": "accept_semantic_negative",
+      "reason": "问题限定教过课的教师，预测统计全部instructor，包括未授课教师。",
+      "question": "有多少不同的老师教过一些课程？",
+      "reference_sql": "SELECT COUNT (DISTINCT id) FROM teaches",
+      "candidate": "SELECT count(DISTINCT id) FROM instructor",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d5e9add502dfc03984bf50cf6d39d7827afc26a2755a97732c1889bb9adc6241",
+      "id": "cspider_train_03391",
+      "decision": "pending_semantic_review",
+      "reason": "SUM聚合后的ORDER BY/LIMIT2不会只加总市场率前2，参考不符合问题。",
+      "question": "找到市场份额前2的家具的总市场价格。",
+      "reference_sql": "SELECT sum(market_rate) FROM furniture ORDER BY market_rate DESC LIMIT 2",
+      "candidate": "SELECT sum(T1.Market_Rate) FROM furniture AS T1 JOIN furniture_manufacte AS T2 ON T1.Furniture_ID  =  T2.Furniture_ID ORDER BY T2.Price_in_Dollar DESC LIMIT 2",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c8403511881f9299aea28af543bf210b84488838262bff505a42f62797181d16",
+      "id": "cspider_train_02183",
+      "decision": "pending_semantic_review",
+      "reason": "问获胜，wins=1与wins>0含义不同，参考的恰好一次限制未由问题明确支持。",
+      "question": "找出所有位置是1并获胜的不同司机的名字？",
+      "reference_sql": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid = T2.driverid WHERE T2.position = 1 AND T2.wins = 1",
+      "candidate": "SELECT DISTINCT T1.forename FROM drivers AS T1 JOIN driverstandings AS T2 ON T1.driverid  =  T2.driverid WHERE T2.position  =  1 AND T2.wins  >  0",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "50408668f43579be2f333686f8a15c1344eedda4fa1e1213a3f39cfc7d5b66f8",
+      "id": "cspider_train_05828",
+      "decision": "pending_semantic_review",
+      "reason": "问题问Author，参考返回College，字段错配。",
+      "question": "显示最常见的大学提交的作者。",
+      "reference_sql": "SELECT College FROM submission GROUP BY College ORDER BY COUNT(*) DESC LIMIT 1",
+      "candidate": "SELECT Author FROM submission GROUP BY College ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "0e12e586af5d845a28935303ff7264bab75d87bc267e4433b946f9ea7fc4fc84",
+      "id": "cspider_train_02002",
+      "decision": "pending_semantic_review",
+      "reason": "每个公司与全表聚合粒度冲突。",
+      "question": "每个公司的最小、最大和平均市场价值是多少？",
+      "reference_sql": "SELECT min(market_value) ,  max(market_value) ,  avg(market_value) FROM company",
+      "candidate": "SELECT min(Market_Value) ,  max(Market_Value) ,  avg(Market_Value) ,  Main_Industry FROM company GROUP BY Main_Industry",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "336e8a650290020e380ab1c49d4d03fc7d120feb6e93575bbd95c5b90c205723",
+      "id": "cspider_train_06553",
+      "decision": "accept_semantic_negative",
+      "reason": "要每种葡萄的葡萄酒数量，预测只返回不同葡萄种数，没有分组酒数量。",
+      "question": "不同葡萄的葡萄酒数量是多少？",
+      "reference_sql": "SELECT count(*) ,  Grape FROM WINE GROUP BY Grape",
+      "candidate": "SELECT COUNT (DISTINCT Grape) FROM WINE",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "ab77f89401de63c97ecbb238cfc1ca7cdfb4ad135aa1bbf68b4a70d8ef2512b7",
+      "id": "cspider_train_05417",
+      "decision": "pending_semantic_review",
+      "reason": "未明确降序按哪个字段，参考按LEVEL与模型按卡号都不能单凭评分判错。",
+      "question": "按降序排列的每个会员的卡号、姓名和家乡是什么？",
+      "reference_sql": "SELECT card_number ,  name ,  hometown FROM member ORDER BY LEVEL DESC",
+      "candidate": "SELECT card_number ,  name ,  hometown FROM member ORDER BY card_number DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "0d5da21bc17bdecc360d8ef4f43ff09c6c7b5590e42dcbf94528ddd6c5db21f2",
+      "id": "cspider_train_05724",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "找出每个专业学生的人数。",
+      "reference_sql": "SELECT count(*) ,  major FROM student GROUP BY major",
+      "candidate": "SELECT major ,  count(*) FROM student GROUP BY major",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "645e0cd29af2bc136890da4256e15935d29156f8d62110f3d56a52d7e7b76e95",
+      "id": "cspider_train_00351",
+      "decision": "accept_semantic_negative",
+      "reason": "ID=12被改成distance=12，筛选字段错误。",
+      "question": "ID是12的飞机的名称和距离是多少？",
+      "reference_sql": "SELECT name ,  distance FROM Aircraft WHERE aid  =  12",
+      "candidate": "SELECT name ,  distance FROM Aircraft WHERE distance  =  12",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "9506ee2a24e8f6ff3ccb8650fec05ae3161cb523265ee6ceb5d313b0c4274401",
+      "id": "cspider_train_05484",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "找出所有有副主席投票的18岁学生的名字和姓氏。",
+      "reference_sql": "SELECT DISTINCT T1.Fname ,  T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  T2.VICE_President_VOTE WHERE T1.age  =  18",
+      "candidate": "SELECT T1.Fname ,  T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  T2.Vice_President_Vote WHERE T1.age  =  18",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "86efddae800569fec8addcaca32ca088aeb9dd7f8a092ba5835c3c6451b253e0",
+      "id": "cspider_train_01175",
+      "decision": "accept_semantic_negative",
+      "reason": "要求Votes，预测返回Date。",
+      "question": "以降序列出选举的选票。",
+      "reference_sql": "SELECT Votes FROM election ORDER BY Votes DESC",
+      "candidate": "SELECT Date FROM election ORDER BY Votes DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "25c8e7d93e006383c7d9bc78703cd103dd337f4f249663c4ae9efaa7016fb20d",
+      "id": "cspider_train_06935",
+      "decision": "accept_semantic_negative",
+      "reason": "日期在区间两端之外应是OR，预测用INTERSECT把两端条件同时满足，改变逻辑。",
+      "question": "找出在“1989-09-03”年之前或“2007-12-25”年之后创建的发票号码的不同细节。",
+      "reference_sql": "SELECT DISTINCT invoice_details FROM invoices WHERE invoice_date < \"1989-09-03\" OR invoice_date > \"2007-12-25\"",
+      "candidate": "SELECT invoice_details FROM Invoices WHERE invoice_date < \"1989-09-03\" INTERSECT SELECT invoice_details FROM Invoices WHERE invoice_date > \"2007-12-25\"",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "64fc8519917df0b217752a1a09e499f3f3ba38a6f81d6ac1538dbbff87f60f4e",
+      "id": "cspider_train_06846",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "按降序列出每个国家经营有多少家航空公司？",
+      "reference_sql": "SELECT country ,  count(*) FROM airlines GROUP BY country ORDER BY count(*) DESC",
+      "candidate": "SELECT count(*) ,  country FROM airlines GROUP BY country ORDER BY count(*) DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "5b65326ee6991a2476a8358146445df2a28bb9030d104d626f13f7e6bfcdaf30",
+      "id": "cspider_train_04094",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "找出一间教室里学生的数量。",
+      "reference_sql": "SELECT count(*) ,  classroom FROM list GROUP BY classroom",
+      "candidate": "SELECT classroom ,  COUNT(*) FROM list GROUP BY classroom",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6256db126caec6f9cf9e35f08eee2d7a776fbb23626879cf491d196b6ce6a8dc",
+      "id": "cspider_train_02563",
+      "decision": "accept_semantic_negative",
+      "reason": "要求县区位置中县区数量最多的地点，预测统计city表并返回城市名，实体和统计对象不同。",
+      "question": "哪个地方有最多相对应的省？",
+      "reference_sql": "SELECT LOCATION FROM county_public_safety GROUP BY LOCATION ORDER BY COUNT(*) DESC LIMIT 1",
+      "candidate": "SELECT name FROM city GROUP BY county_id ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b746d8b6a40801027f0997f1cfd44e91b5724109bb1aa2e3411f3f70a0cbe7ee",
+      "id": "cspider_train_01301",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "右脚球员和左脚球员的平均得分是多少？",
+      "reference_sql": "SELECT preferred_foot ,  avg(overall_rating) FROM Player_Attributes GROUP BY preferred_foot",
+      "candidate": "SELECT avg(overall_rating) ,  preferred_foot FROM Player_Attributes GROUP BY preferred_foot",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6ffbea9422c08c5b286d21401d7d10275d42a358c4ef962c3a56737d4c1ae1fd",
+      "id": "cspider_train_06320",
+      "decision": "accept_semantic_negative",
+      "reason": "最年轻组织按成立日期最新排序，预测取最早日期。",
+      "question": "找出最年轻的组织的名字。",
+      "reference_sql": "SELECT organization_name FROM organizations ORDER BY date_formed DESC LIMIT 1",
+      "candidate": "SELECT organization_name FROM organizations ORDER BY date_formed LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "14f36b3ef7f04bd08fa0aa14636d48684716f35a95d0b820f41bd377372f0b52",
+      "id": "cspider_train_06741",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "对于每一个教职员工等级，显示该等级有教职员工的人数。",
+      "reference_sql": "SELECT rank ,  count(*) FROM Faculty GROUP BY rank",
+      "candidate": "SELECT count(*) ,  rank FROM Faculty GROUP BY rank",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "f0acd9f71bc7299cbf7526aab5c63f69601a057221e09e2bc060c29d0a758def",
+      "id": "cspider_train_02052",
+      "decision": "pending_semantic_review",
+      "reason": "只说按上任时间顺序，参考DESC与模型ASC谁正确不明确。",
+      "question": "按上任时间顺序排列的各党派的部长们分别是谁？他们属于哪个党派？",
+      "reference_sql": "SELECT minister ,  party_name FROM party ORDER BY took_office DESC",
+      "candidate": "SELECT T1.minister ,  T2.party_name FROM party AS T1 JOIN party AS T2 ON T1.party_id  =  T2.party_id ORDER BY T1.took_office ASC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4776bd0db7dfe41399d99f1b44a643e224e20da58beec686f75aafbc14e96fec",
+      "id": "cspider_train_04535",
+      "decision": "accept_semantic_negative",
+      "reason": "最不流行结构应按结构的文档数最少分组后取平均，预测按结构描述字典序并计算全体平均。",
+      "question": "查找具有最不流行结构的文档的平均访问计数。",
+      "reference_sql": "SELECT avg(access_count) FROM documents GROUP BY document_structure_code ORDER BY count(*) ASC LIMIT 1",
+      "candidate": "SELECT avg(T1.access_count) FROM Documents AS T1 JOIN Document_Structures AS T2 ON T1.document_structure_code  =  T2.document_structure_code ORDER BY T2.document_structure_description ASC LIMIT 1;",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "a43a872dad5a7cbc3e8acedbe02861638d150fddc9ca007bc7f2e35220d0c73d",
+      "id": "cspider_train_03374",
+      "decision": "accept_semantic_negative",
+      "reason": "问题得分Points被换成Tries，筛选字段错误。",
+      "question": "哪些位置既有得分超过20又有得分低于10的球员 ？",
+      "reference_sql": "SELECT POSITION FROM player WHERE Points  >  20 INTERSECT SELECT POSITION FROM player WHERE Points  <  10",
+      "candidate": "SELECT POSITION FROM player WHERE Tries  >  20 INTERSECT SELECT POSITION FROM player WHERE Tries  <  10",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "126dcd6ac9e46aed4668e6f5905030fd9e04b9bfd9bbf3b3427ebe15daae5894",
+      "id": "cspider_train_06720",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "什么建筑有教学办公室？",
+      "reference_sql": "SELECT DISTINCT building FROM Faculty",
+      "candidate": "SELECT building FROM Faculty",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "186cb21482e59234e6ad69a0d1ec8d24906825c3d9da6a2590514cbd263a4ae6",
+      "id": "cspider_train_06844",
+      "decision": "pending_semantic_review",
+      "reason": "起始状态与active标志的翻译对应不明。",
+      "question": "拥有最多数量的起始状态是“Y”的航空公司的国家是什么？",
+      "reference_sql": "SELECT country FROM airlines WHERE active  =  \"Y\" GROUP BY country ORDER BY count(*) DESC LIMIT 1",
+      "candidate": "SELECT T1.country FROM airlines AS T1 JOIN routes AS T2 ON T1.alid  =  T2.alid JOIN airports AS T3 ON T2.src_apid  =  T3.apid WHERE T3.city  =  \"Y\" GROUP BY T1.country ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "dedc4c5b1dbf2ea621bbb4da4633bd1f925873e8e0ceba9d4aabb9cd27778297",
+      "id": "cspider_train_06394",
+      "decision": "accept_semantic_negative",
+      "reason": "要求三列含statement_id，预测遗漏ID。",
+      "question": "对于所有帐户的结算单ID、结算单详细信息、帐户详细信息是什么？",
+      "reference_sql": "SELECT T1.statement_id ,  T2.statement_details ,  T1.account_details FROM Accounts AS T1 JOIN Statements AS T2 ON T1.statement_id  =  T2.statement_id",
+      "candidate": "SELECT T2.statement_details ,  T1.account_details FROM Accounts AS T1 JOIN Statements AS T2 ON T1.statement_id  =  T2.statement_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "fb5be1aedf7b1212942aabce1ba4ed4000599b1950f692f40a76bb070a127f80",
+      "id": "cspider_train_01676",
+      "decision": "accept_semantic_negative",
+      "reason": "只问平均/最低/最高票价，预测多返回COUNT列，属于输出投影不符合任务，不是仅交换列。",
+      "question": "2009年之前的展览会平均、最低和最高票价是多少？",
+      "reference_sql": "SELECT avg(ticket_price) ,  min(ticket_price) ,  max(ticket_price) FROM exhibition WHERE YEAR  <  2009",
+      "candidate": "SELECT avg(Ticket_Price) ,  min(Ticket_Price) ,  max(Ticket_Price) ,  COUNT(*) FROM exhibition WHERE YEAR  <  2009",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "88e4102045ed4f22cd41176b69ae4b8c82fc313ed890e8f7e2012721d0e5352e",
+      "id": "cspider_train_04346",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每个组织的补助金总额是多少？列出组织ID。",
+      "reference_sql": "SELECT sum(grant_amount) ,  organisation_id FROM Grants GROUP BY organisation_id",
+      "candidate": "SELECT organisation_id ,  sum(grant_amount) FROM Grants GROUP BY organisation_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "a6aaa9974ea32034eacc29dd5e8f41327bd36d265bab2126a348921351982a06",
+      "id": "cspider_train_02341",
+      "decision": "pending_semantic_review",
+      "reason": "COUNT(csu_fees行)未去重campus，可能将多个年份的同一大学重复计数。",
+      "question": "有多少大学的学费高于平均水平？",
+      "reference_sql": "SELECT count(*) FROM csu_fees WHERE campusfee  >  (SELECT avg(campusfee) FROM csu_fees)",
+      "candidate": "SELECT campus FROM csu_fees WHERE campusfee  >  (SELECT avg(campusfee) FROM csu_fees)",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "afc8ccd241d04d201ac6b6a324f3761ac4f8a202c4d28c8e85f1a24dee09cc3d",
+      "id": "cspider_train_05405",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "拥有前三多会员人数的分支机构的名称是什么？",
+      "reference_sql": "SELECT name FROM branch ORDER BY membership_amount DESC LIMIT 3",
+      "candidate": "SELECT T1.Name FROM branch AS T1 JOIN membership_register_branch AS T2 ON T1.Branch_ID  =  T2.Branch_ID GROUP BY T2.Branch_ID ORDER BY count(*) DESC LIMIT 3",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4ba998767dae73c08fcb52fdcf506b546664c808fffabdaa3e2147c372a4cb1a",
+      "id": "cspider_train_01720",
+      "decision": "pending_semantic_review",
+      "reason": "问按运动员名字升序，参考按Votes，模型按名字可能更符合问题。",
+      "question": "按升序排列运动员的名字。",
+      "reference_sql": "SELECT Player_name FROM player ORDER BY Votes ASC",
+      "candidate": "SELECT Player_name FROM player ORDER BY Player_name ASC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "2df101dbe5b2c33922651d85fcd7b325580917b7364bf968c8c1dc6d18ecbfbd",
+      "id": "cspider_train_00790",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "找到每个住址的会员的数量。",
+      "reference_sql": "SELECT count(*) ,  address FROM member GROUP BY address",
+      "candidate": "SELECT address ,  COUNT(*) FROM member GROUP BY address",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "611dec43cc0eb04c1455d5c4538366d312ad43197be61315c7662e7a08fbaaa4",
+      "id": "cspider_train_02347",
+      "decision": "accept_semantic_negative",
+      "reason": "学位总数量应SUM(degrees)，COUNT只统计学位记录行。",
+      "question": "在哪一年被授予的学位的数量最多？",
+      "reference_sql": "SELECT YEAR FROM degrees GROUP BY YEAR ORDER BY sum(degrees) DESC LIMIT 1",
+      "candidate": "SELECT YEAR FROM degrees GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "be391c38ee1d818e1fe300153966334a3de3c4fc7a84a11b5718cb427447bb07",
+      "id": "cspider_train_00784",
+      "decision": "accept_semantic_negative",
+      "reason": "要求比赛名称，预测第一列也返回赛道名称。",
+      "question": "比赛的名称和日期，以及举行比赛的赛道的名称？",
+      "reference_sql": "SELECT T1.name ,  T1.date ,  T2.name FROM race AS T1 JOIN track AS T2 ON T1.track_id  =  T2.track_id",
+      "candidate": "SELECT T2.name ,  T1.date ,  T2.name FROM race AS T1 JOIN track AS T2 ON T1.track_id  =  T2.track_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "dce48c4e29e458a17bd2ce5072daef23d9014823d347c55f67e44e83b098b16a",
+      "id": "cspider_train_06419",
+      "decision": "accept_semantic_negative",
+      "reason": "要求document_type_code，预测返回document_type_name，代码与名称混淆。",
+      "question": "有最多数量文件的文档类型代码是什么？",
+      "reference_sql": "SELECT document_type_code FROM Documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 1",
+      "candidate": "SELECT t2.document_type_name FROM documents AS t1 JOIN ref_document_types AS t2 ON t1.document_type_code  =  t2.document_type_code GROUP BY t1.document_type_code ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c426079a3c192189725d5249707a83e094293b0c1a2af45fde705e5bc1a9fb2b",
+      "id": "cspider_train_03568",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每种不同的音乐格式发行了多少首歌？",
+      "reference_sql": "SELECT count(*) ,  formats FROM files GROUP BY formats",
+      "candidate": "SELECT formats ,  count(*) FROM files GROUP BY formats",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6b7c1745b73e6d353bbe470017c9edb37099be24474f60e5244d6b07055f3002",
+      "id": "cspider_train_01685",
+      "decision": "accept_semantic_negative",
+      "reason": "问题问有多少展览，预测列出ID而不计数。",
+      "question": "有多少展览的参观人数超过100人或门票价格低于10？",
+      "reference_sql": "SELECT count(*) FROM exhibition_record AS T1 JOIN exhibition AS T2 ON T1.exhibition_id  =  T2.exhibition_id WHERE T1.attendance  >  100 OR T2.ticket_price  <  10",
+      "candidate": "SELECT T2.Exhibition_ID FROM exhibition_record AS T1 JOIN exhibition AS T2 ON T1.Exhibition_ID  =  T2.Exhibition_ID WHERE T1.Attendance  >  100 OR T2.Ticket_Price  <  10",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "2d24c52fc0525e1012c4f275a77f533880aa576f12ee27e9afd1ef2bbbf612c7",
+      "id": "cspider_train_03056",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "针对每个账户类型，找到信用评分低于50的客户的平均账户余额。",
+      "reference_sql": "SELECT avg(acc_bal) ,  acc_type FROM customer WHERE credit_score  <  50 GROUP BY acc_type",
+      "candidate": "SELECT acc_type ,  avg(acc_bal) FROM customer WHERE credit_score  <  50 GROUP BY acc_type",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "dc6bcb494b42015683734e905add4bc110d23ae9c2d10826dd2d2e225fdab598",
+      "id": "cspider_train_02018",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "每一个地点有多少个加油站？，按数目排序。",
+      "reference_sql": "SELECT LOCATION ,  count(*) FROM gas_station GROUP BY LOCATION ORDER BY count(*)",
+      "candidate": "SELECT LOCATION ,  count(*) FROM gas_station GROUP BY LOCATION ORDER BY count(*) DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b080dbd1fd051d7f0e5e46937ec55c12397182725b2019fa92ca318ea8a5d423",
+      "id": "cspider_train_01583",
+      "decision": "accept_semantic_negative",
+      "reason": "要求四个聚合统计，预测增加未聚合transaction_amount，SQLite会取任意记录值且多一列。",
+      "question": "平均值、最小值、最大值和总交易量是多少？",
+      "reference_sql": "SELECT avg(transaction_amount) ,  min(transaction_amount) ,  max(transaction_amount) ,   sum(transaction_amount) FROM Financial_transactions",
+      "candidate": "SELECT transaction_amount ,  min(transaction_amount) ,  max(transaction_amount) ,  avg(transaction_amount) ,  sum(transaction_amount) FROM Financial_transactions",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b352bea3a906584be4fc509b66ff427e16275fd45407b603604439f8b217e1c1",
+      "id": "cspider_train_05377",
+      "decision": "accept_semantic_negative",
+      "reason": "问题计数problems，预测额外连接problem_log，可能按日志重复计数而非问题数，当前结果已不同。",
+      "question": "对于每个有问题的产品，列出问题的数量和产品id。",
+      "reference_sql": "SELECT count(*) ,  T2.product_id FROM problems AS T1 JOIN product AS T2 ON T1.product_id = T2.product_id GROUP BY T2.product_id",
+      "candidate": "SELECT count(*) ,  T1.product_id FROM problems AS T1 JOIN problem_log AS T2 ON T1.problem_id  =  T2.problem_id GROUP BY T1.product_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "55780dd4707da0a307fa9b776efd0232fe028fbdda222dba5f21aef505b10927",
+      "id": "cspider_train_03370",
+      "decision": "accept_semantic_negative",
+      "reason": "要求按Competition_type计数competition记录，预测按Competition_ID统计参赛结果，分组层级改变。",
+      "question": "最多有5场比赛的比赛类型是什么？",
+      "reference_sql": "SELECT Competition_type FROM competition GROUP BY Competition_type HAVING COUNT(*)  <=  5",
+      "candidate": "SELECT Competition_type FROM competition WHERE Competition_ID IN (SELECT Competition_ID FROM competition_result GROUP BY Competition_ID HAVING COUNT(*)  <=  5)",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "cf1401038a5582da245226bf717ecff96c1772378e400e5dc040642caf5cf981",
+      "id": "cspider_train_06174",
+      "decision": "accept_semantic_negative",
+      "reason": "最大25岁即不超过25，预测改为Age>=25。",
+      "question": "返回最大25岁的艺术家专辑登顶的平均周数。",
+      "reference_sql": "SELECT avg(T2.Weeks_on_Top) FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  <=  25",
+      "candidate": "SELECT avg(T1.Weeks_on_top) FROM artist AS T2 JOIN volume AS T1 ON T2.Artist_id  =  T1.Artist_id WHERE T2.Age  >=  25",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "7479666fb85ac29a4353d68fbfe4ae2279761dd82d0cf15a3b6010327eed8d10",
+      "id": "cspider_train_06736",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每个建筑有多少教员？以建筑物的名称列出结果。",
+      "reference_sql": "SELECT building ,  count(*) FROM Faculty GROUP BY building",
+      "candidate": "SELECT count(*) ,  building FROM Faculty GROUP BY building",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "7aef455c5e942c2251cb438f89b9c829261f39a7a96c1b48aad58675af8c84a1",
+      "id": "cspider_train_05805",
+      "decision": "accept_semantic_negative",
+      "reason": "要求不同投诉类型的数量，预测给每种类型各自投诉数。",
+      "question": "计算不同类型投诉代码的数量。",
+      "reference_sql": "SELECT count(DISTINCT complaint_type_code) FROM complaints",
+      "candidate": "SELECT complaint_type_code ,  count(*) FROM complaints GROUP BY complaint_type_code",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d28dcf5390387a8a82949fd41aefc37e295201288560b9e5f74dd55355900e0d",
+      "id": "cspider_train_03936",
+      "decision": "accept_semantic_negative",
+      "reason": "要求不同可用房间区域代码，预测重复返回同一区域代码，未去重。",
+      "question": "唯一有可用的房间的区域代码是什么？",
+      "reference_sql": "SELECT DISTINCT blockcode FROM room WHERE unavailable  =  0",
+      "candidate": "SELECT blockcode FROM room WHERE unavailable  =  0",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "9ae0e2fccd0b0edc277429c233ba10d39444698542cf0228909c73cfd01f63b7",
+      "id": "cspider_train_04227",
+      "decision": "accept_semantic_negative",
+      "reason": "按位置统计文档，预测按document_id额外自连接，扩展重复记录导致数量不符。",
+      "question": "每个位置的代码和那个位置对应的文档数量是多少？",
+      "reference_sql": "SELECT location_code ,  count(*) FROM Document_locations GROUP BY location_code",
+      "candidate": "SELECT T1.location_code ,  count(*) FROM document_locations AS T1 JOIN document_locations AS T2 ON T1.document_id  =  T2.document_id GROUP BY T1.location_code",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6a6a7576979633f4ee6e4690853997a951e4630f4b060c8e62e4e16c6866404b",
+      "id": "cspider_train_06998",
+      "decision": "accept_semantic_negative",
+      "reason": "只要求1999年电影公司，预测增加书友会1999年活动的交集条件。",
+      "question": "显示所有在1999年导演电影的公司名称。",
+      "reference_sql": "SELECT T2.company_name FROM movie AS T1 JOIN culture_company AS T2 ON T1.movie_id  =  T2.movie_id WHERE T1.year  =  1999",
+      "candidate": "SELECT T2.company_name FROM book_club AS T1 JOIN culture_company AS T2 ON T1.book_club_id  =  T2.book_club_id WHERE T1.year  =  1999 INTERSECT SELECT T2.company_name FROM movie AS T1 JOIN culture_company AS T2 ON T1.movie_id  =  T2.movie_id WHERE T1.year  =  1999",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "5685f7f9e38ff052cd971147a032bfb304b340b5796f71fc82a303305a9a44f0",
+      "id": "cspider_train_03060",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "找到每个银行分行所提供的贷款总额。",
+      "reference_sql": "SELECT sum(amount) ,  T1.bname FROM bank AS T1 JOIN loan AS T2 ON T1.branch_id  =  T2.branch_id GROUP BY T1.bname",
+      "candidate": "SELECT T1.bname ,  sum(T2.amount) FROM bank AS T1 JOIN loan AS T2 ON T1.branch_ID  =  T2.branch_ID GROUP BY T1.branch_ID",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "e61e5c38dd6acfa237eab8dacc2105297c82ef706010cf7714803610d7464fdc",
+      "id": "cspider_train_01401",
+      "decision": "accept_semantic_negative",
+      "reason": "要求符合条件的各院系最低工资，预测取这些院系合在一起的全局最低工资。",
+      "question": "平均工资高于总平均水平的院系最低工资是多少？",
+      "reference_sql": "SELECT min(salary) ,  dept_name FROM instructor GROUP BY dept_name HAVING avg(salary)  >  (SELECT avg(salary) FROM instructor)",
+      "candidate": "SELECT min(salary) FROM instructor WHERE dept_name IN (SELECT dept_name FROM instructor GROUP BY dept_name HAVING avg(salary)  >  (SELECT avg(salary) FROM instructor))",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4af5707782202136e42cab8ced1b6cdf1334926ad252cccb908590fb3fe38d26",
+      "id": "cspider_train_00197",
+      "decision": "pending_semantic_review",
+      "reason": "问题要求在邮编94103中找路线，参考仅将邮编用于子查询平均，外层未限制邮编。",
+      "question": "在邮政编码94103地区中，查找至少与路线平均持续时间一样长的路线的id。",
+      "reference_sql": "SELECT id FROM trip WHERE duration  >=  (SELECT avg(duration) FROM trip WHERE zip_code  =  94103)",
+      "candidate": "SELECT id FROM trip WHERE duration  >=  (SELECT avg(duration) FROM trip) INTERSECT SELECT id FROM trip WHERE zip_code  =  94103",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "657dbbfefd683a7c3b18cbcd7a9c9bfe1185053171e9ca273caa640f3df8f8a4",
+      "id": "cspider_train_00000",
+      "decision": "pending_semantic_review",
+      "reason": "部门中的人数与head表全部记录、管理关系人数的范围不明确。",
+      "question": "部门中有多少人年龄大于56岁？",
+      "reference_sql": "SELECT count(*) FROM head WHERE age  >  56",
+      "candidate": "SELECT count(*) FROM department AS T1 JOIN management AS T2 ON T1.department_id  =  T2.department_id JOIN head AS T3 ON T2.head_id  =  T3.head_id WHERE T3.age  >  56",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "3571bc3f894fdc133fc02af31f4ca8c7357db15bc48617bc3c73b1d564acb706",
+      "id": "cspider_train_02190",
+      "decision": "pending_semantic_review",
+      "reason": "constructorStandings与constructorResults计比赛数的业务粒度未核查。",
+      "question": "针对不同制造商ID的不同比赛数是多少？",
+      "reference_sql": "SELECT count(*) ,  constructorid FROM constructorStandings GROUP BY constructorid",
+      "candidate": "SELECT count(*) ,  constructorid FROM constructorresults GROUP BY constructorid",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "957d5512bf1f54f5618e5a261054a2a26bbc55d8200b03b308092e58d6b88384",
+      "id": "cspider_train_01036",
+      "decision": "pending_semantic_review",
+      "reason": "问手机推出年份，参考使用芯片Launch_year，模型使用phone.Date，来源层级可能不一致。",
+      "question": "列出2002年推出的具有最高RAM大小的手机型号的名称。",
+      "reference_sql": "SELECT T2.Hardware_Model_name FROM chip_model AS T1 JOIN phone AS T2 ON T1.Model_name  =  T2.chip_model WHERE T1.Launch_year = 2002 ORDER BY T1.RAM_MiB DESC LIMIT 1;",
+      "candidate": "SELECT T1.model_name FROM chip_model AS T1 JOIN phone AS T2 ON T1.model_name  =  T2.chip_model WHERE T2.date LIKE \"2002%\" ORDER BY T1.RAM_MiB DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "08e560c025a156af09565712f74ce8e151bd4ef771056dfb6540ccabbec88eb4",
+      "id": "cspider_train_01371",
+      "decision": "accept_semantic_negative",
+      "reason": "要求课程数最多的院系，预测改数教师。",
+      "question": "3个有最多课程的院系名称是什么？",
+      "reference_sql": "SELECT dept_name FROM course GROUP BY dept_name ORDER BY count(*) DESC LIMIT 3",
+      "candidate": "SELECT dept_name FROM instructor GROUP BY dept_name ORDER BY count(*) DESC LIMIT 3",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c18273f42409fbaf35fe5cc803eb6e95260aa5c5e0c5abc358b735ba87effcee",
+      "id": "cspider_train_01746",
+      "decision": "accept_semantic_negative",
+      "reason": "所有体操运动员的名字被额外限制Floor_Exercise_Points>9.5。",
+      "question": "体操运动员的名字是什么？",
+      "reference_sql": "SELECT T2.Name FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID",
+      "candidate": "SELECT T2.Name FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID WHERE T1.Floor_Exercise_Points  >  9.5",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "40e4981feef42731fa731b4ddf3bacc3b8267dee3f67188d1136835122568ef6",
+      "id": "cspider_train_06286",
+      "decision": "pending_semantic_review",
+      "reason": "最高气温并列时MAX返回全部并列与LIMIT1均可能合理，不作负例。",
+      "question": "二月哪个城市的气温最高？",
+      "reference_sql": "SELECT T1.city FROM city AS T1 JOIN temperature AS T2 ON T1.city_id  =  T2.city_id ORDER BY T2.Feb DESC LIMIT 1",
+      "candidate": "SELECT t2.city FROM temperature AS t1 JOIN city AS t2 ON t1.city_id  =  t2.city_id WHERE t1.Feb  =  ( SELECT MAX ( t1.Feb ) FROM temperature AS t1 JOIN city AS t2 ON t1.city_id  =  t2.city_id )",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "fabca70d5988ffb044d32db0a08b8e2cc2becaffd07a892efb9eec78b6c384f7",
+      "id": "cspider_train_01774",
+      "decision": "accept_semantic_negative",
+      "reason": "只要求年龄，预测额外返回Total_Points列，输出投影不符合任务。",
+      "question": "以总分递减顺序显示体操运动员的年龄。",
+      "reference_sql": "SELECT T2.Age FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID ORDER BY T1.Total_Points DESC",
+      "candidate": "SELECT T2.Age ,  T1.Total_Points FROM gymnast AS T1 JOIN people AS T2 ON T1.Gymnast_ID  =  T2.People_ID ORDER BY T1.Total_Points DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "20704697b68b36fb70bceb102aa828b7f472097eb973ef8163cb801ded233d46",
+      "id": "cspider_train_04782",
+      "decision": "accept_semantic_negative",
+      "reason": "要求按产品类型排序，预测按最大价格降序。",
+      "question": "按产品类型分组和排序并给出每个产品类型的最高和最低产品价格。",
+      "reference_sql": "SELECT max(product_price) ,  min(product_price) ,  product_type_code FROM products GROUP BY product_type_code ORDER BY product_type_code",
+      "candidate": "SELECT max(T1.product_price) ,  min(T1.product_price) ,  T1.product_type_code FROM products AS T1 GROUP BY T1.product_type_code ORDER BY max(T1.product_price) DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4eed413d42d904a12f1d00f9e16d43751d63da7cd531f61c02677657e7536f69",
+      "id": "cspider_train_05984",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "有什么类型的电子游戏和每种类型有多少？",
+      "reference_sql": "SELECT gtype ,  count(*) FROM Video_games GROUP BY gtype",
+      "candidate": "SELECT count(*) ,  gtype FROM Video_games GROUP BY gtype",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b0080d294ff733d6e72d6cd44838083c64d362ac0450d61f7edf301eef2c0d8b",
+      "id": "cspider_train_01374",
+      "decision": "accept_semantic_negative",
+      "reason": "要求按名称再学分排序，预测主排序键改为学分，并增加未要求的输出列。",
+      "question": "按照他们名称和学分排序，列出所有课程的名称。",
+      "reference_sql": "SELECT title FROM course ORDER BY title ,  credits",
+      "candidate": "SELECT title ,  credits FROM course ORDER BY credits ,  title",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "8dc3ca34a3a0483b0c5e6f9334d23e787a6bd81b5c8e1c4bd14b4d84ef047bc5",
+      "id": "cspider_train_02189",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每个制造商ID的竞赛数是多少？",
+      "reference_sql": "SELECT count(*) ,  constructorid FROM constructorStandings GROUP BY constructorid",
+      "candidate": "SELECT constructorid ,  count(*) FROM constructorstandings GROUP BY constructorid",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "73d6fcf3216e292d782a5ab805c337900308d5a1c8a92f2c815e0606240d5a49",
+      "id": "cspider_train_04927",
+      "decision": "accept_semantic_negative",
+      "reason": "要求平均彩色打印速度，预测计数速度>10的产品。",
+      "question": "每分钟颜色的平均页数的数量是多少？",
+      "reference_sql": "SELECT avg(pages_per_minute_color) FROM product",
+      "candidate": "SELECT count(*) FROM product WHERE pages_per_minute_color  >  10",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c8349df66b583ff5859f1dc498cfa30ebe840b209a45cbcb66e2b0267c5985ab",
+      "id": "cspider_train_02627",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每种不同床类型的房间的平均底价是多少？",
+      "reference_sql": "SELECT bedType ,  avg(basePrice) FROM Rooms GROUP BY bedType;",
+      "candidate": "SELECT avg(basePrice) ,  bedType FROM Rooms GROUP BY bedType",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "ad719e1b2c0571b582d6f4bd22532380b0eb3eb870a09fe3d53a86981415faf4",
+      "id": "cspider_train_05599",
+      "decision": "accept_semantic_negative",
+      "reason": "要求关联至少两个产品的特性，预测按产品分组统计特性，分组方向反了。",
+      "question": "给出两个或多个产品的特性名称？",
+      "reference_sql": "SELECT t3.characteristic_name FROM products AS t1 JOIN product_characteristics AS t2 ON t1.product_id  =  t2.product_id JOIN CHARACTERISTICS AS t3 ON t2.characteristic_id  =  t3.characteristic_id GROUP BY t3.characteristic_name HAVING count(*)  >= 2",
+      "candidate": "SELECT t1.characteristic_name FROM Characteristics AS t1 JOIN Product_Characteristics AS t2 ON t1.characteristic_id  =  t2.characteristic_id GROUP BY t2.product_id HAVING count(*)  >=  2",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c118606bbb44b547d1c94a1c05b7b4730702f5e476869540b5156deedc299af9",
+      "id": "cspider_train_01619",
+      "decision": "accept_semantic_negative",
+      "reason": "明确要求不同order_id数量，COUNT(*)未去重。",
+      "question": "显示产品ID和包含每个产品的唯一订单的数量。",
+      "reference_sql": "SELECT product_id ,  count(DISTINCT order_id) FROM Order_items GROUP BY product_id",
+      "candidate": "SELECT product_id ,  count(*) FROM Order_items GROUP BY product_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "1998a406d5325744feae5dc96ac3ddb8c6192c9231b735e00312dbb442d1e265",
+      "id": "cspider_train_01375",
+      "decision": "accept_semantic_negative",
+      "reason": "要求名称/学分排序且只返回名称，预测仅按学分排序并增加学分输出列。",
+      "question": "给出按名称和学分顺序排列的所有课程的名称。",
+      "reference_sql": "SELECT title FROM course ORDER BY title ,  credits",
+      "candidate": "SELECT title ,  credits FROM course ORDER BY credits ASC;",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b431fe482b02fdc6fd53d66f16b14546f9e9cf9591489115ef31bc5d9f490650",
+      "id": "cspider_train_02201",
+      "decision": "accept_semantic_negative",
+      "reason": "要求不同比赛名字，预测保留重复名字，不符合去重要求。",
+      "question": "按字典反序顺序列出所有不同比赛的名字？",
+      "reference_sql": "SELECT DISTINCT name FROM races ORDER BY name DESC",
+      "candidate": "SELECT name FROM races ORDER BY name DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "f919ee83a959bd84b743bff8a266b3dfeb457a54150a18efd14e11221b381666",
+      "id": "cspider_train_00138",
+      "decision": "pending_semantic_review",
+      "reason": "平均能见度的单位与中文8天措辞冲突，问题不清。",
+      "question": "平均湿度超过50，平均能见度超过8天的天数是多少？",
+      "reference_sql": "SELECT COUNT(*) FROM weather WHERE mean_humidity  >  50 AND mean_visibility_miles  >  8",
+      "candidate": "SELECT date FROM weather WHERE mean_humidity  >  50 AND mean_visibility_miles  >  8",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "0cb0d8b36fe3231f313be91804f315554e2f2bb83b74ec6b2dfed230f66dca49",
+      "id": "cspider_train_05366",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "出问题最多的产品有多少问题？列出问题的数量和产品名称。",
+      "reference_sql": "SELECT count(*) ,  T1.product_name FROM product AS T1 JOIN problems AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_name ORDER BY count(*) DESC LIMIT 1",
+      "candidate": "SELECT T1.product_id ,  count(*) FROM Problems AS T2 JOIN Product AS T1 ON T2.product_id  =  T1.product_id GROUP BY T1.product_id ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "120cfe024a4c16191c58aeb48ebd4d189ee57593e5cc9264e41cd339f01ff851",
+      "id": "cspider_train_03975",
+      "decision": "pending_semantic_review",
+      "reason": "问题问执行过手术，参考通过trained_in资格表而非实际手术记录关联，可能监督错误。",
+      "question": "哪个医生执行过的手术最昂贵。",
+      "reference_sql": "SELECT T1.name FROM physician AS T1 JOIN trained_in AS T2 ON T1.employeeid  =  T2.physician JOIN procedures AS T3 ON T3.code  =  T2.treatment ORDER BY T3.cost DESC LIMIT 1",
+      "candidate": "SELECT T1.Name FROM Physician AS T2 JOIN Trained_In AS T3 ON T2.EmployeeID  =  T3.Physician JOIN Procedures AS T1 ON T1.Code  =  T3.Treatment ORDER BY T1.Cost DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d4f139c183b97b6d5689ca79f277024476b661dc7e470b74564059d6b6396bbd",
+      "id": "cspider_train_04245",
+      "decision": "accept_semantic_negative",
+      "reason": "问题问销毁员工ID集合，预测同一员工因多个文档重复输出，未去重。",
+      "question": "所有销毁文件的员工的ID是什么？",
+      "reference_sql": "SELECT DISTINCT Destroyed_by_Employee_ID FROM Documents_to_be_destroyed",
+      "candidate": "SELECT Destroyed_by_Employee_ID FROM Documents_to_be_Destroyed",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "9e06fcd6218754e3afdced4723c6bf236b12135dbd2f396df05054676b87e5d7",
+      "id": "cspider_train_00140",
+      "decision": "accept_semantic_negative",
+      "reason": "只要求纬度/经度/城市，预测增加station.name列；记录为投影约束负例。",
+      "question": "从什么纬度、经度和城市的车站开始的路线最短？",
+      "reference_sql": "SELECT T1.lat ,  T1.long ,  T1.city FROM station AS T1 JOIN trip AS T2 ON T1.id  =  T2.start_station_id ORDER BY T2.duration LIMIT 1",
+      "candidate": "SELECT T1.name ,  T1.lat ,  T1.long ,  T1.city FROM station AS T1 JOIN trip AS T2 ON T1.id  =  T2.start_station_id ORDER BY T2.duration LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "0400e8947152360ca7c6b33d059ad9670aabf2301c502e931450ad028e623131",
+      "id": "cspider_train_00205",
+      "decision": "accept_semantic_negative",
+      "reason": "需要按地区平均湿度及trip路线数量双条件，预测过滤单条weather湿度并数weather行，统计对象和聚合都变了。",
+      "question": "给我平均湿度低于70，至少有100个路线的地区邮编。",
+      "reference_sql": "SELECT zip_code FROM weather GROUP BY zip_code HAVING avg(mean_humidity)  <  70 INTERSECT SELECT zip_code FROM trip GROUP BY zip_code HAVING count(*)  >=  100",
+      "candidate": "SELECT zip_code FROM weather WHERE mean_humidity  <  70 GROUP BY zip_code HAVING count(*)  >=  100",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "3793deb622e19da19b4e8793c63ed08c79ce491eccb71a5fed567c0777c334cd",
+      "id": "cspider_train_05409",
+      "decision": "accept_semantic_negative",
+      "reason": "要求开业年份，预测返回city并按city分组。",
+      "question": "开店时间至少有两个的营业年有哪些？",
+      "reference_sql": "SELECT open_year FROM branch GROUP BY open_year HAVING count(*)  >=  2",
+      "candidate": "SELECT city FROM branch GROUP BY city HAVING count(*)  >=  2",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "afd54f59542216185bc67933dee082f51b070a88a76feb73b2efd8a3df7a78d3",
+      "id": "cspider_train_01620",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每个产品有多少个不同的订单ID？",
+      "reference_sql": "SELECT product_id ,  count(DISTINCT order_id) FROM Order_items GROUP BY product_id",
+      "candidate": "SELECT count(DISTINCT order_id) ,  product_id FROM Order_items GROUP BY product_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "156e79effc47a576424bd1bb6ee058cd2b95006e368cfd2481036e9a5ce4434a",
+      "id": "cspider_train_02570",
+      "decision": "accept_semantic_negative",
+      "reason": "要求按人口降序，预测按Case_burden降序。",
+      "question": "按人口递减顺序显示省的人口负担。",
+      "reference_sql": "SELECT Case_burden FROM county_public_safety ORDER BY Population DESC",
+      "candidate": "SELECT CASE_BURDEN FROM county_public_safety ORDER BY CASE_BURDEN DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c598c77d8830d8d66d82ce24ae5648378a2691ef5dcd2e1965a7c081622acb44",
+      "id": "cspider_train_03800",
+      "decision": "accept_semantic_negative",
+      "reason": "要求测试结果与数量，预测遗漏数量列。",
+      "question": "以计数的递减顺序列出每个测试结果及其计数。",
+      "reference_sql": "SELECT test_result ,  COUNT(*) FROM Student_Tests_Taken GROUP BY test_result ORDER BY COUNT(*) DESC",
+      "candidate": "SELECT test_result FROM Student_Tests_Taken GROUP BY test_result ORDER BY count(*) DESC",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "db622bc629cfbf1269bcad8df7de6d6a1668961dd38ff04da386c296328fd5c9",
+      "id": "cspider_train_04879",
+      "decision": "accept_semantic_negative",
+      "reason": "只要求球队与学校位置，预测增加school_id列；记录为投影约束负例。",
+      "question": "每个球员的队伍和学校的位置是什么？",
+      "reference_sql": "SELECT T1.Team ,  T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID  =  T2.School_ID",
+      "candidate": "SELECT T2.Team ,  T2.School_id ,  T1.Location FROM school AS T1 JOIN player AS T2 ON T1.School_ID  =  T2.School_ID",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "60c714546b4ccce5c6e24f68b6cdaac96ee7d1ee386c569e5333829becd0c0ef",
+      "id": "cspider_train_05421",
+      "decision": "accept_semantic_negative",
+      "reason": "要求会员名和分支机构名，预测遗漏会员名并增加Branch_ID。",
+      "question": "按注册年份排序的注册会员和分支机构的名称是什么？",
+      "reference_sql": "SELECT T3.name ,  T2.name FROM membership_register_branch AS T1 JOIN branch AS T2 ON T1.branch_id  =  T2.branch_id JOIN member AS T3 ON T1.member_id  =  T3.member_id ORDER BY T1.register_year",
+      "candidate": "SELECT T2.Name ,  T1.Branch_id FROM membership_register_branch AS T1 JOIN branch AS T2 ON T1.Branch_id  =  T2.Branch_id ORDER BY T1.Register_year",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "5b5af8919533404ab54d19ef48eb7dbbe52cb9b4610822930c16550c3ac4cfe1",
+      "id": "cspider_train_06225",
+      "decision": "pending_semantic_review",
+      "reason": "等级Class/Rank仍有业务歧义。",
+      "question": "计算每个等级中50岁以下的船长人数。",
+      "reference_sql": "SELECT count(*) ,  rank FROM captain WHERE age  <  50 GROUP BY rank",
+      "candidate": "SELECT rank ,  count(*) FROM captain WHERE age  <  50 GROUP BY rank",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "e000df67073642f14eadfcf43d6e1c4628806eeeb7bbdbb1f4ae21f44e4b9c35",
+      "id": "cspider_train_06848",
+      "decision": "accept_semantic_negative",
+      "reason": "要求每个国家机场数量，预测额外LIMIT1只保留一个国家。",
+      "question": "每个国家由最多到最少的机场数量是多少？",
+      "reference_sql": "SELECT count(*) ,  country FROM airports GROUP BY country ORDER BY count(*) DESC",
+      "candidate": "SELECT country ,  count(*) FROM airports GROUP BY country ORDER BY count(*) DESC LIMIT 1",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "028d3dde3bd968d48bc0c40e7c247dd7494593c2dff516958ad458549989a0a1",
+      "id": "cspider_train_06916",
+      "decision": "pending_semantic_review",
+      "reason": "问订单寄来日期，参考给下单日期，模型给发货日期可能更符合问题。",
+      "question": "发票号码10的订单是在哪一天寄来的？",
+      "reference_sql": "SELECT T1.date_order_placed FROM orders AS T1 JOIN shipments AS T2 ON T1.order_id = T2.order_id WHERE T2.invoice_number = 10",
+      "candidate": "SELECT T1.shipment_date FROM shipments AS T1 JOIN invoices AS T2 ON T1.invoice_number  =  T2.invoice_number WHERE T2.invoice_number  =  10",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "62d9cd95d8710f24959f5543a1759267b0133b821d616a32d11db1102bf1b61e",
+      "id": "cspider_train_06001",
+      "decision": "accept_semantic_negative",
+      "reason": "要求参加运动的学生人数，COUNT(*)会按体育活动重复计数同一StuID。",
+      "question": "有多少学生参加体育活动？",
+      "reference_sql": "SELECT count(DISTINCT StuID) FROM Sportsinfo",
+      "candidate": "SELECT count(*) FROM SportsInfo",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "9f93532dfabcd1a8c7677c73abcbcc7125dbdef63154dfd18f0d1b6618d9386e",
+      "id": "cspider_train_06575",
+      "decision": "accept_semantic_negative",
+      "reason": "要求每年统计，预测未分组也未返回YEAR，只计算全局最大值。",
+      "question": "每年葡萄酒的最高价格和最高得分是多少？",
+      "reference_sql": "SELECT max(Price) ,  max(Score) ,  YEAR FROM WINE GROUP BY YEAR",
+      "candidate": "SELECT max(price) ,  max(score) FROM WINE GROUP BY YEAR",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4e785004c19eeb77ab358893567e8b027cf7fc994afde4ddb7282f9d402312ba",
+      "id": "cspider_train_03472",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每个部门的最低工资是多少？",
+      "reference_sql": "SELECT MIN(salary) ,  department_id FROM employees GROUP BY department_id",
+      "candidate": "SELECT department_id ,  min(salary) FROM employees GROUP BY department_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d043a0499df66d75d9702bfb35d9c5180cd3e990e55fa62e9535cb15a1e9b8e9",
+      "id": "cspider_train_03638",
+      "decision": "pending_semantic_review",
+      "reason": "Hall_of_fame是否含未入选提名记录需核查；不盲目认定COUNT全表等于入选人数。",
+      "question": "统计每年进入名人堂的球员的数量。",
+      "reference_sql": "SELECT yearid ,  count(*) FROM hall_of_fame GROUP BY yearid;",
+      "candidate": "SELECT count(*) ,  yearid FROM hall_of_fame GROUP BY yearid",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b76f8ede1ed5ff770bcfee1a9444163271dc11e1ad14cdd4ba1810c4b491c0c4",
+      "id": "cspider_train_01293",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "列出所有国家和联赛名称。",
+      "reference_sql": "SELECT T1.name ,  T2.name FROM Country AS T1 JOIN League AS T2 ON T1.id  =  T2.country_id",
+      "candidate": "SELECT T2.name ,  T1.name FROM Country AS T1 JOIN League AS T2 ON T1.id  =  T2.country_id",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "31de071de1b29bd9547c284dd52bef249706c62ec7650c6bc88d0d434c831cb6",
+      "id": "cspider_train_01274",
+      "decision": "pending_semantic_review",
+      "reason": "等价写法、重复、排序或分组业务粒度仍有争议，暂不标负。",
+      "question": "2007赛季后有多少场比赛？",
+      "reference_sql": "SELECT count(*) FROM game WHERE season  >  2007",
+      "candidate": "SELECT count(*) FROM game WHERE Season  =  2007",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d9566e72afec5aaac3531a7e49c9d69dabf9e9df849c4207805ba3f650115d0d",
+      "id": "cspider_train_02635",
+      "decision": "pending_semantic_review",
+      "reason": "哪些房间可用roomName或roomID表示，不能仅因表示方式不同直接标错。",
+      "question": "哪些房间的价格比平均价格高？",
+      "reference_sql": "SELECT roomName FROM Rooms WHERE basePrice  >  ( SELECT avg(basePrice) FROM Rooms );",
+      "candidate": "SELECT roomid FROM rooms WHERE baseprice  >  (SELECT avg(baseprice) FROM rooms)",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "42976b2d56958313718c745760a25f242589682777c6dbaa69af60705092590d",
+      "id": "cspider_train_01156",
+      "decision": "accept_semantic_negative",
+      "reason": "所有健美运动员被额外限制Total>2000。",
+      "question": "健美运动员的名字是什么？",
+      "reference_sql": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID",
+      "candidate": "SELECT T2.Name FROM body_builder AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Total  >  2000",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "f5c9381ee5d6446b9b71fc67334a5dd3902a9440d7b3f22b52a7dab1a7b64bab",
+      "id": "cspider_train_06975",
+      "decision": "exclude_column_order_protocol",
+      "reason": "主要是输出列顺序，暂不将评分协议差异作为语义负例。",
+      "question": "每一类有多少本书？",
+      "reference_sql": "SELECT category ,  count(*) FROM book_club GROUP BY category",
+      "candidate": "SELECT count(*) ,  Category FROM book_club GROUP BY Category",
+      "reviewer": "assistant_surface_semantic_review_not_independent_human"
+    }
+  ],
+  "quarantine_rule_note": "来源抽审风险扩展到同库相同SQL族，另保守隔离BETWEEN严格边界措辞和总金额/COUNT冲突；不宣称全部为错误标签。",
+  "reference_approved_prompts": [
+    "cspider_train_00058",
+    "cspider_train_00660",
+    "cspider_train_00825",
+    "cspider_train_00913",
+    "cspider_train_01012",
+    "cspider_train_01037",
+    "cspider_train_01131",
+    "cspider_train_01154",
+    "cspider_train_01297",
+    "cspider_train_01318",
+    "cspider_train_01329",
+    "cspider_train_01543",
+    "cspider_train_01605",
+    "cspider_train_01731",
+    "cspider_train_01800",
+    "cspider_train_01813",
+    "cspider_train_01843",
+    "cspider_train_02332",
+    "cspider_train_02414",
+    "cspider_train_02557",
+    "cspider_train_03116",
+    "cspider_train_03128",
+    "cspider_train_03222",
+    "cspider_train_03261",
+    "cspider_train_03309",
+    "cspider_train_03313",
+    "cspider_train_03318",
+    "cspider_train_03402",
+    "cspider_train_03404",
+    "cspider_train_03524",
+    "cspider_train_04049",
+    "cspider_train_04093",
+    "cspider_train_04106",
+    "cspider_train_04234",
+    "cspider_train_04237",
+    "cspider_train_04464",
+    "cspider_train_04479",
+    "cspider_train_04595",
+    "cspider_train_04690",
+    "cspider_train_04732",
+    "cspider_train_04737",
+    "cspider_train_04878",
+    "cspider_train_05144",
+    "cspider_train_05737",
+    "cspider_train_06019",
+    "cspider_train_06166",
+    "cspider_train_06449",
+    "cspider_train_06756",
+    "cspider_train_06867"
+  ],
+  "hard_reference_reviews": [
+    {
+      "id": "cspider_train_04049",
+      "question": "教1年级的老师的名字是什么？",
+      "reference_sql": "SELECT DISTINCT T2.firstname FROM list AS T1 JOIN teachers AS T2 ON T1.classroom  =  T2.classroom WHERE grade  =  1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04093",
+      "question": "哪位老师教最多的学生？请告诉我老师的名字和姓氏。",
+      "reference_sql": "SELECT T2.firstname ,  T2.lastname FROM list AS T1 JOIN teachers AS T2 ON T1.classroom  =  T2.classroom GROUP BY T2.firstname ,  T2.lastname ORDER BY count(*) DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04464",
+      "question": "谁有比平均年龄小的朋友？",
+      "reference_sql": "SELECT DISTINCT T2.name FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.friend WHERE T1.age  <  (SELECT avg(age) FROM person)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04479",
+      "question": "朋友平均年龄最大的人叫什么名字？平均年龄是多少？",
+      "reference_sql": "SELECT T2.name ,  avg(T1.age) FROM Person AS T1 JOIN PersonFriend AS T2 ON T1.name  =  T2.friend GROUP BY T2.name ORDER BY avg(T1.age) DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_05345",
+      "question": "产品平均成本在150或以上的制造商的产品名称和平均价格是多少？",
+      "reference_sql": "SELECT avg(T1.Price) ,  T2.name FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer  =  T2.code GROUP BY T2.name HAVING avg(T1.price) >= 150",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_01813",
+      "question": "按总余额排序，所有客户的支票余额和储蓄余额总和是多少？",
+      "reference_sql": "SELECT T1.balance + T2.balance FROM checking AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid ORDER BY T1.balance + T2.balance",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01800",
+      "question": "查找存款余额高于平均存款余额的账户的名称以及总的支票和存款余额。",
+      "reference_sql": "SELECT T1.name ,  T2.balance + T3.balance FROM accounts AS T1 JOIN checking AS T2 ON T1.custid  =  T2.custid JOIN savings AS T3 ON T1.custid  =  T3.custid WHERE T3.balance  >  (SELECT avg(balance) FROM savings)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_02482",
+      "question": "返回所有评论者的名字和电影的名字。",
+      "reference_sql": "SELECT name FROM Reviewer UNION SELECT title FROM Movie",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_01154",
+      "question": "总分最高的健美运动员的挺举成绩是多少？",
+      "reference_sql": "SELECT Clean_Jerk FROM body_builder ORDER BY Total DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01131",
+      "question": "登山者的名字和他们所攀登的山的相应高度是什么？",
+      "reference_sql": "SELECT T1.Name ,  T2.Height FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID  =  T2.Mountain_ID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_02487",
+      "question": "对于所有导演不止一部电影的导演，他们导演的不同电影名称以及他们的名字都是什么？",
+      "reference_sql": "SELECT T1.title ,  T1.director FROM Movie AS T1 JOIN Movie AS T2 ON T1.director  =  T2.director WHERE T1.title != T2.title ORDER BY T1.director ,  T1.title",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_02486",
+      "question": "按导演姓名和电影标题排序，返回导演不止一部电影的导演所拍摄的所有电影名称和导演的名字。",
+      "reference_sql": "SELECT T1.title ,  T1.director FROM Movie AS T1 JOIN Movie AS T2 ON T1.director  =  T2.director WHERE T1.title != T2.title ORDER BY T1.director ,  T1.title",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_01860",
+      "question": "列出最大保持天数的摔跤运动员被淘汰次数。",
+      "reference_sql": "SELECT T1.Time FROM elimination AS T1 JOIN wrestler AS T2 ON T1.Wrestler_ID  =  T2.Wrestler_ID ORDER BY T2.Days_held DESC LIMIT 1",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_06219",
+      "question": "拥有更快速的过山车的国家名称，区域和人口是什么？",
+      "reference_sql": "SELECT T1.name ,  T1.area ,  T1.population FROM country AS T1 JOIN roller_coaster AS T2 ON T1.Country_ID  =  T2.Country_ID WHERE T2.speed  >  60 INTERSECT SELECT T1.name ,  T1.area ,  T1.population FROM country AS T1 JOIN roller_coaster AS T2 ON T1.Country_ID  =  T2.Country_ID WHERE T2.speed  <  55",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_02414",
+      "question": "找出获得最高支持率的候选人的姓名和性别。",
+      "reference_sql": "SELECT t1.name ,  t1.sex FROM people AS t1 JOIN candidate AS t2 ON t1.people_id  =  t2.people_id ORDER BY t2.support_rate DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_02575",
+      "question": "请问超过花费超过160且可以住两个人的所有房间的名称和ID是什么？",
+      "reference_sql": "SELECT roomName ,  RoomId FROM Rooms WHERE basePrice  >  160 AND maxOccupancy  >  2;",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_00660",
+      "question": "按照主题的字母顺序递增排序，显示编辑的姓名和年龄以及他们作为委员会服务的期刊的主题。",
+      "reference_sql": "SELECT T2.Name ,  T2.age ,  T3.Theme FROM journal_committee AS T1 JOIN editor AS T2 ON T1.Editor_ID  =  T2.Editor_ID JOIN journal AS T3 ON T1.Journal_ID  =  T3.Journal_ID ORDER BY T3.Theme ASC",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01318",
+      "question": "按照名字的字母升序显示会员姓名和演出地点。",
+      "reference_sql": "SELECT T2.Name ,  T3.Location FROM member_attendance AS T1 JOIN member AS T2 ON T1.Member_ID  =  T2.Member_ID JOIN performance AS T3 ON T1.Performance_ID  =  T3.Performance_ID ORDER BY T2.Name ASC",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_02557",
+      "question": "人口超过20000的省有多少城市？",
+      "reference_sql": "SELECT count(*) FROM city WHERE county_ID IN (SELECT county_ID FROM county_public_safety WHERE population  >  20000)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01843",
+      "question": "按照兼容年份的降序给出所有兼容浏览器和加速器的名称。",
+      "reference_sql": "SELECT T2.name ,  T3.name FROM accelerator_compatible_browser AS T1 JOIN browser AS T2 ON T1.browser_id  =  T2.id JOIN web_client_accelerator AS T3 ON T1.accelerator_id  =  T3.id ORDER BY T1.compatible_since_year DESC",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01646",
+      "question": "显示所有为30岁以上的人举行婚礼的教堂名字。",
+      "reference_sql": "SELECT T4.name FROM wedding AS T1 JOIN people AS T2 ON T1.male_id  =  T2.people_id JOIN people AS T3 ON T1.female_id  =  T3.people_id JOIN church AS T4 ON T4.church_id  =  T1.church_id WHERE T2.age  >  30 OR T3.age  >  30",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03402",
+      "question": "请告诉我一些公司制造的家具的名称和价格。",
+      "reference_sql": "SELECT t1.name ,  t2.price_in_dollar FROM furniture AS t1 JOIN furniture_manufacte AS t2 ON t1.Furniture_ID  =  t2.Furniture_ID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01012",
+      "question": "招生人数低于平均水平的大学球队的名称是什么？",
+      "reference_sql": "SELECT t2.team_name FROM university AS t1 JOIN basketball_match AS t2 ON t1.school_id  =  t2.school_id WHERE enrollment  <  (SELECT avg(enrollment) FROM university)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03404",
+      "question": "请查找生产的家具的部件小于6和多于10的公司的名称。",
+      "reference_sql": "SELECT t3.name FROM furniture AS t1 JOIN furniture_manufacte AS t2 ON t1.Furniture_ID  =  t2.Furniture_ID JOIN manufacturer AS t3 ON t2.manufacturer_id  =  t3.manufacturer_id WHERE t1.num_of_component  <  6 INTERSECT SELECT t3.name FROM furniture AS t1 JOIN furniture_manufacte AS t2 ON t1.Furniture_ID  =  t2.Furniture_ID JOIN manufacturer AS t3 ON t2.manufacturer_id  =  t3.manufacturer_id WHERE t1.num_of_component  >  10",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_06166",
+      "question": "在音乐节上，超过两周登顶的专辑典礼日期是什么？",
+      "reference_sql": "SELECT T1.Date_of_ceremony FROM music_festival AS T1 JOIN volume AS T2 ON T1.Volume  =  T2.Volume_ID WHERE T2.Weeks_on_Top  >  2",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04106",
+      "question": "显示公司名称和员工姓名。",
+      "reference_sql": "SELECT T3.Name ,  T2.Name FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_06019",
+      "question": "哪项运动获得奖学金的学生参加最多？",
+      "reference_sql": "SELECT sportname FROM Sportsinfo WHERE onscholarship  =  \"Y\" GROUP BY sportname ORDER BY count(*) DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_06867",
+      "question": "对于每个国家和航空公司的名字，有多少条路线？",
+      "reference_sql": "SELECT T1.country ,  T1.name ,  count(*) FROM airlines AS T1 JOIN routes AS T2 ON T1.alid  =  T2.alid GROUP BY T1.country ,  T1.name",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01037",
+      "question": "名为“LG-P760”的硬件模型的WiFi和屏幕模式类型？",
+      "reference_sql": "SELECT T1.WiFi , T3.Type FROM chip_model AS T1 JOIN phone AS T2 ON T1.Model_name  =  T2.chip_model JOIN screen_mode AS T3 ON T2.screen_mode = T3.Graphics_mode WHERE T2.Hardware_Model_name = \"LG-P760\";",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_05740",
+      "question": "找到每个宿舍里年龄大于20岁的学生。",
+      "reference_sql": "SELECT count(*) ,  T3.dorm_name FROM student AS T1 JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid JOIN dorm AS T3 ON T3.dormid  =  T2.dormid WHERE T1.age  >  20 GROUP BY T3.dorm_name",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_05733",
+      "question": "不是最大的专业的学生的名字和姓氏是什么？",
+      "reference_sql": "SELECT fname ,  lname FROM student WHERE major != (SELECT major FROM student GROUP BY major ORDER BY count(*) DESC LIMIT 1)",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_05737",
+      "question": "每个宿舍的平均年龄是多少，每个宿舍的名字是什么？",
+      "reference_sql": "SELECT avg(T1.age) ,  T3.dorm_name FROM student AS T1 JOIN lives_in AS T2 ON T1.stuid  =  T2.stuid JOIN dorm AS T3 ON T3.dormid  =  T2.dormid GROUP BY T3.dorm_name",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01068",
+      "question": "显示球员和参加的年份。",
+      "reference_sql": "SELECT Player ,  Years_Played FROM player",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_06756",
+      "question": "每个教员的教员ID和每个教员的学生人数是多少？",
+      "reference_sql": "SELECT T1.FacID ,  count(*) FROM Faculty AS T1 JOIN Student AS T2 ON T1.FacID  =  T2.advisor GROUP BY T1.FacID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03541",
+      "question": "制作最短歌曲的艺术家叫什么名字？",
+      "reference_sql": "SELECT T1.artist_name FROM song AS T1 JOIN files AS T2 ON T1.f_id  =  T2.f_id ORDER BY T2.duration LIMIT 1",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03600",
+      "question": "大约“3”分钟长的所有歌曲的最大和最小分辨率是多少？",
+      "reference_sql": "SELECT max(T2.resolution) ,  min(T2.resolution) FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id WHERE T1.duration LIKE \"3:%\"",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03601",
+      "question": "按语言分组和排序的歌曲的最大持续时间和分辨率是多少？",
+      "reference_sql": "SELECT max(T1.duration) ,  max(T2.resolution) ,  T2.languages FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id GROUP BY T2.languages ORDER BY T2.languages",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03594",
+      "question": "所有“mp3”格式且分辨率低于1000的歌曲的名称是什么？",
+      "reference_sql": "SELECT T2.song_name FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id WHERE T1.formats  =  \"mp3\" INTERSECT SELECT song_name FROM song WHERE resolution  <  1000",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03604",
+      "question": "按体裁的字母顺序排列的每种体裁最短且评分最低的歌曲是什么？",
+      "reference_sql": "SELECT min(T1.duration) ,  min(T2.rating) ,  T2.genre_is FROM files AS T1 JOIN song AS T2 ON T1.f_id  =  T2.f_id GROUP BY T2.genre_is ORDER BY T2.genre_is",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_04878",
+      "question": "对于每个球员，显示他们所在的队伍和学校的所在地。",
+      "reference_sql": "SELECT T1.Team ,  T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID  =  T2.School_ID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_02332",
+      "question": "在1935到1939年间创办了哪个学校？",
+      "reference_sql": "SELECT campus FROM campuses WHERE YEAR  >=  1935 AND YEAR  <=  1939",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01731",
+      "question": "按照选手投票的降序，显示选手姓名和教练姓名。",
+      "reference_sql": "SELECT T3.Player_name ,  T2.coach_name FROM player_coach AS T1 JOIN coach AS T2 ON T1.Coach_ID  =  T2.Coach_ID JOIN player AS T3 ON T1.Player_ID  =  T3.Player_ID ORDER BY T3.Votes DESC",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_06449",
+      "question": "显示预算类型代码和描述以及相应的文档ID。",
+      "reference_sql": "SELECT T2.budget_type_code ,  T2.budget_type_description ,  T1.document_id FROM Documents_with_expenses AS T1 JOIN Ref_budget_codes AS T2 ON T1.budget_type_code  =  T2.budget_type_code",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_00913",
+      "question": "被列出的保险单最多的客户的保险单类型有哪些？",
+      "reference_sql": "SELECT DISTINCT t3.policy_type_code FROM customers AS t1 JOIN customers_policies AS t2 ON t1.customer_id  =  t2.customer_id JOIN available_policies AS t3 ON t2.policy_id  =  t3.policy_id WHERE t1.customer_name  =  (SELECT t1.customer_name FROM customers AS t1 JOIN customers_policies AS t2 ON t1.customer_id  =  t2.customer_id GROUP BY t1.customer_name ORDER BY count(*) DESC LIMIT 1)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04690",
+      "question": "所有注册学生的全名和分数是什么？",
+      "reference_sql": "SELECT T3.Fname ,  T3.LName ,  T2.gradepoint FROM ENROLLED_IN AS T1 JOIN GRADECONVERSION AS T2 JOIN STUDENT AS T3 ON T1.Grade  =  T2.lettergrade AND T1.StuID  =  T3.StuID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03524",
+      "question": "每个雇员的全名、id和他们工作所在国家的名称是什么？",
+      "reference_sql": "SELECT T1.first_name ,  T1.last_name , T1.employee_id ,  T4.country_name FROM employees AS T1 JOIN departments AS T2 ON T1.department_id  =  T2.department_id JOIN locations AS T3 ON T2.location_id  =  T3.location_id JOIN countries AS T4 ON T3.country_id  =  T4.country_id",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01543",
+      "question": "有多少种不同的索赔结果代码？",
+      "reference_sql": "SELECT count(DISTINCT claim_outcome_code) FROM claims_processing",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01521",
+      "question": "在一次索赔中支付最低金额的客户叫什么名字？",
+      "reference_sql": "SELECT t3.customer_details FROM claim_headers AS t1 JOIN policies AS t2 ON t1.policy_id  =  t2.policy_id JOIN customers AS t3 ON t2.customer_id  =  t3.customer_id WHERE t1.amount_piad  =  (SELECT min(amount_piad) FROM claim_headers)",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03208",
+      "question": "每所学校有多少课？",
+      "reference_sql": "SELECT count(*) ,  T3.school_code FROM CLASS AS T1 JOIN course AS T2 ON T1.crs_code  =  T2.crs_code JOIN department AS T3 ON T2.dept_code  =  T3.dept_code GROUP BY T3.school_code",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03222",
+      "question": "每个系的最高、最低和平均的学生GPA是多少？",
+      "reference_sql": "SELECT max(stu_gpa) ,  avg(stu_gpa) ,  min(stu_gpa) ,  dept_code FROM student GROUP BY dept_code",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03309",
+      "question": "找出所有教过某些课程的老师的名字和课程代码。",
+      "reference_sql": "SELECT T2.emp_fname ,  T1.crs_code FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03314",
+      "question": "教过某些课程的所有讲师的名字和办公地点是什么？",
+      "reference_sql": "SELECT T2.emp_fname ,  T4.prof_office ,  T3.crs_description FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num JOIN course AS T3 ON T1.crs_code  =  T3.crs_code JOIN professor AS T4 ON T2.emp_num  =  T4.emp_num",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03318",
+      "question": "上过课的所有学生的名字和相应的课程描述是什么？",
+      "reference_sql": "SELECT T1.stu_fname ,  T1.stu_lname ,  T4.crs_description FROM student AS T1 JOIN enroll AS T2 ON T1.stu_num  =  T2.stu_num JOIN CLASS AS T3 ON T2.class_code  =  T3.class_code JOIN course AS T4 ON T3.crs_code  =  T4.crs_code",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03261",
+      "question": "按照教授名字的字母顺序，找出所有教授的名字和办公室。",
+      "reference_sql": "SELECT T2.emp_fname ,  T1.prof_office FROM professor AS T1 JOIN employee AS T2 ON T1.emp_num  =  T2.emp_num ORDER BY T2.emp_fname",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03313",
+      "question": "找出所有教过某门课的教师的姓名和办公室，并找到课程描述。",
+      "reference_sql": "SELECT T2.emp_fname ,  T4.prof_office ,  T3.crs_description FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num  =  T2.emp_num JOIN course AS T3 ON T1.crs_code  =  T3.crs_code JOIN professor AS T4 ON T2.emp_num  =  T4.emp_num",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04595",
+      "question": "显示至少有两个事件中的产品名称。",
+      "reference_sql": "SELECT T1.Product_Name FROM Products AS T1 JOIN Products_in_Events AS T2 ON T1.Product_ID  =  T2.Product_ID GROUP BY T1.Product_Name HAVING COUNT(*)  >=  2",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_00058",
+      "question": "注册一些课程但注册课程最少的学生的ID是什么？",
+      "reference_sql": "SELECT student_id FROM student_course_registrations GROUP BY student_id ORDER BY count(*) LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04237",
+      "question": "每个雇员的id和授权销毁文件的数量是多少？",
+      "reference_sql": "SELECT Destruction_Authorised_by_Employee_ID ,  count(*) FROM Documents_to_be_destroyed GROUP BY Destruction_Authorised_by_Employee_ID",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_00825",
+      "question": "哪位艺术家的专辑最多？",
+      "reference_sql": "SELECT T2.Name FROM ALBUM AS T1 JOIN ARTIST AS T2 ON T1.ArtistId  =  T2.ArtistId GROUP BY T2.Name ORDER BY COUNT(*) DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04234",
+      "question": "授权销毁的雇员和销毁相应文件的雇员的名字是什么？",
+      "reference_sql": "SELECT T2.employee_name ,  T3.employee_name FROM Documents_to_be_destroyed AS T1 JOIN Employees AS T2 ON T1.Destruction_Authorised_by_Employee_ID = T2.employee_id JOIN Employees AS T3 ON T1.Destroyed_by_Employee_ID = T3.employee_id;",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01403",
+      "question": "每学期和一年提供多少课程？",
+      "reference_sql": "SELECT count(*) ,  semester ,  YEAR FROM SECTION GROUP BY semester ,  YEAR",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_01329",
+      "question": "50到100个学生可以坐的教室号码和相应的建筑是什么？",
+      "reference_sql": "SELECT building ,  room_number FROM classroom WHERE capacity BETWEEN 50 AND 100",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01605",
+      "question": "显示所有发票的日期和订单ID和细节。",
+      "reference_sql": "SELECT T1.invoice_date ,  T1.order_id ,  T2.order_details FROM Invoices AS T1 JOIN Orders AS T2 ON T1.order_id  =  T2.order_id",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_01621",
+      "question": "显示所有产品名称和对每个产品有订单的客户数量。",
+      "reference_sql": "SELECT T2.product_name ,  count(*) FROM Order_items AS T1 JOIN Products AS T2 ON T1.product_id  =  T2.product_id JOIN Orders AS T3 ON T3.order_id  =  T1.order_id GROUP BY T2.product_name",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_01297",
+      "question": "列出总得分高于平均水平的球员的名字。",
+      "reference_sql": "SELECT DISTINCT T1.player_name FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id WHERE T2.overall_rating  >  ( SELECT avg(overall_rating) FROM Player_Attributes )",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04732",
+      "question": "返回供应商3提供的产品类型、名称和价格。",
+      "reference_sql": "SELECT T2.product_type_code ,  T2.product_name ,  T2.product_price FROM product_suppliers AS T1 JOIN products AS T2 ON T1.product_id  =  T2.product_id WHERE T1.supplier_id  =  3",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_04737",
+      "question": "返回由供应商ID2供应并且比所有产品的平均价格更贵的所有产品的ID。",
+      "reference_sql": "SELECT T1.product_id FROM product_suppliers AS T1 JOIN products AS T2 ON T1.product_id  =  T2.product_id WHERE T1.supplier_id  =  2 AND T2.product_price  >  (SELECT avg(product_price) FROM products)",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03116",
+      "question": "月租金最高的地址的id和邮政编码是什么？",
+      "reference_sql": "SELECT T2.address_id ,  T1.zip_postcode FROM Addresses AS T1 JOIN Student_Addresses AS T2 ON T1.address_id  =  T2.address_id ORDER BY monthly_rental DESC LIMIT 1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_05921",
+      "question": "去皇家旅游景点的细节和到达交通方式是什么？",
+      "reference_sql": "SELECT T1.Royal_Family_Details ,  T2.How_to_Get_There FROM ROYAL_FAMILY AS T1 JOIN TOURIST_ATTRACTIONS AS T2 ON T1.Royal_Family_ID  =  T2.Tourist_Attraction_ID",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03954",
+      "question": "找到护士正在接受治疗的名字。",
+      "reference_sql": "SELECT DISTINCT T2.name FROM undergoes AS T1 JOIN nurse AS T2 ON T1.AssistingNurse  =  T2.EmployeeID",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03128",
+      "question": "每家第三方公司提供多少资产？列出总和和公司ID。",
+      "reference_sql": "SELECT count(*) ,  T1.company_id FROM Third_Party_Companies AS T1 JOIN Assets AS T2 ON T1.company_id  =  T2.supplier_company_id GROUP BY T1.company_id",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_05144",
+      "question": "数量是1的订单的实际交货日期是多少？",
+      "reference_sql": "SELECT T1.Actual_Delivery_Date FROM Customer_Orders AS T1 JOIN ORDER_ITEMS AS T2 ON T1.Order_ID  =  T2.Order_ID WHERE T2.Order_Quantity  =  1",
+      "decision": "reference_surface_approved",
+      "reason": "中文问句与参考SQL的选择、关联、筛选及聚合表面语义相符；仍非独立人工认证，不保证所有业务假设。"
+    },
+    {
+      "id": "cspider_train_03640",
+      "question": "返回每年参加国内比赛的平均人数。",
+      "reference_sql": "SELECT YEAR ,  avg(attendance) FROM home_game GROUP BY YEAR;",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03639",
+      "question": "每年参加国内比赛的平均人数是多少？",
+      "reference_sql": "SELECT YEAR ,  avg(attendance) FROM home_game GROUP BY YEAR;",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    },
+    {
+      "id": "cspider_train_03701",
+      "question": "哪支球队在1980年参加的主场比赛最少？",
+      "reference_sql": "SELECT T2.name FROM home_game AS T1 JOIN team AS T2 ON T1.team_id = T2.team_id_br WHERE T1.year = 1980 ORDER BY T1.attendance ASC LIMIT 1;",
+      "decision": "quarantine_requires_review",
+      "reason": "问题粒度、字段含义、边界或集合语义仍有风险，暂不作为参考正例。"
+    }
+  ],
+  "semantic_review_scope": "102道有模型支持正例且存在可执行不一致的题目，每题审阅1条候选；其余未审阅候选仍待核查。",
+  "require_reference_review": true,
+  "critic_approved_prompts": [
+    "cspider_train_00197",
+    "cspider_train_00251",
+    "cspider_train_00351",
+    "cspider_train_00600",
+    "cspider_train_00660",
+    "cspider_train_00784",
+    "cspider_train_00825",
+    "cspider_train_01036",
+    "cspider_train_01037",
+    "cspider_train_01131",
+    "cspider_train_01156",
+    "cspider_train_01175",
+    "cspider_train_01293",
+    "cspider_train_01297",
+    "cspider_train_01301",
+    "cspider_train_01318",
+    "cspider_train_01329",
+    "cspider_train_01350",
+    "cspider_train_01371",
+    "cspider_train_01374",
+    "cspider_train_01375",
+    "cspider_train_01543",
+    "cspider_train_01583",
+    "cspider_train_01605",
+    "cspider_train_01619",
+    "cspider_train_01620",
+    "cspider_train_01676",
+    "cspider_train_01746",
+    "cspider_train_02002",
+    "cspider_train_02018",
+    "cspider_train_02183",
+    "cspider_train_02201",
+    "cspider_train_02414",
+    "cspider_train_02627",
+    "cspider_train_02635",
+    "cspider_train_02766",
+    "cspider_train_03056",
+    "cspider_train_03060",
+    "cspider_train_03222",
+    "cspider_train_03261",
+    "cspider_train_03309",
+    "cspider_train_03318",
+    "cspider_train_03402",
+    "cspider_train_03472",
+    "cspider_train_03638",
+    "cspider_train_03800",
+    "cspider_train_03936",
+    "cspider_train_04093",
+    "cspider_train_04106",
+    "cspider_train_04227",
+    "cspider_train_04234",
+    "cspider_train_04237",
+    "cspider_train_04245",
+    "cspider_train_04346",
+    "cspider_train_04595",
+    "cspider_train_04732",
+    "cspider_train_04737",
+    "cspider_train_04782",
+    "cspider_train_04859",
+    "cspider_train_04878",
+    "cspider_train_04879",
+    "cspider_train_04927",
+    "cspider_train_05338",
+    "cspider_train_05366",
+    "cspider_train_05409",
+    "cspider_train_05421",
+    "cspider_train_05599",
+    "cspider_train_05724",
+    "cspider_train_05737",
+    "cspider_train_05805",
+    "cspider_train_06001",
+    "cspider_train_06019",
+    "cspider_train_06166",
+    "cspider_train_06286",
+    "cspider_train_06394",
+    "cspider_train_06419",
+    "cspider_train_06449",
+    "cspider_train_06720",
+    "cspider_train_06736",
+    "cspider_train_06741",
+    "cspider_train_06846",
+    "cspider_train_06975",
+    "cspider_train_06998"
+  ],
+  "critic_report": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/preference_expansion/reference_review/summary.json"
+}

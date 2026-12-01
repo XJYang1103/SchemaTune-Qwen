@@ -1,0 +1,12 @@
+{
+  "frozen_adapter_sha256": {
+    "adapter_model.safetensors": "9472612cf92370cbb881c97f14749d1c5bf3813a3c4d99c8a6cd1284d7248805",
+    "adapter_config.json": "b0694e7a181f2b9a980c5edf870f815387d863b54a6ec3f9e4af79aef6da4062"
+  },
+  "matched_chosen_repetition": true,
+  "effective_batch": 16,
+  "max_steps": 8,
+  "status": "prepared_not_trained",
+  "batch_policy": "优先4，实际OOM后2/1并增大梯度累积保持16",
+  "compute_budget_equal": false
+}

@@ -73,6 +73,11 @@ def main():
         bos_token_id=model.generation_config.bos_token_id,
         pad_token_id=tokenizer.pad_token_id,
     )
+    # 仅采样任务读取这些参数，既有贪心评价配置保持原行为。
+    if config["do_sample"]:
+        generation_config.temperature = float(config.get("temperature", 1.0))
+        generation_config.top_p = float(config.get("top_p", 1.0))
+        generation_config.top_k = int(config.get("top_k", 50))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     # 保存同一批参考样本给评价端，模型生成时不使用其中的 output。
     with (args.output_dir / "evaluation_gold.jsonl").open("w", encoding="utf-8") as stream:

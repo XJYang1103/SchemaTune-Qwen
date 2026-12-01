@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "gpu": 0,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/preference_pilot/chosen_sft/logs/inference.log"
+}

@@ -1,0 +1,63 @@
+{
+  "sampling": [
+    {
+      "sample": 1,
+      "questions": 2000,
+      "generation_seconds": 584.658,
+      "peak_gpu_memory_gib": 28.5,
+      "batch_size_changes": [
+        {
+          "after_samples": 1952,
+          "from": 32,
+          "to": 16,
+          "reason": "oom"
+        },
+        {
+          "after_samples": 1968,
+          "from": 16,
+          "to": 8,
+          "reason": "oom"
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "questions": 2000,
+      "generation_seconds": 586.319,
+      "peak_gpu_memory_gib": 28.5,
+      "batch_size_changes": [
+        {
+          "after_samples": 1952,
+          "from": 32,
+          "to": 16,
+          "reason": "oom"
+        },
+        {
+          "after_samples": 1968,
+          "from": 16,
+          "to": 8,
+          "reason": "oom"
+        }
+      ]
+    }
+  ],
+  "critic_generation": {
+    "sample_count": 157,
+    "generation_seconds": 173.487,
+    "peak_gpu_memory_gib": 30.196,
+    "batch_size_changes": [
+      {
+        "after_samples": 64,
+        "from": 32,
+        "to": 16,
+        "reason": "oom"
+      },
+      {
+        "after_samples": 80,
+        "from": 16,
+        "to": 8,
+        "reason": "oom"
+      }
+    ]
+  }
+}

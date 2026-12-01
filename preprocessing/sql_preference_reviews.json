@@ -1,0 +1,523 @@
+{
+  "candidate_pool_sha256": "ef21690a9078e2f16deedc90bc4df949f08e10e1039bce31c14df709c7c27ee6",
+  "records": [
+    {
+      "candidate_key": "0e60179e8ac0048c2510cb8d24546f0bd9f52915449cdf5e4f32ff46f9dbceb6",
+      "id": "cspider_train_02492_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题明确排除director为文本null的记录，预测漏掉该过滤条件。",
+      "question": "排除导演字段为文本null的记录，找出只导演过一部电影的导演姓名。",
+      "chosen": "SELECT director FROM Movie WHERE director != \"null\" GROUP BY director HAVING count(*)  =  1",
+      "candidate": "SELECT director FROM Movie GROUP BY director HAVING count(*)  =  1",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "05db1b92596670552d1fc50d9351bc1520a6927252cb50f251297b5d0d582af4",
+      "id": "cspider_train_01177_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求同时输出最低与最高两个聚合值，预测却返回最小的两条原始记录，列数和聚合目标都不同。",
+      "question": "查询选举记录中最低和最高的得票百分比，最低值在前。",
+      "chosen": "SELECT min(Vote_Percent) ,  max(Vote_Percent) FROM election",
+      "candidate": "SELECT Vote_Percent FROM election ORDER BY Vote_Percent ASC LIMIT 2",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "dbb21044f5aa325d9159160b6f0e210fddd1f2dc2bb7bb1f5a6f62ba2f907e46",
+      "id": "cspider_train_00516_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "按过敏类型统计过敏记录数，依次返回过敏类型和记录数。",
+      "chosen": "SELECT Allergy ,  count(*) FROM Has_allergy GROUP BY Allergy",
+      "candidate": "SELECT T1.AllergyType ,  COUNT(*) FROM Has_allergy AS T2 JOIN Allergy_type AS T1 ON T2.Allergy  =  T1.Allergy GROUP BY T1.AllergyType",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "07eaaace2e1717e6791c9a57f7895452572c30111f873aec6b27995262f056bb",
+      "id": "cspider_train_00655_clarified",
+      "decision": "exclude_column_order_protocol",
+      "reason": "只有输出列顺序及对无序结果增加排序等协议差异，本轮不作为语义负例。",
+      "question": "按编辑年龄统计人数，依次返回年龄和编辑人数。",
+      "chosen": "SELECT Age ,  COUNT(*) FROM editor GROUP BY Age",
+      "candidate": "SELECT count(*) ,  Age FROM editor GROUP BY Age ORDER BY count(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "176fa7b847f1932912d0d0b6cf71e8979fe5336469e96b13541fc9e1f9f59509",
+      "id": "cspider_train_06607_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求排除拥有任何至少15站台车站的地点；逐行筛number_of_platforms<15不能排除同地点另一大型车站。",
+      "question": "列出车站所在的不同地点，但排除任何拥有至少15个站台的车站所在地点。",
+      "chosen": "SELECT LOCATION FROM station EXCEPT SELECT LOCATION FROM station WHERE number_of_platforms  >=  15",
+      "candidate": "SELECT LOCATION FROM station WHERE Number_of_Platforms  <  15",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "1dbee996ccaa5f1ada0c9391d16441355cd700f817e2cbcb5b619c0093f9d19c",
+      "id": "cspider_train_04107_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题明确仅输出公司名和员工名，预测额外输出Year_working；不是仅交换两列。",
+      "question": "列出公司与员工的雇佣记录，依次返回公司名称、员工姓名，按工作年限从少到多排列。",
+      "chosen": "SELECT T3.Name ,  T2.Name FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID ORDER BY T1.Year_working",
+      "candidate": "SELECT T3.Name ,  T2.Name ,  T1.Year_working FROM employment AS T1 JOIN people AS T2 ON T1.People_ID  =  T2.People_ID JOIN company AS T3 ON T1.Company_ID  =  T3.Company_ID ORDER BY T1.Year_working",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "cafce055c36898243ef26ebbd0061f2a08c9acff7dd083226893e296a6e10ba7",
+      "id": "cspider_train_01278_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题按capacity_percentage>100筛场馆且不再求平均，预测改为按平均人数聚合并过滤，字段和粒度均改变。",
+      "question": "列出容量百分比超过100%的各场馆的平均到场人数，不再对这些场馆求平均。",
+      "chosen": "SELECT average_attendance FROM stadium WHERE capacity_percentage  >  100",
+      "candidate": "SELECT avg(T1.Average_Attendance) ,  T1.Capacity_Percentage FROM stadium AS T1 JOIN game AS T2 ON T1.id  =  T2.stadium_id GROUP BY T1.Capacity_Percentage HAVING avg(T1.Average_Attendance)  >  100",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6ce64c05408734a1c4645d0893461fc88cf20105f30b651fe5e2e84f19276955",
+      "id": "cspider_train_02771_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题要Comptroller审计长，预测选Attorney_General司法部长，输出字段语义错误。",
+      "question": "找出选区1或2的代表所属政党的审计长姓名。",
+      "chosen": "SELECT T2.Comptroller FROM election AS T1 JOIN party AS T2 ON T1.Party  =  T2.Party_ID WHERE T1.District  =  1 OR T1.District  =  2",
+      "candidate": "SELECT T3.Attorney_General FROM election AS T1 JOIN party AS T3 ON T1.Party  =  T3.Party_ID WHERE T1.District  =  1 OR T1.District  =  2",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "cefc0792f966590129881bf487d9a3a286cdc65162cb4fb0ea5db8c3d0bb50ad",
+      "id": "cspider_train_06855_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题只要机场数>1的城市，预测缺HAVING条件。",
+      "question": "按城市统计机场，依次返回拥有超过一个机场的城市名称、机场数量。",
+      "chosen": "SELECT city ,  count(*) FROM airports GROUP BY city HAVING count(*)  >  1",
+      "candidate": "SELECT city ,  COUNT(*) FROM airports GROUP BY city ORDER BY COUNT(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "48cd2f18b69ce4b9bd470ac38b173e7d9033471f8bd96e23258aed7f6c3b1aea",
+      "id": "cspider_train_06871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题指名American Airlines这一家公司，预测以USA国家代替公司实体，筛选集合不同。",
+      "question": "由美国航空公司运营、目的地机场位于意大利的航线共有多少条？",
+      "chosen": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.name  =  \"American Airlines\"",
+      "candidate": "SELECT count(*) FROM ROUTES AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T3.country  =  \"USA\" AND T2.country  =  \"Italy\"",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "c754f350944964c1ae2cef09fe2b97019c30137453261a942d09cabe4c945b0d",
+      "id": "cspider_train_06789_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "题目要求未满20岁并参加过任意活动，预测额外指定Fishing与Hiking，缩窄活动范围。",
+      "question": "列出未满20岁并且参加过活动的学生编号，编号去重。",
+      "chosen": "SELECT StuID FROM Participates_in INTERSECT SELECT StuID FROM Student WHERE age  <  20",
+      "candidate": "SELECT DISTINCT stuid FROM participates_in WHERE actid IN (SELECT actid FROM activity WHERE activity_name  =  \"Fishing\" INTERSECT SELECT actid FROM activity WHERE activity_name  =  \"Hiking\") AND stuid NOT IN (SELECT stuid FROM student WHERE age  >=  20)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "fa620908ec7f15ff2a3163bace16147692788e28ef97da3858440d8075456a23",
+      "id": "cspider_train_03382_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求按points得分筛选，预测使用Apps出场数；不止输出列顺序差异。",
+      "question": "对得分低于30的球员按位置统计人数，依次返回人数、位置。",
+      "chosen": "SELECT count(*) ,  POSITION FROM player WHERE points  <  30 GROUP BY POSITION",
+      "candidate": "SELECT POSITION ,  count(*) FROM player WHERE Apps  <  30 GROUP BY POSITION ORDER BY count(*)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "db040f5002bfa3abb16cbcdcf359d73f5ef31af1af4049a426c61bd3ad30ac17",
+      "id": "cspider_train_04814_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "不超过30岁包含30岁，预测Age<30漏掉边界。",
+      "question": "列出年龄不超过30岁的飞行员姓名，按姓名降序排列。",
+      "chosen": "SELECT Name FROM pilot WHERE Age  <=  30 ORDER BY Name DESC",
+      "candidate": "SELECT Name FROM pilot WHERE Age  <  30 ORDER BY Name DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "302ed1377dcca15b44c13fe978e41754c8729074afb901ad385fdd98b6c63e46",
+      "id": "cspider_train_05871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "批次与交易的关联应经过Transactions_Lots，预测直接以lot_id=transaction_id连接，不是该Schema声明的关联。",
+      "question": "按批次编号统计关联交易金额的平均值，依次返回批次编号、平均交易金额。",
+      "chosen": "SELECT T2.lot_id ,  avg(amount_of_transaction) FROM TRANSACTIONS AS T1 JOIN Transactions_Lots AS T2 ON T1.transaction_id  =  T2.transaction_id GROUP BY T2.lot_id",
+      "candidate": "SELECT T1.lot_id ,  avg(T2.amount_of_transaction) FROM LOTS AS T1 JOIN TRANSACTIONS AS T2 ON T1.lot_id  =  T2.transaction_id GROUP BY T1.lot_id",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "58bf734220ade4854395ad1e05eb61ba3c568f5347b721cc978737e45657e12f",
+      "id": "cspider_train_05867_clarified",
+      "decision": "exclude_column_order_protocol",
+      "reason": "只有输出列顺序及对无序结果增加排序等协议差异，本轮不作为语义负例。",
+      "question": "按交易类型统计交易股数，依次返回交易类型、最大股数、最小股数。",
+      "chosen": "SELECT transaction_type_code ,  max(share_count) ,  min(share_count) FROM TRANSACTIONS GROUP BY transaction_type_code",
+      "candidate": "SELECT max(share_count) ,  min(share_count) ,  transaction_type_code FROM TRANSACTIONS GROUP BY transaction_type_code ORDER BY max(share_count) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "25c7fdee148b531f8158885d3f7d89ad7c74d5e76e0bb9a9eb5e5d01ed15fa11",
+      "id": "cspider_train_05884_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出从未用于任何交易的批次，返回批次详情，结果去重。",
+      "chosen": "SELECT lot_details FROM Lots EXCEPT SELECT T1.lot_details FROM Lots AS T1 JOIN transactions_lots AS T2 ON T1.lot_id  =  T2.lot_id",
+      "candidate": "SELECT lot_details FROM Lots WHERE investor_id NOT IN (SELECT investor_id FROM Transactions)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "73d8019ce76477c53a3334396ba78c9a8cefa5584445735976ed3df61f780dcc",
+      "id": "cspider_train_01974_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求按产品排除booked_amount>200的预订，预测变为聚合count>200并对两个总数作EXCEPT，语义不同。",
+      "question": "统计从来没有任何一次预订数量超过200的出租产品数量。",
+      "chosen": "SELECT count(*) FROM Products_for_hire WHERE product_id NOT IN ( SELECT product_id FROM products_booked WHERE booked_amount  >  200 )",
+      "candidate": "SELECT count(*) FROM Products_for_hire EXCEPT SELECT count(*) FROM Products_for_hire WHERE product_id IN ( SELECT T1.product_id FROM Products_booked AS T1 JOIN Customers AS T2 ON T1.booking_id  =  T2.customer_id GROUP BY T1.product_id HAVING count(*)  >  200 )",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "185c107df64b578c08669215155342b952b64fb7a014e6cd3c94fa6414359ccf",
+      "id": "cspider_train_00857_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出没有任何一张金额超过20的发票的客户姓氏，姓氏去重。",
+      "chosen": "SELECT LastName FROM CUSTOMER EXCEPT SELECT T1.LastName FROM CUSTOMER AS T1 JOIN Invoice AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.total  >  20",
+      "candidate": "SELECT DISTINCT T1.FirstName FROM CUSTOMER AS T1 JOIN INVOICE AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.Total  <  20;",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "44ab6598dd484ec7bec4829750a4f809934d23cb6d467fa99b637672c7aa62b4",
+      "id": "cspider_train_00840_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求每个专辑编号一行，预测未GROUP BY或DISTINCT导致多曲目专辑重复。",
+      "question": "列出包含单价大于1的曲目的专辑，依次返回专辑标题和专辑编号，每个专辑编号一行。",
+      "chosen": "SELECT T1.Title ,  T2.AlbumID FROM ALBUM AS T1 JOIN TRACK AS T2 ON T1.AlbumId  =  T2.AlbumId WHERE T2.UnitPrice  >  1 GROUP BY T2.AlbumID",
+      "candidate": "SELECT T1.Title ,  T1.AlbumId FROM ALBUM AS T1 JOIN TRACK AS T2 ON T1.AlbumId  =  T2.AlbumId WHERE T2.UnitPrice  >  1 ORDER BY T1.AlbumId",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "fc064878ee59ca3a3d6e76acc33fd746bf1728d6624e870253c41f00be6ba5d4",
+      "id": "cspider_train_06329_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "列出从未被使用过的服务名称，名称去重。",
+      "chosen": "SELECT service_name FROM services EXCEPT SELECT t1.service_name FROM services AS t1 JOIN party_services AS t2 ON t1.service_id  =  t2.service_id",
+      "candidate": "SELECT service_name FROM services WHERE service_id NOT IN (SELECT service_id FROM party_services)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d6e606beb175abfa732e8ef86895833a0e13af1444515c37aea35a580caffee3",
+      "id": "cspider_train_02109_clarified",
+      "decision": "exclude_column_order_protocol",
+      "reason": "只有输出列顺序及对无序结果增加排序等协议差异，本轮不作为语义负例。",
+      "question": "按员工角色代码统计人数，依次返回角色描述、角色代码、员工人数。",
+      "chosen": "SELECT T1.role_description ,  T2.role_code ,  count(*) FROM ROLES AS T1 JOIN Employees AS T2 ON T1.role_code = T2.role_code GROUP BY T2.role_code;",
+      "candidate": "SELECT count(*) ,  T1.role_description ,  T2.role_code FROM ROLES AS T1 JOIN Employees AS T2 ON T1.role_code  =  T2.role_code GROUP BY T2.role_code ORDER BY count(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "7753af74a59c4368fe2802c0bff2b194d187c7f3f7cb494d65a31bdb9cbd66f4",
+      "id": "cspider_train_06498_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "单个项目工时>300被替换成连接后按名称sum(hours)>300，受分配记录重复影响，筛选条件不同。",
+      "question": "对于所需工时超过300的项目，按项目名称统计分配记录数，依次返回分配数量和项目名称。",
+      "chosen": "SELECT count(*) ,  T1.name FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project WHERE T1.hours  >  300 GROUP BY T1.name",
+      "candidate": "SELECT count(*) ,  T1.name FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project GROUP BY T1.name HAVING sum(T1.hours)  >  300 ORDER BY count(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "a6eebecb4f9b7003b0ef6ec497e4f708c57289e481242c7cf534d41391afe61c",
+      "id": "cspider_train_00516_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "按过敏类型统计过敏记录数，依次返回过敏类型和记录数。",
+      "chosen": "SELECT Allergy ,  count(*) FROM Has_allergy GROUP BY Allergy",
+      "candidate": "SELECT count(*) ,  allergytype FROM Allergy_type GROUP BY allergytype",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "6eb9b2c6b76127518d94f7affd9c984c7daedaae450f3fcec1e1124d9a7aabfb",
+      "id": "cspider_train_06607_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "地点层面排除任意大型车站所在地点不能化为仅保留小车站再去重。",
+      "question": "列出车站所在的不同地点，但排除任何拥有至少15个站台的车站所在地点。",
+      "chosen": "SELECT LOCATION FROM station EXCEPT SELECT LOCATION FROM station WHERE number_of_platforms  >=  15",
+      "candidate": "SELECT LOCATION FROM station WHERE Number_of_Platforms  <  15 GROUP BY LOCATION",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "1b1a0368f46abfcbabcbd838fd033550c5a8651a11b9bf6b8a2a4367a7013ec9",
+      "id": "cspider_train_01642_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "列出所有教堂名称，但排除曾举办2015年婚礼的教堂名称。",
+      "chosen": "SELECT name FROM church EXCEPT SELECT T1.name FROM church AS T1 JOIN wedding AS T2 ON T1.church_id  =  T2.church_id WHERE T2.year  =  2015",
+      "candidate": "SELECT name FROM church WHERE church_id NOT IN (SELECT church_id FROM wedding WHERE YEAR  =  2015)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "43db1b140221009e360f4198f0070268c10468d4e5b4f1e6b2db07b46fc7a256",
+      "id": "cspider_train_06202_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题要所发行专辑的Issue_Date，预测改为artist表的Famous_Release_date，字段和对象不同。",
+      "question": "列出23岁及以下艺术家所发行专辑的发行日期。",
+      "chosen": "SELECT Issue_Date FROM artist AS T1 JOIN volume AS T2 ON T1.Artist_ID  =  T2.Artist_ID WHERE T1.age  <=  23",
+      "candidate": "SELECT Famous_Release_date FROM artist WHERE Age  <=  23",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "dd6a1d547d14e4dfac32dd13113bc9f9aa1785d7a6e3b8222ca0c126a182cffe",
+      "id": "cspider_train_02771_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "题目审计长Comptroller被换成attorney_general。",
+      "question": "找出选区1或2的代表所属政党的审计长姓名。",
+      "chosen": "SELECT T2.Comptroller FROM election AS T1 JOIN party AS T2 ON T1.Party  =  T2.Party_ID WHERE T1.District  =  1 OR T1.District  =  2",
+      "candidate": "SELECT T2.attorney_general FROM election AS T1 JOIN party AS T2 ON T1.party  =  T2.party_id WHERE T1.district  =  1 OR T1.district  =  2",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "3b4164b3fc6729f2d75a6e8218bbd27eac5646f9eee79c66b03b9f98d7e1a96d",
+      "id": "cspider_train_06871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "指名American Airlines公司被换为航司国家US。",
+      "question": "由美国航空公司运营、目的地机场位于意大利的航线共有多少条？",
+      "chosen": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.name  =  \"American Airlines\"",
+      "candidate": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.country  =  \"US\"",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4d2aa6617f19a9648039f73d4fe8c86a4b6f240b1c3fb38fcdaa819d48a4ecb8",
+      "id": "cspider_train_05483_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "总统选票President_VOTE被换成班级总统选票CLASS_PRESIDENT_VOTE，对应不同角色。",
+      "question": "列出总统选票记录中被投票的女生的名和姓，结果去重，名在前、姓在后。",
+      "chosen": "SELECT DISTINCT T1.Fname ,  T1.LName FROM STUDENT AS T1 JOIN VOTING_RECORD AS T2 ON T1.StuID  =  T2.President_VOTE WHERE T1.sex  =  \"F\"",
+      "candidate": "SELECT DISTINCT T2.Fname ,  T2.LName FROM VOTING_RECORD AS T1 JOIN STUDENT AS T2 ON T1.CLASS_PRESIDENT_VOTE  =  T2.stuid WHERE T2.sex  =  \"F\" ORDER BY T2.Fname",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "ae71ee04f3a3a65a1f4c0255919e6af8a779fe563153c08fd23f8b0d2b157dcf",
+      "id": "cspider_train_02356_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求按学校求1998至2002学位总数，预测只列各年degrees，未求和分组。",
+      "question": "按学校统计1998年至2002年（含两端）的授予学位数，依次返回学校名称、学位总数。",
+      "chosen": "SELECT T1.campus ,  sum(T2.degrees) FROM campuses AS T1 JOIN degrees AS T2 ON T1.id  =  T2.campus WHERE T2.year  >=  1998 AND T2.year  <=  2002 GROUP BY T1.campus",
+      "candidate": "SELECT T1.campus ,  T2.degrees FROM campuses AS T1 JOIN degrees AS T2 ON T1.id  =  T2.campus WHERE T2.year BETWEEN 1998 AND 2002 ORDER BY T2.degrees",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "4f0fb6eda5dbac156d91617791dde3f452070c4caf7c10cedd81b240d3d9d14d",
+      "id": "cspider_train_03382_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "问题得分points<30被替换为Apps出场数<30。",
+      "question": "对得分低于30的球员按位置统计人数，依次返回人数、位置。",
+      "chosen": "SELECT count(*) ,  POSITION FROM player WHERE points  <  30 GROUP BY POSITION",
+      "candidate": "SELECT count(*) ,  POSITION FROM player WHERE Apps  <  30 GROUP BY POSITION ORDER BY count(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "447a6c9aeafb0b45e1c5d7e0cf65f7f8e0188ba403cf50953e7045f53e2d4fee",
+      "id": "cspider_train_05884_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出从未用于任何交易的批次，返回批次详情，结果去重。",
+      "chosen": "SELECT lot_details FROM Lots EXCEPT SELECT T1.lot_details FROM Lots AS T1 JOIN transactions_lots AS T2 ON T1.lot_id  =  T2.lot_id",
+      "candidate": "SELECT lot_details FROM LOTS WHERE lot_id NOT IN (SELECT lot_id FROM TRANSACTIONS_LOTS)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "640bf09e48614fb567c2c7aed9fd373a2387edbb1cf85a4814d7bf9a915ec3c9",
+      "id": "cspider_train_01974_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求按产品和booked_amount排除，预测按product_type_code整类排除并使用booked_count，筛选对象改变。",
+      "question": "统计从来没有任何一次预订数量超过200的出租产品数量。",
+      "chosen": "SELECT count(*) FROM Products_for_hire WHERE product_id NOT IN ( SELECT product_id FROM products_booked WHERE booked_amount  >  200 )",
+      "candidate": "SELECT count(*) FROM Products_for_Hire WHERE product_type_code NOT IN (SELECT product_type_code FROM Products_for_Hire WHERE product_type_code IN (SELECT product_type_code FROM Products_for_Hire WHERE product_id IN (SELECT product_id FROM Products_Booked WHERE booked_count  >  200)));",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "7f55f1c13e07f073cbf307daa700062578f6f66df6e8eb452091c1e62d6c3e7b",
+      "id": "cspider_train_00857_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出没有任何一张金额超过20的发票的客户姓氏，姓氏去重。",
+      "chosen": "SELECT LastName FROM CUSTOMER EXCEPT SELECT T1.LastName FROM CUSTOMER AS T1 JOIN Invoice AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.total  >  20",
+      "candidate": "SELECT DISTINCT T1.FirstName FROM CUSTOMER AS T1 JOIN INVOICE AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.Total  >  20;",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "723a28526d756868beb1e4f5ceaef6b6014dcaa89ec7eb06bb9a866e98a3fc87",
+      "id": "cspider_train_01386_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "题目只指定2008年，预测额外限制Fall学期，漏掉其他学期。",
+      "question": "列出2008年授课记录的课程名称和教师姓名，按课程名称升序排列。",
+      "chosen": "SELECT T1.title ,  T3.name FROM course AS T1 JOIN teaches AS T2 ON T1.course_id  =  T2.course_id JOIN instructor AS T3 ON T2.id  =  T3.id WHERE YEAR  =  2008 ORDER BY T1.title",
+      "candidate": "SELECT T1.title ,  T3.name FROM course AS T1 JOIN teaches AS T2 ON T1.course_id  =  T2.course_id JOIN instructor AS T3 ON T2.id  =  T3.id WHERE T2.semester  =  \"Fall\" AND T2.year  =  2008 ORDER BY T1.title",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "f65b9594e93806a201a6063faa9a9cedbc517e86147412b09ae469f22ba1b387",
+      "id": "cspider_train_02857_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "要求统计customer_addresses关联记录，预测直接数Addresses行，未使用客户地址关联表。",
+      "question": "统计客户地址记录在各州、省或县的数量，依次返回州省县名称、地址记录数。",
+      "chosen": "SELECT t2.state_province_county ,  count(*) FROM customer_addresses AS t1 JOIN addresses AS t2 ON t1.address_id  =  t2.address_id GROUP BY t2.state_province_county",
+      "candidate": "SELECT state_province_county ,  count(*) FROM Addresses GROUP BY state_province_county ORDER BY count(*)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "16a6979bea6ef83f145c5fc53c2d974faf7f1f748c5f69abd965387edff1bb92",
+      "id": "cspider_train_00516_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "按过敏类型统计过敏记录数，依次返回过敏类型和记录数。",
+      "chosen": "SELECT Allergy ,  count(*) FROM Has_allergy GROUP BY Allergy",
+      "candidate": "SELECT T1.AllergyType ,  count(*) FROM Allergy_type AS T1 JOIN Has_allergy AS T2 ON T1.Allergy  =  T2.Allergy GROUP BY T1.AllergyType ORDER BY count(*)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "769dd9eeadd298fccca221796e0b9b37a10d9ba7cd146ead1173f0f30b0bd29a",
+      "id": "cspider_train_06871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "指名American Airlines公司被换为航司国家United States。",
+      "question": "由美国航空公司运营、目的地机场位于意大利的航线共有多少条？",
+      "chosen": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.name  =  \"American Airlines\"",
+      "candidate": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T3.country  =  \"United States\" AND T2.country  =  \"Italy\"",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "9157735e150078ae2bf449ec51dcb8c1629b068b3885486f6cde2fbb6bb022a8",
+      "id": "cspider_train_01083_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "列出赛季球员与球队的关联记录，依次返回赛季、球员、球队名称，不做去重。",
+      "chosen": "SELECT T1.Season ,  T1.Player ,  T2.Name FROM match_season AS T1 JOIN team AS T2 ON T1.Team  =  T2.Team_id",
+      "candidate": "SELECT T2.Season ,  T1.Player ,  T3.Name FROM match_season AS T2 JOIN player AS T1 ON T2.Player  =  T1.Player_ID JOIN team AS T3 ON T2.Team  =  T3.Team_id",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "36643e582147d0afb9dd406442aa8188a960af8f58a7fab2dad274353c1d110e",
+      "id": "cspider_train_06789_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "题目要求未满20岁参与任意活动，预测要求同时参加football和dancing并漏掉年龄限制。",
+      "question": "列出未满20岁并且参加过活动的学生编号，编号去重。",
+      "chosen": "SELECT StuID FROM Participates_in INTERSECT SELECT StuID FROM Student WHERE age  <  20",
+      "candidate": "SELECT DISTINCT stuid FROM participates_in WHERE actid IN (SELECT actid FROM activity WHERE activity_name  =  \"football\") INTERSECT SELECT DISTINCT stuid FROM participates_in WHERE actid IN (SELECT actid FROM activity WHERE activity_name  =  \"dancing\")",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b7e416197c853f87469f9e44b60e59bc5289d24d3f462ae7996759582888711d",
+      "id": "cspider_train_05867_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "按交易类型统计交易股数，依次返回交易类型、最大股数、最小股数。",
+      "chosen": "SELECT transaction_type_code ,  max(share_count) ,  min(share_count) FROM TRANSACTIONS GROUP BY transaction_type_code",
+      "candidate": "SELECT T1.transaction_type_description ,  max(T2.share_count) ,  min(T2.share_count) FROM Ref_transaction_types AS T1 JOIN Transactions AS T2 ON T1.transaction_type_code  =  T2.transaction_type_code GROUP BY T1.transaction_type_description ORDER BY max(T2.share_count)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "424944f1984464c5bc71ee54647e1bf3d02fe1dcb7ac5e68f80fd5a5babfeeda",
+      "id": "cspider_train_05884_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出从未用于任何交易的批次，返回批次详情，结果去重。",
+      "chosen": "SELECT lot_details FROM Lots EXCEPT SELECT T1.lot_details FROM Lots AS T1 JOIN transactions_lots AS T2 ON T1.lot_id  =  T2.lot_id",
+      "candidate": "SELECT DISTINCT lot_details FROM LOTS WHERE investor_id NOT IN (SELECT investor_id FROM TRANSACTIONS)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "a5ae0e5f5e4b85a96b449a4ce52efc06da9d9692192e90cc201c7619cf54ec2a",
+      "id": "cspider_train_04526_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "列出没有任何关联图片的文档名称，结果去重。",
+      "chosen": "SELECT document_name FROM documents EXCEPT SELECT t1.document_name FROM documents AS t1 JOIN document_sections AS t2 ON t1.document_code  =  t2.document_code JOIN document_sections_images AS t3 ON t2.section_id  =  t3.section_id",
+      "candidate": "SELECT DISTINCT document_name FROM documents EXCEPT SELECT DISTINCT T1.document_name FROM documents AS T1 JOIN document_sections_images AS T2 ON T1.document_code  =  T2.section_id",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "bfef2560cc5b509473e6e867fc71e69b25a50df364465759aee0cb5eadf633b1",
+      "id": "cspider_train_01974_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "预订数量booked_amount被换成daily_hire_cost，且按产品类型整类排除，数量与价格混淆。",
+      "question": "统计从来没有任何一次预订数量超过200的出租产品数量。",
+      "chosen": "SELECT count(*) FROM Products_for_hire WHERE product_id NOT IN ( SELECT product_id FROM products_booked WHERE booked_amount  >  200 )",
+      "candidate": "SELECT count(*) FROM products_for_hire WHERE product_type_code NOT IN (SELECT product_type_code FROM products_for_hire WHERE daily_hire_cost > 200)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "3c28968c2452d7be59c9a8169688e5ace61cd837004634b75c0ffa836d15be66",
+      "id": "cspider_train_00857_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "找出没有任何一张金额超过20的发票的客户姓氏，姓氏去重。",
+      "chosen": "SELECT LastName FROM CUSTOMER EXCEPT SELECT T1.LastName FROM CUSTOMER AS T1 JOIN Invoice AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.total  >  20",
+      "candidate": "SELECT DISTINCT T1.FirstName FROM CUSTOMER AS T1 JOIN INVOICE AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.Total  >  20 EXCEPT SELECT DISTINCT T1.FirstName FROM CUSTOMER AS T1 JOIN INVOICE AS T2 ON T1.CustomerId  =  T2.CustomerId WHERE T2.Total  >  20",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "5cea09c1dfcb8628c0fa17a66a8b85d8ed85f86537a23ccfff8fce6874662ff6",
+      "id": "cspider_train_06498_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "项目本身hours>300被改成连接后sum(hours)>300，连接重复会改变筛选。",
+      "question": "对于所需工时超过300的项目，按项目名称统计分配记录数，依次返回分配数量和项目名称。",
+      "chosen": "SELECT count(*) ,  T1.name FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project WHERE T1.hours  >  300 GROUP BY T1.name",
+      "candidate": "SELECT count(*) ,  T1.name FROM projects AS T1 JOIN assignedto AS T2 ON T1.code  =  T2.project GROUP BY T1.name HAVING sum(T1.hours)  >  300 ORDER BY count(*)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "428821e8a67fbedf0d72c7551e7a5790f4060cf97c9b6f9f656de566cef810b2",
+      "id": "cspider_train_00655_clarified",
+      "decision": "exclude_column_order_protocol",
+      "reason": "只有输出列顺序及对无序结果增加排序等协议差异，本轮不作为语义负例。",
+      "question": "按编辑年龄统计人数，依次返回年龄和编辑人数。",
+      "chosen": "SELECT Age ,  COUNT(*) FROM editor GROUP BY Age",
+      "candidate": "SELECT count(*) ,  Age FROM editor GROUP BY Age ORDER BY count(*)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "d51a3dea3c018071a995ad372d70260d6b5a29efd96e4fdf0fd912106c0de396",
+      "id": "cspider_train_06871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "指名American Airlines公司被换为航司国家US。",
+      "question": "由美国航空公司运营、目的地机场位于意大利的航线共有多少条？",
+      "chosen": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T2.country  =  \"Italy\" AND T3.name  =  \"American Airlines\"",
+      "candidate": "SELECT count(*) FROM routes AS T1 JOIN airports AS T2 ON T1.dst_apid  =  T2.apid JOIN airlines AS T3 ON T1.alid  =  T3.alid WHERE T3.country  =  \"US\" AND T2.country  =  \"Italy\"",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "98598cfde84d51c5268dc506aad0f7425fff79b24570e8048e9b0d93d9f5ac7b",
+      "id": "cspider_train_05871_clarified",
+      "decision": "accept_semantic_error",
+      "reason": "批次与交易应经Transactions_Lots关联，预测以lot_id=transaction_id直接连接。",
+      "question": "按批次编号统计关联交易金额的平均值，依次返回批次编号、平均交易金额。",
+      "chosen": "SELECT T2.lot_id ,  avg(amount_of_transaction) FROM TRANSACTIONS AS T1 JOIN Transactions_Lots AS T2 ON T1.transaction_id  =  T2.transaction_id GROUP BY T2.lot_id",
+      "candidate": "SELECT T1.lot_id ,  avg(T2.amount_of_transaction) FROM Lots AS T1 JOIN Transactions AS T2 ON T1.lot_id  =  T2.transaction_id GROUP BY T1.lot_id ORDER BY avg(T2.amount_of_transaction)",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "0e1e020250f01fc547b48adac51e0d63030f143f0be86ca52fda8c2b7b51b7fb",
+      "id": "cspider_train_04526_clarified",
+      "decision": "pending_semantic_review",
+      "reason": "字段业务含义、名称集合与实体集合、NULL或等价写法仍需进一步核查，暂不使用。",
+      "question": "列出没有任何关联图片的文档名称，结果去重。",
+      "chosen": "SELECT document_name FROM documents EXCEPT SELECT t1.document_name FROM documents AS t1 JOIN document_sections AS t2 ON t1.document_code  =  t2.document_code JOIN document_sections_images AS t3 ON t2.section_id  =  t3.section_id",
+      "candidate": "SELECT DISTINCT document_name FROM documents WHERE document_code NOT IN (SELECT document_code FROM document_sections WHERE section_id NOT IN (SELECT section_id FROM document_sections_images))",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    },
+    {
+      "candidate_key": "b5e2de739ca1392a8dd443bb56d0c84b4f7a1307b8608c6fc7cf81f791cda534",
+      "id": "cspider_train_02109_clarified",
+      "decision": "exclude_column_order_protocol",
+      "reason": "只有输出列顺序及对无序结果增加排序等协议差异，本轮不作为语义负例。",
+      "question": "按员工角色代码统计人数，依次返回角色描述、角色代码、员工人数。",
+      "chosen": "SELECT T1.role_description ,  T2.role_code ,  count(*) FROM ROLES AS T1 JOIN Employees AS T2 ON T1.role_code = T2.role_code GROUP BY T2.role_code;",
+      "candidate": "SELECT count(*) ,  T1.role_description ,  T2.role_code FROM Employees AS T2 JOIN Roles AS T1 ON T2.role_code  =  T1.role_code GROUP BY T2.role_code ORDER BY count(*) DESC",
+      "reviewer": "assistant_semantic_review_not_independent_human"
+    }
+  ],
+  "quarantined_prompts": {
+    "cspider_train_05884_clarified": "EXCEPT按批次详情字符串做差，与按批次实体排除可能不同；共享详情与NULL需核查。",
+    "cspider_train_04526_clarified": "EXCEPT按文档名称做差，与按文档实体排除可能不同；共享名称需核查。",
+    "cspider_train_06329_clarified": "EXCEPT按服务名称做差，与按服务实体排除可能不同；名称重复与NULL需核查。",
+    "cspider_train_00857_clarified": "EXCEPT按客户姓氏做差，多个客户同姓时可能排除无大额发票客户；暂不放大。",
+    "cspider_train_00516_clarified": "Allergy过敏原编码与AllergyType类别不同；派生问题的类型表述尚不够明确。"
+  },
+  "note": "逐条审阅可执行但结果不同的51项；并非全部判错。只采纳有明确问题/SQL差异的条目，每题最多2对；待核查项不入训练。"
+}

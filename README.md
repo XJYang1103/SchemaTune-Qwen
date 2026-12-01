@@ -1,5 +1,11 @@
 # SchemaTune-Qwen
 
+> **偏好数据第一轮扩充完成**：从2000道原始训练题生成4000条响应，经筛选与审核新增60对；合并种子为104对/88题/57库，新版本训练80对、留出24对。未达到千对目标，未启动正式训练。见[结果](experiments/cspider/preference_expansion/results.md)。
+
+> **DPO/追加SFT八步小实验完成**：统一batch2/累积8，修复FP16初始缩放后均无跳步；峰值显存13.27/30.82GiB。7道内部困难留出题三模型均可执行7/7、EX1/7，仅验证流程，未证明泛化提升。详见 [小实验结果](experiments/cspider/preference_pilot/results.md)。
+
+> **DPO前置准备完成**：冻结lr2e-5第3轮SFT；生成并审阅候选，形成44对/31题的偏好种子集（训练33、留出11）；实际核验策略/参考加载，准备冻结SFT、chosen-only SFT、DPO三组配置。尚未正式训练，见 [准备结果](experiments/cspider/dpo_preparation/results.md)。
+
 > **审计回放实验完成**：共同失败163题已审阅，最终89条SQL对齐派生任务进入配对回放、74条隔离出本轮；双卡各续训128步并同batch32验证。起点/普通回放/审计回放的全量EX为65.86%/64.12%/66.25%，来源一致EX为70.27%/68.14%/69.42%。审计优于普通回放，但子集与JOIN未超过起点，保留原候选，不宣称全面提升。详见 [完整结果](experiments/cspider/audited_replay/results.md) 和 [任务状态](experiments/cspider/audited_replay/summary.json)。
 > **候选诊断完成**：双卡从batch32起步完成1024条训练覆盖样本，EX分别79.59%、79.49%，共同失败163题；存在真实表列错误及输出列顺序等协议差异。详见 [结果与下一轮数据依据](experiments/cspider/candidate_diagnostics/results.md)。
 > **检查点核查完成**：lr2e-5第3轮来源一致EX **70.13%（493/703）**、全量EX65.76%、可执行率93.62%；它提高子集分数但全量略低于lr5e-5第1轮。最低Loss确实漏选了更高EX，保留两个候选，详见 [结果与取舍](experiments/cspider/checkpoint_selection/results.md)。

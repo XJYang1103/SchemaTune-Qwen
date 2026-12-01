@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "removed": [
+    {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/expanded/sample_review.jsonl",
+      "bytes": 137498,
+      "sha256": "327437a15ad2a3413ffd3bd3759677bdc33a1c207bc6e02b9ad82ef4bb0c1f34",
+      "reason": "已完成全部60对表面审阅，全量pairs及audit/final_pairs记录保留，不再需要重复抽样副本"
+    }
+  ],
+  "temporary_model_weights_created": false,
+  "preserved": "冻结SFT、两轮原始候选、审核模型输入输出、筛选/审阅依据、待复核队列、最终版本和必要日志"
+}

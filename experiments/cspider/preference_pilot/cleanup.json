@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "removed_regenerable_cache": "/data/SchemaTune-Qwen/cache/preference_pilot",
+  "preserved": "最终8步Adapter、配置、训练日志、预测、评分及来源",
+  "removed_superseded_adapters": [
+    {
+      "path": "/data/SchemaTune-Qwen/outputs/cspider/preference_pilot/attempt_scale65536/chosen_sft/adapter",
+      "bytes": 82061913,
+      "reason": "被低损失缩放稳定重试替代的试跑权重；保留原日志、指标和显存记录"
+    },
+    {
+      "path": "/data/SchemaTune-Qwen/outputs/cspider/preference_pilot/attempt_scale65536/dpo/adapter",
+      "bytes": 82098556,
+      "reason": "被低损失缩放稳定重试替代的试跑权重；保留原日志、指标和显存记录"
+    }
+  ]
+}

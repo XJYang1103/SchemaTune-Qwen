@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "policy_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+  "reference_base": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "reference_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+  "reference_is_explicit": true,
+  "reference_trainable_parameters": 0,
+  "policy_trainable_parameters": 16515072,
+  "no_shared_storage": true,
+  "checks": [
+    {
+      "id": "cspider_train_04090_clarified",
+      "response_tokens": 19,
+      "policy_vs_reference_mean_abs_token_logp": 0.005541178397834301,
+      "reference_vs_base_mean_abs_token_logp": 4.981125354766846
+    },
+    {
+      "id": "cspider_train_01804_clarified",
+      "response_tokens": 37,
+      "policy_vs_reference_mean_abs_token_logp": 0.002058731159195304,
+      "reference_vs_base_mean_abs_token_logp": 2.9013826847076416
+    },
+    {
+      "id": "cspider_train_06498_clarified",
+      "response_tokens": 45,
+      "policy_vs_reference_mean_abs_token_logp": 0.004971409682184458,
+      "reference_vs_base_mean_abs_token_logp": 2.581779956817627
+    }
+  ],
+  "precision_note": "实际框架将只读参考Adapter合并为FP16权重，策略保留可训练LoRA；存在数值差异，不能要求初始概率逐位一致。",
+  "base_fallback_avoided": true,
+  "optimizer_steps": 0,
+  "elapsed_seconds": 83.24,
+  "peak_gpu_memory_gib": 15.308,
+  "versions": {
+    "llamafactory": "0.9.4",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "torch": "2.6.0+cu124"
+  },
+  "framework_source_sha256": {
+    "create_ref_model": "a55037f43dfb7a1a3e2a87ac2bba3483d0a2744d6ac9a9affef0c5cfe1afa956",
+    "compute_reference_log_probs": "23f066dddd125afd364a321a81de46d9b1720787c1aefd95d03ab468f30e4419"
+  }
+}

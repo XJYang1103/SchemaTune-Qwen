@@ -1,0 +1,50 @@
+{
+  "unique_source_prompts": 87,
+  "unique_candidate_responses": 197,
+  "decisions": {
+    "exclude_execution_equal_not_semantic_proof": 113,
+    "exclude_reference_failed_or_empty": 7,
+    "accept_semantic_error": 28,
+    "exclude_question_reference_semantic_risk": 15,
+    "exclude_column_order_protocol": 5,
+    "accept_definite_execution_error": 16,
+    "pending_semantic_review": 3,
+    "pending_error_review": 2,
+    "exclude_per_prompt_cap": 8
+  },
+  "accepted_pairs": 44,
+  "unique_pair_prompts": 31,
+  "pair_split_counts": {
+    "train": 33,
+    "validation": 11
+  },
+  "pair_question_counts": {
+    "train": 24,
+    "validation": 7
+  },
+  "files_sha256": {
+    "validation_preference.json": "27e6dabb82f3f2ed984abde7683efdd04ab0c7fb4a4b37e11308beb22220d848",
+    "dataset_info.json": "40b9e35ab1eaa948e2fb72f2804128cfa53b71cc208351a9f1507c9c95b1ef08",
+    "reference.jsonl": "ef21690a9078e2f16deedc90bc4df949f08e10e1039bce31c14df709c7c27ee6",
+    "train_preference.json": "ef500f0589557e1341c923f4f2c207478d6f16f392e6ef460e993085a277932d",
+    "pairs.jsonl": "3722863fc0de854b5a153833e1a42c90dac0bef8d54c1c6cb9667c1887abce4c",
+    "train_chosen_sft.json": "9f439818214130e7cfbb088104f6288c9efd2e5dfe604e66355deed9018888c1",
+    "validation_chosen_sft.json": "5a1ebbea21c28d64d4cd7c5973dd267f337a5039488a6304971558d3fd0da768",
+    "split_manifest.json": "c32539f84b2f27cc2c7db0df47450c5abbd46275596d36041e83dadcb3a5e332",
+    "candidate_audit.jsonl": "dabc22cb36618906f7e494789b6e1168740c31bf69179c9ed747690377f1332f"
+  },
+  "test_used": false,
+  "quality_limit": "正例为助手审阅的SQL对齐派生题，并非独立人工认证；负例包括确定执行错误及逐条记录理由的语义错误，待复核项不入训练。种子规模不足以代表完整分布。",
+  "additional_quarantined_prompts": {
+    "cspider_train_05884_clarified": "EXCEPT按批次详情字符串做差，与按批次实体排除可能不同；共享详情与NULL需核查。",
+    "cspider_train_04526_clarified": "EXCEPT按文档名称做差，与按文档实体排除可能不同；共享名称需核查。",
+    "cspider_train_06329_clarified": "EXCEPT按服务名称做差，与按服务实体排除可能不同；名称重复与NULL需核查。",
+    "cspider_train_00857_clarified": "EXCEPT按客户姓氏做差，多个客户同姓时可能排除无大额发票客户；暂不放大。",
+    "cspider_train_00516_clarified": "Allergy过敏原编码与AllergyType类别不同；派生问题的类型表述尚不够明确。"
+  },
+  "accepted_pair_types": {
+    "accept_semantic_error": 28,
+    "accept_definite_execution_error": 16
+  },
+  "status": "pilot_built_not_formal_training"
+}

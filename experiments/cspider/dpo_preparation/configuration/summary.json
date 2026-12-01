@@ -1,0 +1,16 @@
+{
+  "chosen_sft": {
+    "configuration_parsed": true,
+    "stage": "sft",
+    "optimizer_steps_executed": 0,
+    "reference_adapter": null,
+    "path_representation_note": "策略Adapter被解析为列表、参考Adapter保留字符串，规范化后路径相同。"
+  },
+  "dpo": {
+    "configuration_parsed": true,
+    "stage": "dpo",
+    "optimizer_steps_executed": 0,
+    "reference_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+    "path_representation_note": "策略Adapter被解析为列表、参考Adapter保留字符串，规范化后路径相同。"
+  }
+}

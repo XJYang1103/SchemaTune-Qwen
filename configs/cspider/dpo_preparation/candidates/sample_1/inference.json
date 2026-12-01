@@ -1,0 +1,17 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/pilot/reference.jsonl",
+  "gpu_index": 1,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": true,
+  "seed": 43,
+  "use_model_defaults": false,
+  "adapter_path": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+  "run_kind": "preference_candidate_sampling",
+  "batch_size": 32,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "top_k": 50
+}

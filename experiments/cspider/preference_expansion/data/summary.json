@@ -1,0 +1,52 @@
+{
+  "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+  "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+  "pool_sha256": "2b7b26eda6b93dd71ae0ab1f14710ad0de41b98aeba3069d6e40d256eb33b4b9",
+  "source_rows": 5233,
+  "eligible_before_sampling": 4178,
+  "selected_questions": 2000,
+  "selected_databases": 145,
+  "strata": 661,
+  "split_counts": {
+    "train": 1594,
+    "validation": 406
+  },
+  "holdout_db_ids": [
+    "allergy_1",
+    "browser_web",
+    "chinook_1",
+    "cinema",
+    "college_2",
+    "cre_Docs_and_Epenses",
+    "csu_1",
+    "customer_complaints",
+    "customers_and_invoices",
+    "customers_campaigns_ecommerce",
+    "epinions_1",
+    "farm",
+    "flight_1",
+    "flight_company",
+    "formula_1",
+    "gas_company",
+    "local_govt_mdm",
+    "machine_repair",
+    "match_season",
+    "party_host",
+    "perpetrator",
+    "protein_institute",
+    "roller_coaster",
+    "sakila_1",
+    "sports_competition",
+    "store_1",
+    "student_assessment",
+    "tracking_grants_for_research",
+    "yelp"
+  ],
+  "seed": 20261203,
+  "test_used": false,
+  "reference_policy": "自动风险筛选并非语义正确证明；最终为模型/参考保守结构一致与执行核对的银标候选，还需抽样审核。",
+  "adapter_sha256": {
+    "adapter_model.safetensors": "9472612cf92370cbb881c97f14749d1c5bf3813a3c4d99c8a6cd1284d7248805",
+    "adapter_config.json": "b0694e7a181f2b9a980c5edf870f815387d863b54a6ec3f9e4af79aef6da4062"
+  }
+}

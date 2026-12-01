@@ -1,0 +1,17 @@
+{
+  "status": "preparation_completed_pilot_ready",
+  "formal_dpo_training_started": false,
+  "frozen_sft_ready": true,
+  "preference_pilot_ready": true,
+  "reference_identity_verified": true,
+  "control_configurations_ready": true,
+  "accepted_pairs": 44,
+  "unique_questions": 31,
+  "pair_split_counts": {
+    "train": 33,
+    "validation": 11
+  },
+  "ready_scope": "可进行小样本DPO与chosen-only SFT流程/显存实验；尚未构建千对正式集，未证明DPO泛化增益。",
+  "test_used": false,
+  "report": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/dpo_preparation/results.md"
+}

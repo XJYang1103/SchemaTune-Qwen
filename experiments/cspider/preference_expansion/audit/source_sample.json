@@ -1,0 +1,288 @@
+{
+  "sample_size": 40,
+  "requires_review_count": 8,
+  "selection": "SHA256(id+preaudit)排序，候选标签生成前固定",
+  "interpretation": "需复核不等于已证实8题全错；揭示自动来源筛选无法替代语义审阅。",
+  "records": [
+    {
+      "id": "cspider_train_06058",
+      "question": "返回不同客户的总数。",
+      "sql": "SELECT count(*) FROM customers",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02321",
+      "question": "犯罪者有几个不同的位置？",
+      "sql": "SELECT count(DISTINCT LOCATION) FROM perpetrator",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05306",
+      "question": "找出每个创始人的公司总收益。",
+      "sql": "SELECT sum(revenue) ,  founder FROM manufacturers GROUP BY founder",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06209",
+      "question": "过山车的平均速度是多少？",
+      "sql": "SELECT avg(Speed) FROM roller_coaster",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_00018",
+      "question": "按升序列出农场里的马的总数。",
+      "sql": "SELECT Total_Horses FROM farm ORDER BY Total_Horses ASC",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04907",
+      "question": "市区面积大于10或居住10万人以上的地区名称是什么？",
+      "sql": "SELECT district_name FROM district WHERE city_area  >  10 OR City_Population  >  100000",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05206",
+      "question": "最常用的乐器是什么？",
+      "sql": "SELECT instrument FROM instruments GROUP BY instrument ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04938",
+      "question": "查找不使用最常用最大页面大小的产品的名称。",
+      "sql": "SELECT product FROM product WHERE product != (SELECT max_page_size FROM product GROUP BY max_page_size ORDER BY count(*) DESC LIMIT 1)",
+      "decision": "quarantine_requires_review",
+      "reason": "问题要求按最大页面大小筛产品，SQL却比较product产品名与max_page_size，字段语义明显冲突。"
+    },
+    {
+      "id": "cspider_train_05793",
+      "question": "返回具有每个类别代码的产品的平均价格。",
+      "sql": "SELECT avg(product_price) ,  product_category_code FROM products GROUP BY product_category_code",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05438",
+      "question": "6级会员的购买总额是多少？",
+      "sql": "SELECT count(*) FROM purchase AS T1 JOIN member AS T2 ON T1.member_id  =  T2.member_id WHERE T2.level  =  6",
+      "decision": "quarantine_requires_review",
+      "reason": "中文购买总额与count(*)购买记录数含义不一致，需核对题意，暂不作为可靠正例。"
+    },
+    {
+      "id": "cspider_train_05714",
+      "question": "找出年龄小于平均年龄的学生的名字和姓氏。",
+      "sql": "SELECT fname ,  lname FROM student WHERE age  <  (SELECT avg(age) FROM student)",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04991",
+      "question": "有前3大规模班级的学校名称是什么？",
+      "sql": "SELECT cName FROM college ORDER BY enr DESC LIMIT 3",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_01581",
+      "question": "“337”号账户有多少交易？",
+      "sql": "SELECT count(*) FROM Financial_transactions AS T1 JOIN Accounts AS T2 ON T1.account_id  =  T2.account_id WHERE T2.account_name  =  \"337\"",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04393",
+      "question": "在“2003-04-19 15:06:20”和“2016-03-15 00:33:18”之间，员工扮演什么角色？",
+      "sql": "SELECT role_code FROM Project_Staff WHERE date_from  >  '2003-04-19 15:06:20' AND date_to  <  '2016-03-15 00:33:18'",
+      "decision": "quarantine_requires_review",
+      "reason": "时间区间内角色与任职区间完全包含/相交的含义不够明确，保守隔离。"
+    },
+    {
+      "id": "cspider_train_00846",
+      "question": "查找电子邮件“luisg@embraer.com.br”的客户的全名。",
+      "sql": "SELECT FirstName ,  LastName FROM CUSTOMER WHERE Email  =  \"luisg@embraer.com.br\"",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04955",
+      "question": "球员平均训练多少小时？",
+      "sql": "SELECT avg(HS) FROM Player",
+      "decision": "quarantine_requires_review",
+      "reason": "HS缩写与训练小时数对应关系未核查，暂不将该参考当可靠正例。"
+    },
+    {
+      "id": "cspider_train_04695",
+      "question": "在DNO 140系辅修的学生的名字和姓氏是什么？",
+      "sql": "SELECT T2.Fname ,  T2.Lname FROM MINOR_IN AS T1 JOIN STUDENT AS T2 ON T1.StuID  =  T2.StuID WHERE T1.DNO  =  140",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04276",
+      "question": "哪一个俱乐部拥有最多主修“600”的会员？",
+      "sql": "SELECT t1.clubname FROM club AS t1 JOIN member_of_club AS t2 ON t1.clubid  =  t2.clubid JOIN student AS t3 ON t2.stuid  =  t3.stuid WHERE t3.major  =  \"600\" GROUP BY t1.clubname ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05814",
+      "question": "有多少提交意见？",
+      "sql": "SELECT count(*) FROM submission",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03257",
+      "question": "列出“KLR209”教室中上过的所有课程的代码。",
+      "sql": "SELECT class_code FROM CLASS WHERE class_room  =  'KLR209'",
+      "decision": "quarantine_requires_review",
+      "reason": "课程代码与班级class_code含义可能混淆，需核查中文问题与Schema。"
+    },
+    {
+      "id": "cspider_train_06471",
+      "question": "找出所有项目的总时间。",
+      "sql": "SELECT sum(hours) FROM projects",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05913",
+      "question": "价格超过10000的酒店星级评级描述是什么？",
+      "sql": "SELECT T2.star_rating_description FROM HOTELS AS T1 JOIN Ref_Hotel_Star_Ratings AS T2 ON T1.star_rating_code  =  T2.star_rating_code WHERE T1.price_range  >  10000",
+      "decision": "quarantine_requires_review",
+      "reason": "price_range可能是文本价格区间，直接与10000比较的业务含义不明，需核查数据类型与取值。"
+    },
+    {
+      "id": "cspider_train_01813",
+      "question": "按总余额排序，所有客户的支票余额和储蓄余额总和是多少？",
+      "sql": "SELECT T1.balance + T2.balance FROM checking AS T1 JOIN savings AS T2 ON T1.custid  =  T2.custid ORDER BY T1.balance + T2.balance",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04878",
+      "question": "对于每个球员，显示他们所在的队伍和学校的所在地。",
+      "sql": "SELECT T1.Team ,  T2.Location FROM player AS T1 JOIN school AS T2 ON T1.School_ID  =  T2.School_ID",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03496",
+      "question": "对于工资高于最低限度而且低于2500的员工，他们的所有信息是什么？",
+      "sql": "SELECT * FROM employees WHERE salary BETWEEN (SELECT MIN(salary) FROM employees) AND 2500",
+      "decision": "quarantine_requires_review",
+      "reason": "问工资高于最低且低于2500，BETWEEN包含两端，严格/包含边界不一致。"
+    },
+    {
+      "id": "cspider_train_00992",
+      "question": "返回最早成立的学校的球队名称和在常规赛期间的ACC。",
+      "sql": "SELECT t2.team_name ,  t2.ACC_Regular_Season FROM university AS t1 JOIN basketball_match AS t2 ON t1.school_id  =  t2.school_id ORDER BY t1.founded LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05221",
+      "question": "最频繁出现的声乐类型是什么？",
+      "sql": "SELECT TYPE FROM vocals GROUP BY TYPE ORDER BY count(*) DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04156",
+      "question": "有最高市场估计的电影的标题是什么。",
+      "sql": "SELECT t1.title FROM film AS T1 JOIN film_market_estimation AS T2  ON T1.Film_ID  =  T2.Film_ID ORDER BY high_estimate DESC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02922",
+      "question": "按照姓氏的字母顺序排序检索所有作者的名字和姓氏。",
+      "sql": "SELECT fname ,  lname FROM authors ORDER BY lname",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02039",
+      "question": "我们有多少个地区？",
+      "sql": "SELECT count(*) FROM region",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04140",
+      "question": "列出每一部电影的制片厂和该电影制片厂制作的电影数量。",
+      "sql": "SELECT Studio ,  COUNT(*) FROM film GROUP BY Studio",
+      "decision": "quarantine_requires_review",
+      "reason": "每部电影与按Studio聚合的结果粒度可能不一致，暂待语义复核。"
+    },
+    {
+      "id": "cspider_train_03152",
+      "question": "哪家公司最早开始有维修合同？显示公司名称。",
+      "sql": "SELECT T1.company_name FROM Third_Party_Companies AS T1 JOIN Maintenance_Contracts AS T2 ON T1.company_id  =  T2.maintenance_contract_company_id ORDER BY T2.contract_start_date ASC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04499",
+      "question": "按照文档名称的字母顺序查找所有文档的名称和访问次数。",
+      "sql": "SELECT document_name ,  access_count FROM documents ORDER BY document_name",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_00199",
+      "question": "平均海平面气压在30.3到31之间的日期是什么？",
+      "sql": "SELECT date FROM weather WHERE mean_sea_level_pressure_inches BETWEEN 30.3 AND 31",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_02861",
+      "question": "统计机构数量。",
+      "sql": "SELECT count(*) FROM inst",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06413",
+      "question": "有最少文档的项目的ID是什么？",
+      "sql": "SELECT project_id FROM Documents GROUP BY project_id ORDER BY count(*) ASC LIMIT 1",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_06846",
+      "question": "按降序列出每个国家经营有多少家航空公司？",
+      "sql": "SELECT country ,  count(*) FROM airlines GROUP BY country ORDER BY count(*) DESC",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_03201",
+      "question": "每个系提供的总学分是多少？",
+      "sql": "SELECT sum(crs_credit) ,  dept_code FROM course GROUP BY dept_code",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_04032",
+      "question": "找出在108教室学习的学生的名字。",
+      "sql": "SELECT firstname FROM list WHERE classroom  =  108",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    },
+    {
+      "id": "cspider_train_05684",
+      "question": "那儿有多少学生？",
+      "sql": "SELECT count(*) FROM student",
+      "decision": "no_obvious_conflict_in_surface_review",
+      "reason": "仅问题/SQL表面审阅未见明显冲突，不证明数据库语义完全正确。"
+    }
+  ]
+}

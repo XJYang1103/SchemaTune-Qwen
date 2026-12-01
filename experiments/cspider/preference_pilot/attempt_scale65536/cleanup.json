@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "removed_regenerable_cache": "/data/SchemaTune-Qwen/cache/preference_pilot",
+  "preserved": "最终8步Adapter、配置、训练日志、预测、评分及来源"
+}

@@ -1,0 +1,9 @@
+{
+  "fp16_initial_scale": 8192,
+  "max_steps": 8,
+  "micro_batch": 2,
+  "gradient_accumulation": 8,
+  "nominal_effective_batch": 16,
+  "entrypoint": "training/run_preference_pilot.py --train <train.yaml>",
+  "configuration_sha256": "e9bdf596fffc598754300ee363e682badef2c3f753a65da97cb444e927784c34"
+}

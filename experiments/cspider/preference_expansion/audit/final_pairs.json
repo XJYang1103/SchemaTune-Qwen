@@ -1,0 +1,370 @@
+{
+  "status": "completed_surface_review",
+  "reviewer": "assistant_not_independent_human",
+  "scope": "全部60对逐项审阅问句、chosen、rejected与偏好方向；执行检查由脚本完成，不声称穷尽数据库业务语义。",
+  "pairs_sha256": "f97a7cbe70474695bb2253c4a96990ff96b87fd4f6aa240442c16b7fa6fadc56",
+  "reviewed_pairs": 60,
+  "records": [
+    {
+      "id": "cspider_train_04093_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_00784_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01156_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_00251_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01131_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01175_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_02414_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01746_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_00660_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01318_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01676_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_03402_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_00351_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_06166_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04106_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_06001_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_06019_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_06998_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01037_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_05737_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_05737_pair_2",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_05409_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_05421_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04879_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04878_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_04927_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_05805_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_06419_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_06449_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_06394_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_03800_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_05599_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01543_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_03222_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_03309_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_03309_pair_2",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_03318_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_03318_pair_2",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_03261_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_04595_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_04245_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04237_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_00600_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04227_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_00825_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_04234_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01350_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01371_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01375_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01374_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01329_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_01605_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01583_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01619_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_01297_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_04732_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04782_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_04737_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_execution_error_negative",
+      "chosen_origin": "silver_reviewed_reference"
+    },
+    {
+      "id": "cspider_train_02201_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    },
+    {
+      "id": "cspider_train_03936_pair_1",
+      "decision": "no_obvious_reversed_preference_in_surface_review",
+      "negative_kind": "accept_semantic_negative",
+      "chosen_origin": "silver_model_reference_agreement"
+    }
+  ],
+  "limitation": "部分可执行负例是多/少输出字段等投影契约问题，不能全部称为深层SQL语义错误。"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "expanded_silver_surface_review_completed",
+  "source_questions": 2000,
+  "source_databases": 145,
+  "candidate_decisions": {
+    "exclude_reference_review_not_approved": 2600,
+    "accept_execution_error_negative": 31,
+    "exclude_execution_equal_unproven_structure": 14,
+    "reference_failed_or_empty": 181,
+    "accept_semantic_negative": 30,
+    "chosen_model_reference_structural_and_execution_agreement": 54,
+    "pending_semantic_review": 10,
+    "exclude_question_risk": 119,
+    "exclude_column_order_protocol": 13
+  },
+  "pairs": 60,
+  "unique_pair_questions": 57,
+  "pair_databases": 38,
+  "pair_split_counts": {
+    "train": 44,
+    "validation": 16
+  },
+  "negative_types": {
+    "accept_execution_error_negative": 30,
+    "accept_semantic_negative": 30
+  },
+  "chosen_origins": {
+    "silver_reviewed_reference": 25,
+    "silver_model_reference_agreement": 35
+  },
+  "semantic_review_queue": 10,
+  "questions_with_negative_without_chosen": 0,
+  "test_used": false,
+  "training_started": false,
+  "quality_limit": "自动参考风险过滤、模型与参考保守结构/执行一致不能证明问题语义绝对正确。银标仍需抽样审阅；不把所有EX0当负例。",
+  "file_sha256": {
+    "semantic_review_queue.jsonl": "dd8596d744550cb81b1f1c69c11a6210ff2b1bcdb3bf94ea3756d57bc13b0710",
+    "no_supported_chosen.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validation_preference.json": "f4e7b88cb47869614e189ab5a96d9d7e49591c799aa893a61cdfddb6e3807431",
+    "dataset_info.json": "40b9e35ab1eaa948e2fb72f2804128cfa53b71cc208351a9f1507c9c95b1ef08",
+    "excluded_references.jsonl": "dc363c44b86c91d05b786a99a4fb32bbba11c096dd4d295cc31bb8fdfa28976e",
+    "reference.jsonl": "2b7b26eda6b93dd71ae0ab1f14710ad0de41b98aeba3069d6e40d256eb33b4b9",
+    "train_preference.json": "876a5f2de58252a24088fbc9563901b7925e368674a3c0c1210deb62c3782636",
+    "manifest.json": "ee1a74732331bbef67ae3973deadf29ae3c77be732c7eb8af880094d4cdf669a",
+    "pairs.jsonl": "f97a7cbe70474695bb2253c4a96990ff96b87fd4f6aa240442c16b7fa6fadc56",
+    "train_chosen_sft.json": "567d945db07498e70336efe1b99900c6ff19da3a9077e4d719bf0b2e742b51a4",
+    "validation_chosen_sft.json": "731d71e9d7b50af53bc2c54b4f8ea8c594063ca46a1bef683587e4be867e9e77",
+    "reference_review_prompts.jsonl": "8a6171b0c3053302c6f03acb12a1fc88e4701d3d52daa904be301a6a44ec5731",
+    "candidate_audit.jsonl": "f42df47c16148e75c195ddbbf802d5b9475b2548f141ef06e31148ed199f58b0"
+  },
+  "surface_reviewed_pairs": 60,
+  "independent_human_certification": false
+}
