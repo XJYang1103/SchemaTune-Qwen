@@ -1,0 +1,374 @@
+{
+  "status": "completed_stratified_surface_review",
+  "reviewer": "assistant_not_independent_human",
+  "sampling": "按6类各10题做分层表面审阅，风险应用到全量；修正“客户卡”误匹配为客户的过滤误伤。",
+  "sample_size": 60,
+  "retained_sample_count": 56,
+  "excluded_sample_count": 4,
+  "final_pairs_sha256": "61639d04623fe01ea3e5de3d3f85479a2829fd35678f889f2972036f97553059",
+  "records": [
+    {
+      "id": "cspider_train_01928_controlled_2",
+      "rule": "reversed_comparison",
+      "decision": "excluded_source_risk",
+      "reason": "问机构数量，COUNT(*)连接到可能一对多的protein，计数单位与分组去重需复核"
+    },
+    {
+      "id": "cspider_train_00304_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02682_controlled_2",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00303_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06334_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01514_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "excluded_source_risk",
+      "reason": "问客户数量，但COUNT(*)未使用对应实体表，关联记录与实体数需要复核"
+    },
+    {
+      "id": "cspider_train_03056_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00661_controlled_2",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02281_controlled_2",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_03704_controlled_1",
+      "rule": "reversed_comparison",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01133_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02397_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00311_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02803_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04614_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06251_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05419_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01762_controlled_1",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06128_controlled_2",
+      "rule": "reversed_order",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01404_controlled_1",
+      "rule": "reversed_order",
+      "decision": "excluded_source_risk",
+      "reason": "问课程数量，但COUNT(*)未使用对应实体表，关联记录与实体数需要复核"
+    },
+    {
+      "id": "cspider_train_04347_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06209_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05793_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04508_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06477_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05459_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00042_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02958_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05451_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00043_controlled_1",
+      "rule": "wrong_aggregate",
+      "decision": "excluded_source_risk",
+      "reason": "每个城市与按状态分组的粒度不清，暂不作为正例"
+    },
+    {
+      "id": "cspider_train_04860_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02698_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02860_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05769_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06327_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02438_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01719_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04160_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00698_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05516_controlled_1",
+      "rule": "wrong_count_scope",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05366_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02680_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04131_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01502_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02678_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_01504_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_03146_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02273_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_06217_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04847_controlled_1",
+      "rule": "wrong_existing_join_key",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04907_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_04496_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05660_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02511_controlled_1",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_00111_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02055_controlled_1",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05110_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05640_controlled_2",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_05277_controlled_1",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    },
+    {
+      "id": "cspider_train_02252_controlled_1",
+      "rule": "wrong_existing_projection",
+      "decision": "no_obvious_direction_error_in_surface_review",
+      "reason": "问句约束与规则方向一致，执行差异已核对；非穷尽业务语义证明。"
+    }
+  ],
+  "limitations": "助手分层抽审不等于全部594对逐条人工金标；程序验证当前执行差异不证明通用语义。",
+  "details_file": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/targeted_preferences/audit/details.jsonl",
+  "details_sha256": "613fb46597e7f22740cd9812e24214f565153dd0137d091b10307d2066c7e77c"
+}

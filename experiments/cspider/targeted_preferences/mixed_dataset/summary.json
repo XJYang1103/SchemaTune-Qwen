@@ -1,0 +1,45 @@
+{
+  "pairs": 699,
+  "unique_questions": 574,
+  "databases": 136,
+  "splits": {
+    "train": 547,
+    "validation": 152
+  },
+  "cohorts": {
+    "reviewed_natural_v1": 104,
+    "controlled_semantic": 595
+  },
+  "negative_origins": {
+    "model_observed_reviewed": 104,
+    "program_constructed_semantic_error": 595
+  },
+  "version": "mixed_semantic_v1",
+  "natural_only_dataset": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/reviewed_v1",
+  "constructed_only_dataset": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/controlled_semantic_v1",
+  "natural_source_sha256": "d7dec5075d208fa0d8777fd4676ebde0c527f738ca75a4ac3b0d77738b59453b",
+  "constructed_source_sha256": "61639d04623fe01ea3e5de3d3f85479a2829fd35678f889f2972036f97553059",
+  "stratified_review_sha256": "6b92de8cf93bbe3d19ef392a71ac415f937aaa1e6a4d65f18b8fbb874d540bf8",
+  "matched_natural_pairs": 0,
+  "merge_exclusions": 0,
+  "test_used": false,
+  "training_started": false,
+  "formal_thousand_pair_target_met": false,
+  "quality_limit": "原始自然集、受控语义扰动、真实模型输出的规则核对来源分别保留；银标非独立人工认证，样本规模不等于效果提升。",
+  "files_sha256": {
+    "observed_pairs.jsonl": "7b04126958b5e6f1c339854dad4ee4428eb323eae3b8c0b0efb4c42ce3f9b719",
+    "constructed_pairs.jsonl": "ea196bf5ad56ed02eba3f553554176a45e8cc6b4b9004f27b0ac25f9c9479012",
+    "validation_preference.json": "d180c47eb570d47609a5c1aff84fca79edc65026376df4543b6acf8074f0f5e3",
+    "dataset_info.json": "40b9e35ab1eaa948e2fb72f2804128cfa53b71cc208351a9f1507c9c95b1ef08",
+    "train_preference.json": "b88661901b156f9a5e9e3aa989b19d2873ae058bb9a34b1af4553325fbb54a95",
+    "pairs.jsonl": "0c3eb757778361b3c4fad9ba96ebcd4a3d620d831789bec2a280b5aa5625b078",
+    "train_chosen_sft.json": "8bc5558c30d95adcda785aee2f61b401a6307f23bd3642d5646257bdeae82f3b",
+    "validation_chosen_sft.json": "eff7f5e0895303556ac5e184acbbd44c19a0fcd7611587bca75e9ae19c1d9d29"
+  },
+  "format_check_summary": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/targeted_preferences/data_format/summary.json",
+  "code_sha256": {
+    "preprocessing/build_targeted_preferences.py": "2d275bf0147e0d14e8acb2306494496c7c872d1c7b84d13f259bae15f7e1ee0d",
+    "preprocessing/review_expanded_references.py": "3dad5c6bfb4f04d9e6c1a3a4da9d3ce7c63a8ea9c42a79b62efcc0d861257c8f",
+    "preprocessing/inspect_sql_preferences.py": "69b8b2e2408fada249252f914176e25f2cb2d48a9fe504e3d98c2a4e1b3198f7"
+  }
+}

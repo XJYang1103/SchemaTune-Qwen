@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "removed": [
+    {
+      "path": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/controlled_semantic_v1/surface_review_sample.jsonl",
+      "bytes": 160158,
+      "sha256": "c89b31b883467b7591efba8d52675be34465645d9f17d34c7cb16cf24768a293",
+      "reason": "审阅全文与决定已写入audit/details.jsonl，删除重复抽样副本"
+    }
+  ],
+  "replaced_preliminary_export": {
+    "previous_pairs": 698,
+    "previous_pairs_sha256": "59c14d73c14e7ff98d7b27099677127c3f640ba13a2873b64e629488c41cf38f",
+    "reason": "修正客户卡计数实体被误当客户的保守过滤误伤，重建本轮尚未训练的数据导出"
+  },
+  "temporary_model_weights_created": false,
+  "preserved": "原104对、最终构造与混合版本、构造草稿与排除依据、审核模型输入输出、抽审全文、必要日志和代码来源快照"
+}

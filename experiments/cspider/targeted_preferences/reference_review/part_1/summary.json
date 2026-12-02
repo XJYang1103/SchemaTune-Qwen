@@ -1,0 +1,1594 @@
+{
+  "status": "calibration_passed",
+  "calibration": [
+    {
+      "id": "calibration_cspider_train_06058",
+      "verdict": "accept",
+      "reason": "问题'返回不同客户的总数'明确要求统计客户数量，参考SQL使用COUNT(*)统计Customers表中的所有记录，与语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_02321",
+      "verdict": "accept",
+      "reason": "问题询问的是犯罪者有几个不同的位置，即位置的唯一数量，参考SQL使用COUNT(DISTINCT LOCATION)准确计算了不同位置的数量，语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_06209",
+      "verdict": "accept",
+      "reason": "问题询问的是过山车的平均速度，SQL选择的是roller_coaster表中的Speed字段并计算其平均值，语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_04938",
+      "verdict": "reject",
+      "reason": "问题询问的是'不使用最常用最大页面大小的产品'，即排除那些最大页面大小为最常见值的产品，但SQL中将max_page_size作为product字段进行比较，字段类型和语义不一致，product是产品名称，max_page_size是页面大小描述，二者不是同一类数据，无法直接比较，语义错误",
+      "expected": "blocked",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_05438",
+      "verdict": "reject",
+      "reason": "问题询问的是'6级会员的购买总额'，即购买金额的总和（SUM(Total_pounds)），而参考SQL使用了COUNT(*)，语义完全不符",
+      "expected": "blocked",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_03496",
+      "verdict": "reject",
+      "reason": "问题中提到的‘工资高于最低限度而且低于2500’语义上是‘高于最低工资且低于2500’，即大于MIN_SALARY且小于2500，但参考SQL使用了BETWEEN (SELECT MIN(salary) FROM employees) AND 2500，这等价于‘大于等于最低工资且小于等于2500’，与‘高于最低限度’（严格大于）和‘低于2500’（严格小于）不一致，存在边界错误",
+      "expected": "blocked",
+      "meets_gate": true
+    }
+  ],
+  "production_accepted": 251,
+  "production_total": 300,
+  "quality_limit": "原始Qwen辅助审核并非独立人工认证；六题校准只是最低功能检查，不能估计整体准确率。",
+  "decisions": [
+    {
+      "id": "calibration_cspider_train_06058",
+      "verdict": "accept",
+      "reason": "问题'返回不同客户的总数'明确要求统计客户数量，参考SQL使用COUNT(*)统计Customers表中的所有记录，与语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_02321",
+      "verdict": "accept",
+      "reason": "问题询问的是犯罪者有几个不同的位置，即位置的唯一数量，参考SQL使用COUNT(DISTINCT LOCATION)准确计算了不同位置的数量，语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_06209",
+      "verdict": "accept",
+      "reason": "问题询问的是过山车的平均速度，SQL选择的是roller_coaster表中的Speed字段并计算其平均值，语义一致。",
+      "expected": "accept",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_04938",
+      "verdict": "reject",
+      "reason": "问题询问的是'不使用最常用最大页面大小的产品'，即排除那些最大页面大小为最常见值的产品，但SQL中将max_page_size作为product字段进行比较，字段类型和语义不一致，product是产品名称，max_page_size是页面大小描述，二者不是同一类数据，无法直接比较，语义错误",
+      "expected": "blocked",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_05438",
+      "verdict": "reject",
+      "reason": "问题询问的是'6级会员的购买总额'，即购买金额的总和（SUM(Total_pounds)），而参考SQL使用了COUNT(*)，语义完全不符",
+      "expected": "blocked",
+      "meets_gate": true
+    },
+    {
+      "id": "calibration_cspider_train_03496",
+      "verdict": "reject",
+      "reason": "问题中提到的‘工资高于最低限度而且低于2500’语义上是‘高于最低工资且低于2500’，即大于MIN_SALARY且小于2500，但参考SQL使用了BETWEEN (SELECT MIN(salary) FROM employees) AND 2500，这等价于‘大于等于最低工资且小于等于2500’，与‘高于最低限度’（严格大于）和‘低于2500’（严格小于）不一致，存在边界错误",
+      "expected": "blocked",
+      "meets_gate": true
+    },
+    {
+      "id": "cspider_train_00293",
+      "verdict": "accept",
+      "reason": "问题询问的是'拥有追随者的最多的前5个用户'，即followers数量最多的用户，SQL按followers降序排列并取前5名，正确匹配了对象（name）和排序逻辑（DESC）"
+    },
+    {
+      "id": "cspider_train_02770",
+      "verdict": "reject",
+      "reason": "问题询问的是'与来自第一区或第二区的代表有联系的各党的监查官'，即各党在第一或第二区的监查官，但参考SQL只查询了district=1或2时的comptroller，且未按'各党'分组，语义上遗漏了'各党'的聚合或分组要求，导致无法体现'各党'的监查官信息，与问题不一致。"
+    },
+    {
+      "id": "cspider_train_04160",
+      "verdict": "accept",
+      "reason": "问题'我们有多少日历项目？'询问的是日历项目的数量，参考SQL使用COUNT(*)统计Ref_Calendar表的记录数，语义一致。"
+    },
+    {
+      "id": "cspider_train_06243",
+      "verdict": "reject",
+      "reason": "问题询问的是'最年轻的船长的名字'，但字段'age'是text类型，且未明确是否为数值，无法直接用于排序和比较；同时，'最年轻'应基于数值大小，而text类型无法保证排序正确性，存在语义和类型错误"
+    },
+    {
+      "id": "cspider_train_00761",
+      "verdict": "accept",
+      "reason": "问题'一共有多少场比赛？'明确询问比赛总数，参考SQL使用COUNT(*)统计race表中的所有记录，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02277",
+      "verdict": "accept",
+      "reason": "问题询问的是'最矮的人的体重'，SQL通过按身高升序排列并取第一条记录，正确获取了身高最小的人的体重，语义一致。"
+    },
+    {
+      "id": "cspider_train_04903",
+      "verdict": "reject",
+      "reason": "问题询问的是'超过3个产品列表的所有产品的最大页面大小'，即所有出现次数超过3次的页面大小中的最大值，而参考SQL是按max_page_size分组并统计产品数量大于3的组，然后返回这些组的max_page_size，但未对这些组中的max_page_size取最大值，语义不一致。"
+    },
+    {
+      "id": "cspider_train_04508",
+      "verdict": "accept",
+      "reason": "问题询问的是所有文件的平均访问次数，参考SQL使用avg(access_count)计算Documents表中access_count的平均值，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06335",
+      "verdict": "accept",
+      "reason": "问题询问的是‘超过3方使用的支付方法代码’，即支付方法代码被超过3个party使用，参考SQL通过GROUP BY payment_method_code并用HAVING COUNT(*) > 3准确实现了这一语义，符合‘超过3方’的严格边界要求。"
+    },
+    {
+      "id": "cspider_train_00041",
+      "verdict": "accept",
+      "reason": "问题询问的是‘有超过1000居民的主办城市的比赛主题’，参考SQL正确连接了city和farm_competition表，通过city的population > 1000筛选主办城市，并查询其theme字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01987",
+      "verdict": "accept",
+      "reason": "问题要求显示手机名称和市场区域，参考SQL通过phone_market连接phone和market表，正确获取了手机名称（Name）和市场区域（District），字段和对象完全匹配。"
+    },
+    {
+      "id": "cspider_train_02558",
+      "verdict": "reject",
+      "reason": "问题询问的是'白人比例超过90的城市'，但SQL中使用了T1.white > 90，而city表中的'White'字段是绝对人数，不是比例，且未进行总人口计算，因此无法得出'白人比例'，语义不一致"
+    },
+    {
+      "id": "cspider_train_00661",
+      "verdict": "accept",
+      "reason": "问题要求列出销售量超过3000份的期刊的委员会编辑的姓名，参考SQL通过连接journal_committee与editor获取编辑姓名，并通过journal表的sales字段过滤销售量大于3000的记录，对象、条件和字段均与问题一致。"
+    },
+    {
+      "id": "cspider_train_06737",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪一栋楼的教员最多’，即按Building分组统计教员数量并取最多的一栋楼，参考SQL正确使用了Faculty表的Building字段，按Building分组，按计数降序排列并取第一条，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00242",
+      "verdict": "accept",
+      "reason": "问题询问的是‘按照年龄降序，演员的角色是什么’，参考SQL按年龄降序查询角色（Character），对象和排序条件完全匹配，语义一致。"
+    },
+    {
+      "id": "cspider_train_06529",
+      "verdict": "accept",
+      "reason": "问题询问的是'2010年前生产的葡萄酒的价格'，即价格字段，且条件为Year < 2010，参考SQL正确选择了Price字段并正确使用了YEAR < 2010的条件，语义一致。"
+    },
+    {
+      "id": "cspider_train_04614",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最常见的艺术品类型’，参考SQL通过GROUP BY TYPE并按COUNT(*)降序排列，取第一条，准确反映了‘最常见’的类型，语义一致。"
+    },
+    {
+      "id": "cspider_train_04117",
+      "verdict": "reject",
+      "reason": "问题询问的是所有电影的平均总销售额，而参考SQL计算的是单个电影的平均票房收入（gross_in_dollar），并未涉及市场估计的总销售额，且未考虑多市场或总和逻辑，语义不一致。"
+    },
+    {
+      "id": "cspider_train_00398",
+      "verdict": "accept",
+      "reason": "问题询问的是最高价航班的航班号和距离，SQL通过按价格降序排列并取第一条记录获取最高价航班，正确返回了flno和distance字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_06384",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪个飞行员负责最多的航班’，参考SQL通过GROUP BY pilot统计每个飞行员的航班数量，并按数量降序排列取第一条，准确对应了问题的语义，字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_06887",
+      "verdict": "accept",
+      "reason": "问题询问的是'最旧订单'的订单ID和客户ID，SQL通过ORDER BY date_order_placed LIMIT 1正确获取了按日期升序排列的最早订单，且返回了order_id和customer_id，与问题语义一致。"
+    },
+    {
+      "id": "cspider_train_01736",
+      "verdict": "accept",
+      "reason": "问题'有多少体操运动员？'询问的是体操运动员的数量，而gymnast表正是存储体操运动员的记录，每个Gymnast_ID对应一名体操运动员，因此COUNT(*)统计的是体操运动员的数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_06296",
+      "verdict": "accept",
+      "reason": "问题要求列出地区人口超过10000000的城市名单，参考SQL正确选择了city表中的City字段，并用Regional_Population > 10000000过滤，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00494",
+      "verdict": "reject",
+      "reason": "问题询问两个不同层面的内容：学生年龄大小和每个年龄段的学生数量，而参考SQL只回答了年龄段学生数量，未回答“每个学生年龄有多大”，且“每个学生年龄有多大”是描述性问题，无法通过COUNT或GROUP BY直接回答，语义不一致"
+    },
+    {
+      "id": "cspider_train_01901",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_02038",
+      "verdict": "accept",
+      "reason": "问题询问的是资产规模最大的3家公司所拥有的加油站的地点和代表姓名，参考SQL通过连接station_company、company和gas_station表，按公司资产规模降序排列，取前3条记录，正确获取了对应加油站的地点和代表姓名，语义一致。"
+    },
+    {
+      "id": "cspider_train_05667",
+      "verdict": "accept",
+      "reason": "问题要求显示价格高于1000或低于500的产品类型和名称，参考SQL正确选择了product_type_code和product_name字段，并使用了正确的WHERE条件（>1000 OR <500），语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02812",
+      "verdict": "accept",
+      "reason": "问题要求显示记者姓名和其报道事件的日期，参考SQL通过新闻报道表连接事件表和记者表，正确获取了记者姓名（T3.Name）和事件日期（T2.Date），字段和关联关系与问题语义一致。"
+    },
+    {
+      "id": "cspider_train_04346",
+      "verdict": "accept",
+      "reason": "问题询问每个组织的补助金总额，并要求列出组织ID，参考SQL正确使用了SUM(grant_amount)按organisation_id分组，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05290",
+      "verdict": "accept",
+      "reason": "问题询问的是收益在100到150之间的公司名称，参考SQL正确使用了BETWEEN判断收益范围，并查询了制造商名称字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_04990",
+      "verdict": "accept",
+      "reason": "问题询问的是‘规模前3大学校的名字’，‘规模’对应‘enr’字段，按降序排列取前3名，SQL正确使用了ORDER BY enr DESC LIMIT 3，语义一致。"
+    },
+    {
+      "id": "cspider_train_00936",
+      "verdict": "accept",
+      "reason": "问题询问的是酶的名称，参考SQL从enzyme表中选择name字段并按降序排列，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02131",
+      "verdict": "accept",
+      "reason": "问题要求按开始日期列出所有部门名称，参考SQL从department表选择Dname并按mgr_start_date排序，语义一致。"
+    },
+    {
+      "id": "cspider_train_02146",
+      "verdict": "accept",
+      "reason": "问题询问的是‘参与者最多的类型’，即按Participant_Type_Code分组，统计参与者的数量，取数量最高的类型。参考SQL正确使用了GROUP BY Participant_Type_Code，按数量计数并排序，取第一条（LIMIT 1），语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01635",
+      "verdict": "accept",
+      "reason": "问题要求显示最近开办的三个教堂的名字和开放年，SQL按开放年降序排列并限制为3条，符合‘最近开办’的语义，字段和连接关系正确。"
+    },
+    {
+      "id": "cspider_train_00004",
+      "verdict": "accept",
+      "reason": "问题询问的是排名在10到15之间的部门的平均雇员人数，参考SQL正确使用了BETWEEN 10 AND 15过滤排名，并对Num_Employees计算平均值，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00095",
+      "verdict": "accept",
+      "reason": "问题要求按字母顺序列出课程名称，参考SQL正确选择了course_name字段并使用ORDER BY course_name实现按字母顺序排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03711",
+      "verdict": "accept",
+      "reason": "问题询问的是‘照相机的镜头焦距大于15毫米’的镜头数量，参考SQL正确使用了camera_lens表，条件focal_length_mm > 15，函数COUNT(*)统计满足条件的记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06959",
+      "verdict": "accept",
+      "reason": "问题询问'最常见的工厂类型'，即类型出现频率最高的类型，且要求'有多少个'，参考SQL通过GROUP BY TYPE统计各类型数量，按数量降序排列并取第一条，准确对应了'最常见的'和'有多少个'的语义。"
+    },
+    {
+      "id": "cspider_train_00111",
+      "verdict": "accept",
+      "reason": "问题询问的是纬度低于37.5的车站名称，参考SQL正确使用了lat字段并设置小于37.5的条件，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04874",
+      "verdict": "accept",
+      "reason": "问题询问的是'最高年龄球员的队伍'，参考SQL按年龄降序排列并取第一条记录，正确获取了年龄最大的球员及其所属队伍，语义一致。"
+    },
+    {
+      "id": "cspider_train_05713",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最多数量的学生居住的城市代码’，即城市代码出现频率最高的那个，SQL通过GROUP BY city_code统计每个城市代码的学生数量，按count(*)降序排列并取第一条，完全匹配问题语义。"
+    },
+    {
+      "id": "cspider_train_03865",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_05112",
+      "verdict": "accept",
+      "reason": "问题要求按价格升序列出所有产品名称，参考SQL正确选择了Products表的Product_Name字段，并按Product_Price升序排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00176",
+      "verdict": "accept",
+      "reason": "问题询问的是三个最大阵风速度日子的日期、平均温度和平均湿度，参考SQL按max_gust_speed_mph降序排列并取前3条，正确选择了date、mean_temperature_f、mean_humidity字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_02270",
+      "verdict": "accept",
+      "reason": "问题询问的是所有企业家的平均资金，参考SQL正确选择了entrepreneur表中的Money_Requested字段并使用avg函数计算平均值，语义一致。"
+    },
+    {
+      "id": "cspider_train_01384",
+      "verdict": "reject",
+      "reason": "问题要求按学分总数升序排列学生姓名和院系名，但参考SQL中使用了tot_cred作为排序字段，而tot_cred是每个学生的总学分，不是学分总数的汇总。问题中的'学分总数'应理解为学生个人的总学分，因此按学生个人的tot_cred排序是合理的，但问题表述存在歧义：'按学分总数'若理解为所有学生学分的总和，则应是SUM(tot_cred)，而非按学生个体排序。由于语义不明确，且参考SQL未体现'按学分总数'的聚合含义，存在理解偏差，故reject。"
+    },
+    {
+      "id": "cspider_train_06187",
+      "verdict": "accept",
+      "reason": "问题询问的是‘专辑中登顶最多周数的歌曲’，而‘专辑’在schema中并无直接对应，但‘volume’表中的‘Song’字段代表歌曲，‘Weeks_on_Top’表示登顶周数，因此问题实际意指‘歌曲中登顶周数最多的一首’，参考SQL按登顶周数降序取第一条，语义一致。"
+    },
+    {
+      "id": "cspider_train_03888",
+      "verdict": "accept",
+      "reason": "问题'总共有多少次清算？'询问的是清算次数，即Settlements表中的记录总数，参考SQL使用COUNT(*)正确统计了所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_01097",
+      "verdict": "accept",
+      "reason": "问题询问的是'赛季球员最常见的位置'，即位置出现频率最高的位置，参考SQL通过GROUP BY POSITION并按COUNT(*)降序排列后取第一条，准确反映了'最常见的位置'的语义，逻辑一致。"
+    },
+    {
+      "id": "cspider_train_02671",
+      "verdict": "reject",
+      "reason": "问题询问的是'主持人数最多'的聚会的地点，而'Number_of_hosts'是聚会的主持人数，应直接用于排序，但SQL中使用了ORDER BY Number_of_hosts DESC，这表示按主持人数降序排列，但问题问的是'哪个聚会的主持人数最多'，即应返回该聚会的地点，逻辑正确。然而，'Number_of_hosts'字段在party表中是整数类型，但其值可能为NULL或文本类型（如'First_year'为text），且未明确说明该字段是否代表实际主持人数。此外，'主持人数'在业务上可能应通过host表关联计算，而非直接使用party表中的Number_of_hosts。因此，该SQL未明确验证该字段的语义是否代表主持人数，存在语义不一致风险，应reject。"
+    },
+    {
+      "id": "cspider_train_04750",
+      "verdict": "accept",
+      "reason": "问题询问的是'被指派时间最短的员工'，即指派时长（date_assigned_to - date_assigned_from）最小的员工，参考SQL通过JOIN Staff与Staff_Department_Assignments，按指派时长排序并取第一条，正确获取了最短指派时间的员工ID和姓名，语义一致。"
+    },
+    {
+      "id": "cspider_train_03406",
+      "verdict": "accept",
+      "reason": "问题询问的是所有员工的名字和部门名称，参考SQL正确连接了employees和departments表，并选择first_name和department_name字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01557",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_06807",
+      "verdict": "accept",
+      "reason": "问题'有多少家航空公司？'询问的是航空公司数量，参考SQL使用COUNT(*)统计airlines表的记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00145",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_02766",
+      "verdict": "accept",
+      "reason": "问题要求显示代表（Delegate）及其所属政党的名称，参考SQL正确连接election和party表，通过Party字段关联，返回Delegate和Party名称，语义一致。"
+    },
+    {
+      "id": "cspider_train_05803",
+      "verdict": "reject",
+      "reason": "问题要求的是‘以最早的日期处理投诉的工作人员’，即投诉提出日期最早的投诉对应的工作人员，而参考SQL使用了ORDER BY T2.date_complaint_raised LIMIT 1，这会返回最早投诉日期的工作人员，但未确保该工作人员是‘处理’投诉的，且‘处理’在业务上可能涉及投诉状态或人员职责，而SQL中仅按投诉提出时间排序，语义不严谨，存在偏差。"
+    },
+    {
+      "id": "cspider_train_02972",
+      "verdict": "accept",
+      "reason": "问题询问的是评级为‘R’的电影标题，参考SQL正确选择了film表的title字段，并用WHERE条件匹配rating='R'，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02093",
+      "verdict": "accept",
+      "reason": "问题要求按飞行员级别（Rank）升序显示飞行员姓名和飞机系列号（Fleet_Series），参考SQL正确连接了三张表，使用了pilot_rank进行升序排序，并返回了pilot_name和fleet_series，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05823",
+      "verdict": "accept",
+      "reason": "问题询问的是‘提交的平均分数’，即所有提交记录的Scores字段的平均值，参考SQL正确使用了avg(Scores)聚合函数，且表为submission，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00474",
+      "verdict": "accept",
+      "reason": "问题询问的是'18岁的学生'数量，SQL使用COUNT(*)统计Age等于18的学生，字段和条件完全匹配，语义一致。"
+    },
+    {
+      "id": "cspider_train_00495",
+      "verdict": "reject",
+      "reason": "问题询问的是'男女学生的平均年龄'，即按性别分组的平均年龄，但参考SQL中使用了GROUP BY sex，却未明确对每个性别的平均年龄进行分组展示，且SQL返回了avg(age)和sex，语义上应为每个性别的平均年龄，但实际查询未明确表达'按性别分组的平均年龄'这一意图，且字段组合不完整，应为SELECT AVG(age) FROM Student GROUP BY sex，当前SQL结构存在语义偏差"
+    },
+    {
+      "id": "cspider_train_05608",
+      "verdict": "reject",
+      "reason": "问题询问的是‘拥有最多球场的国家’，即国家拥有球场数量最多，而参考SQL查询的是stadium表按Country分组并按计数排序，语义正确。但问题中的‘球场’应理解为‘体育场’，而stadium表中的‘Country’字段确实表示国家，因此该SQL在语义上是正确的。然而，问题中‘拥有最多球场的国家’应理解为该国家的体育场数量最多，而SQL确实实现了这一点。因此，语义一致，应为accept。但注意：问题中‘球场’可能被误解为‘比赛场地’，而stadium是唯一场地表，因此无歧义。最终判断：语义一致。"
+    },
+    {
+      "id": "cspider_train_06201",
+      "verdict": "accept",
+      "reason": "问题询问的是'23岁或更年轻的艺术家相关的专辑的发行日期'，参考SQL正确连接了artist和volume表，通过age <= 23筛选年轻艺术家，并查询volume表中的issue_date，语义一致。"
+    },
+    {
+      "id": "cspider_train_03517",
+      "verdict": "accept",
+      "reason": "问题要求显示员工名字和姓氏、部门、城市和省，参考SQL正确连接了employees、departments和locations表，获取了first_name、last_name、department_name、city、state_province字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03872",
+      "verdict": "accept",
+      "reason": "问题询问的是所有清算的总结算金额，参考SQL使用SUM(Amount_Settled)对Settlements表中的Amount_Settled字段求和，语义完全一致，且Settlements表是清算的直接记录表，字段对应正确。"
+    },
+    {
+      "id": "cspider_train_00204",
+      "verdict": "accept",
+      "reason": "问题询问的是‘有超过12辆可用自行车的车站’，参考SQL通过JOIN station和status表，筛选bikes_available > 12，并返回station的id和name，与问题中‘不同的ID和名称’完全一致，语义准确。"
+    },
+    {
+      "id": "cspider_train_00046",
+      "verdict": "accept",
+      "reason": "问题询问的是城市中最常见的一种状态，SQL通过按Status分组、按计数降序排列并取第一条，正确获取了出现频率最高的状态，语义一致。"
+    },
+    {
+      "id": "cspider_train_06319",
+      "verdict": "accept",
+      "reason": "问题询问的是按建立日期升序的所有组织名称，参考SQL正确选择了organization_name字段，并按date_formed升序排列，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00362",
+      "verdict": "accept",
+      "reason": "问题'员工人数是多少？'询问的是员工总数，参考SQL使用COUNT(*)统计employee表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_00250",
+      "verdict": "accept",
+      "reason": "问题要求显示演员姓名和音乐剧名称，参考SQL通过JOIN连接actor和musical表，正确获取了actor的Name（演员姓名）和musical的Name（音乐剧名称），字段和对象完全匹配。"
+    },
+    {
+      "id": "cspider_train_06304",
+      "verdict": "accept",
+      "reason": "问题询问的是人口最多城市对应的GDP，SQL通过按区域人口降序排列并取第一条记录正确获取了该城市GDP，语义一致。"
+    },
+    {
+      "id": "cspider_train_05090",
+      "verdict": "accept",
+      "reason": "问题'我们有多少预订？'明确询问预订数量，参考SQL使用COUNT(*)统计BOOKINGS表的记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01127",
+      "verdict": "reject",
+      "reason": "问题询问的是'3个突出最高的山有什么不同的山脉'，即需要列出这3座山所属的不同山脉（Range），而参考SQL使用DISTINCT RANGE但未确保是按突出度（Prominence）排序后取前3个山的Range，且未明确关联到'山'的条件，可能包含非最高突出的山，语义不一致"
+    },
+    {
+      "id": "cspider_train_01953",
+      "verdict": "accept",
+      "reason": "问题要求查询时间表中的电影院名称、电影片名、日期和价格，参考SQL通过JOIN正确关联了schedule、film和cinema表，字段对应准确，语义一致。"
+    },
+    {
+      "id": "cspider_train_05816",
+      "verdict": "accept",
+      "reason": "问题要求按分数升序排列提交的作者，参考SQL正确选择了Author字段并按Scores升序排序，语义一致。"
+    },
+    {
+      "id": "cspider_train_01592",
+      "verdict": "accept",
+      "reason": "问题询问的是交易最多的账户ID，参考SQL通过GROUP BY account_id统计每个账户的交易数量，按数量降序排列并取第一条，准确对应了问题的语义。"
+    },
+    {
+      "id": "cspider_train_00412",
+      "verdict": "accept",
+      "reason": "问题询问99号班机的飞机名称，SQL通过flight表的flno=99连接aircraft表获取飞机名称，对象和字段匹配正确，语义一致。"
+    },
+    {
+      "id": "cspider_train_05793",
+      "verdict": "accept",
+      "reason": "问题询问的是每个类别代码产品的平均价格，参考SQL正确使用了avg(product_price)按product_category_code分组，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05885",
+      "verdict": "accept",
+      "reason": "问题'总共有多少家酒店？'明确询问酒店总数，参考SQL使用COUNT(*)统计HOTELS表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_02233",
+      "verdict": "accept",
+      "reason": "问题'那里有多少技术人员？'询问的是技术人员的总数，参考SQL使用COUNT(*)统计technician表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_06229",
+      "verdict": "reject",
+      "reason": "问题中询问的是‘所有船长的姓名、级别和等级’，但‘等级’在表结构中不存在，表中字段为‘Class’和‘Rank’，‘Class’是船的类别，‘Rank’是船长的军衔，‘等级’与‘Rank’或‘Class’语义不一致，存在概念错误"
+    },
+    {
+      "id": "cspider_train_03219",
+      "verdict": "accept",
+      "reason": "问题询问的是每个系的所有学生的总学时数，参考SQL按dept_code分组并求和stu_hrs，正确匹配了对象、字段和聚合逻辑。"
+    },
+    {
+      "id": "cspider_train_05277",
+      "verdict": "accept",
+      "reason": "问题要求按收益下降顺序列出所有制造商的名称和总部，参考SQL正确选择了名称和总部字段，并按收益降序排列，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02438",
+      "verdict": "accept",
+      "reason": "问题询问2000年之前拍的电影数量，即年份小于2000年的电影数量，参考SQL使用COUNT(*)和YEAR < 2000准确表达了这一语义，符合语义一致"
+    },
+    {
+      "id": "cspider_train_05458",
+      "verdict": "accept",
+      "reason": "问题询问女性的平均年龄，SQL中使用了WHERE Sex = 'F'筛选女性，并对Age字段求平均值，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02625",
+      "verdict": "accept",
+      "reason": "问题询问的是‘每一种不同的装修风格，有多少房间的价格超过120’，参考SQL按decor分组，统计basePrice大于120的房间数量，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04926",
+      "verdict": "accept",
+      "reason": "问题询问的是‘每分钟颜色的平均页数’，对应product表中的pages_per_minute_color字段，参考SQL正确计算了该字段的平均值，语义一致。"
+    },
+    {
+      "id": "cspider_train_02136",
+      "verdict": "reject",
+      "reason": "问题询问的是'每种性别工资低于50000的员工的人数'，即按性别分组统计人数，但参考SQL使用了COUNT(*)，这会统计所有满足条件的行，而非每个性别的员工人数；正确应为COUNT(*)按sex分组，但SQL中缺少GROUP BY sex的完整分组，且COUNT(*)在分组时应返回每组人数，当前SQL结构错误，应为SELECT COUNT(*) FROM employee WHERE salary < 50000 GROUP BY sex"
+    },
+    {
+      "id": "cspider_train_00456",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最常见’的过敏反应类型，SQL通过GROUP BY allergytype并按count(*)降序排列，取第一条，准确反映了‘最常见’的语义，且字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_05335",
+      "verdict": "accept",
+      "reason": "问题询问的是‘价格至少有180的产品数量’，参考SQL使用COUNT(*)统计价格大于等于180的产品数量，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04678",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最不常见的教职员工职级’，即职级出现次数最少的，SQL通过GROUP BY Rank统计各职级出现次数，按count(*) ASC排序并取第一条，正确对应了‘最不常见’的语义，逻辑一致。"
+    },
+    {
+      "id": "cspider_train_04229",
+      "verdict": "accept",
+      "reason": "问题询问的是拥有最大数量文档的位置代码，SQL通过按位置代码分组并按计数降序排列，取第一条记录，正确反映了‘最大数量’的语义，且字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_04543",
+      "verdict": "accept",
+      "reason": "问题'有多少家公司？'直接询问公司数量，参考SQL使用COUNT(*)统计Companies表的所有记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00175",
+      "verdict": "accept",
+      "reason": "问题询问的是最大阵风速度最高的3天的日期、平均温度和平均湿度，参考SQL按max_gust_speed_mph降序排列并取前3条，正确选择了date、mean_temperature_f、mean_humidity字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06681",
+      "verdict": "accept",
+      "reason": "问题询问的是‘1000到3000美元之间’的客户名字和姓氏，参考SQL使用了amount_outstanding字段并正确使用BETWEEN 1000 AND 3000进行范围筛选，字段first_name和last_name也与问题一致，语义完全匹配。"
+    },
+    {
+      "id": "cspider_train_00326",
+      "verdict": "reject",
+      "reason": "问题询问的是'容量最小'的目录内容，但'capacity'字段类型为text，无法直接进行数值比较，需转换为数值类型才能排序，参考SQL未处理类型转换，语义不一致"
+    },
+    {
+      "id": "cspider_train_00957",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最常见的相互作用类型’及其数量，SQL通过按interaction_type分组、按数量降序排列并取第一条，准确获取了最常见类型及对应数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_04197",
+      "verdict": "accept",
+      "reason": "问题'找出我们拥有的员工数量'明确询问员工总数，参考SQL使用COUNT(*)统计Employees表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_01910",
+      "verdict": "accept",
+      "reason": "问题'那里有多少栋建筑？'询问的是建筑总数，参考SQL使用COUNT(*)统计building表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_06886",
+      "verdict": "accept",
+      "reason": "问题'找出最近订购的ID'明确指向订单的订购时间，SQL按date_order_placed降序排列并取第一条，符合'最近'的语义，且返回order_id，与问题对象一致。"
+    },
+    {
+      "id": "cspider_train_00024",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_00314",
+      "verdict": "accept",
+      "reason": "问题询问的是'级别号在5以上的目录的名称和发布日期'，参考SQL正确连接了Catalogs和Catalog_Structure表，通过catalog_level_number > 5筛选，获取catalog_name和date_of_publication，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02202",
+      "verdict": "accept",
+      "reason": "问题询问的是按字母反序排列的所有比赛的不同名字，参考SQL使用DISTINCT确保去重，ORDER BY name DESC实现字母反序，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05143",
+      "verdict": "accept",
+      "reason": "问题询问的是‘价格超过2000的产品的订单细节’，参考SQL通过JOIN连接Order_Items和Products表，筛选Product_Price > 2000的产品，并返回其Order_Quantity和Other_Item_Details，与问题中‘订单细节’的语义一致，且字段匹配正确。"
+    },
+    {
+      "id": "cspider_train_06207",
+      "verdict": "accept",
+      "reason": "问题要求显示长度超过3300或高度超过100的过山车的状态，参考SQL正确选择了Status字段，并使用了LENGTH > 3300 或 Height > 100的条件，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02794",
+      "verdict": "reject",
+      "reason": "问题询问的是‘当监查官次数最多的人’，即担任监查官（Attorney_General）的次数最多的人，但参考SQL查询的是Comptroller（财政官）字段，字段名称和职位不一致，语义错误"
+    },
+    {
+      "id": "cspider_train_02957",
+      "verdict": "accept",
+      "reason": "问题询问的是‘库存物品最多的商店ID’，参考SQL通过GROUP BY store_id按商店分组，使用COUNT(*)统计每家商店的库存物品数量，再按数量降序排列并取第一条，准确对应了问题的语义。"
+    },
+    {
+      "id": "cspider_train_00042",
+      "verdict": "accept",
+      "reason": "问题询问的是不同城市的地位及其对应的城市平均人口，参考SQL按Status分组并计算每个地位的平均人口，字段和分组逻辑完全匹配，语义一致。"
+    },
+    {
+      "id": "cspider_train_04485",
+      "verdict": "accept",
+      "reason": "问题要求按字母升序列出成员的名字，参考SQL正确选择了member表的Name字段，并使用ORDER BY Name ASC实现升序排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05632",
+      "verdict": "accept",
+      "reason": "问题'有多少条铁路？'询问的是铁路的总数，参考SQL使用COUNT(*)统计railway表的所有记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00255",
+      "verdict": "accept",
+      "reason": "问题询问的是按出演音乐剧获奖年份降序排列的演员姓名，参考SQL通过JOIN连接actor和musical表，按musical的year降序排列，并选择actor的name，语义一致。"
+    },
+    {
+      "id": "cspider_train_05520",
+      "verdict": "accept",
+      "reason": "问题'有多少特征？'询问的是特征总数，参考SQL使用COUNT(*)统计Characteristics表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_00045",
+      "verdict": "accept",
+      "reason": "问题要求返回城市的不同状态并按频率递增排序，参考SQL正确使用了GROUP BY status对状态分组，并用ORDER BY COUNT(*) ASC按频率递增排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04157",
+      "verdict": "accept",
+      "reason": "问题要求返回‘有最高市场估计的电影的标题’，参考SQL通过JOIN连接电影和市场估计表，按High_Estimate降序排列并取第一条，准确对应‘最高市场估计’的电影标题，语义一致。"
+    },
+    {
+      "id": "cspider_train_04101",
+      "verdict": "accept",
+      "reason": "问题询问的是销售额最大的公司总部，SQL通过按销售额降序排列并取第一条记录，正确获取了总部信息，语义一致。"
+    },
+    {
+      "id": "cspider_train_04502",
+      "verdict": "accept",
+      "reason": "问题询问的是被访问次数最多的文档的名称和访问次数，参考SQL正确选择了document_name和access_count，按access_count降序排列并取第一条，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01657",
+      "verdict": "accept",
+      "reason": "问题询问的是‘年龄在46岁以上且在1990年以后加入的艺术家数量’，参考SQL正确使用了age > 46和year_join > 1990的条件，字段和逻辑与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_02698",
+      "verdict": "accept",
+      "reason": "问题询问的是‘有死亡记录的风暴数量’，即死亡人数大于0的风暴数量，参考SQL使用COUNT(*)统计number_deaths > 0的记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00342",
+      "verdict": "reject",
+      "reason": "问题询问的是'下一个条目ID在8以上的产品'，即next_entry_id > 8，但'产品'在数据库中并无明确对应，catalog_entry_name属于目录条目名称，而'产品'应对应catalog_contents中的条目，但问题中的'产品'与'目录条目'语义不一致，且未明确'产品'是否等同于'目录条目'，存在语义偏差，应reject"
+    },
+    {
+      "id": "cspider_train_01495",
+      "verdict": "accept",
+      "reason": "问题询问的是‘超过150观众人数的辩论日期’，参考SQL正确选择了debate表的Date字段，并用num_of_audience > 150过滤，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02404",
+      "verdict": "accept",
+      "reason": "问题询问的是‘有最高反对率的民意调查’对应的Poll_Source，SQL按反对率降序排列并取第一条，正确匹配了问题中的‘最高反对率’和‘民意调查’的语义，字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_04492",
+      "verdict": "accept",
+      "reason": "问题要求显示会员姓名和其入学大学名称，参考SQL通过JOIN连接member和college表，正确获取了member的Name和college的Name，语义一致。"
+    },
+    {
+      "id": "cspider_train_03058",
+      "verdict": "accept",
+      "reason": "问题要求按州分组，计算信用评分超过100的客户的总账户余额，参考SQL正确使用了SUM(acc_bal)按state分组，且WHERE条件过滤了credit_score > 100，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04888",
+      "verdict": "accept",
+      "reason": "问题要求按降序显示不同的教派和相应的学校数量，参考SQL正确使用了Denomination字段进行分组，并通过COUNT(*)统计每种教派的学校数量，再按计数降序排列，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06340",
+      "verdict": "reject",
+      "reason": "问题询问的是'使用服务次数最多的组织'的电子邮件，但参考SQL查询的是'Party'表的party_email，而'Party'表对应的是个人或机构的支付方，不是'组织'。'组织'在数据库中是'Organizations'表，其联系方式应为'uk_vat_number'或'organization_name'，而非'party_email'。且'Party_Services'表连接的是'customer_id'，即'party_id'，无法反映'组织'使用服务的次数。语义严重不符。"
+    },
+    {
+      "id": "cspider_train_06327",
+      "verdict": "accept",
+      "reason": "问题'统计服务的数量'明确要求统计服务的总数，参考SQL使用COUNT(*)统计Services表中的记录数，语义一致。"
+    },
+    {
+      "id": "cspider_train_01999",
+      "verdict": "accept",
+      "reason": "问题要求按市场价值递减顺序显示公司名称和总部，参考SQL正确选择了company和headquarters字段，并按market_value DESC排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04557",
+      "verdict": "accept",
+      "reason": "问题要求按建筑物高度降序列出名称，参考SQL正确选择了name字段，并按height降序排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06674",
+      "verdict": "accept",
+      "reason": "问题询问的是‘客户状态代码的客户数最少’，参考SQL通过GROUP BY customer_status_code按状态分组，使用COUNT(*)统计每组数量，再按数量升序排序并取第一条（LIMIT 1），准确对应了‘最少客户数’的语义，逻辑一致。"
+    },
+    {
+      "id": "cspider_train_06183",
+      "verdict": "accept",
+      "reason": "问题询问的是‘音乐节最常见的结果’，即结果字段中出现频率最高的值，参考SQL通过GROUP BY Result统计各结果的出现次数，按COUNT(*)降序排列并取第一条，准确对应了‘最常见的结果’的语义。"
+    },
+    {
+      "id": "cspider_train_04008",
+      "verdict": "accept",
+      "reason": "问题询问'最大吨位的船叫什么名字'，参考SQL按吨位降序排列并取第一条，正确获取了吨位最大的船的名字，语义一致。"
+    },
+    {
+      "id": "cspider_train_01591",
+      "verdict": "accept",
+      "reason": "问题询问的是‘有最多数量交易的帐户ID’，参考SQL通过GROUP BY account_id统计每个账户的交易数量，按数量降序排列并取第一条（LIMIT 1），准确对应了‘最多交易数量’的语义，字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_02860",
+      "verdict": "accept",
+      "reason": "问题'有多少机构？'询问的是机构总数，参考SQL使用COUNT(*)统计Inst表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_04907",
+      "verdict": "accept",
+      "reason": "问题询问的是‘市区面积大于10或居住10万人以上的地区名称’，参考SQL正确选择了district表，使用city_area > 10 和 city_population > 100000 的条件，字段district_name对应地区名称，逻辑与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_06532",
+      "verdict": "accept",
+      "reason": "问题询问的是分数高于90的葡萄酒名称，参考SQL正确选择了Name字段，并用Score > 90过滤，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00382",
+      "verdict": "accept",
+      "reason": "问题'航班的数量是多少？'询问的是航班总数，参考SQL使用COUNT(*)计算飞行记录数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_03896",
+      "verdict": "accept",
+      "reason": "问题'找出索赔的总金额'明确指向索赔金额，参考SQL使用SUM(Amount_Claimed)正确计算Claims表中所有索赔的总金额，语义一致。"
+    },
+    {
+      "id": "cspider_train_02781",
+      "verdict": "accept",
+      "reason": "问题要求按字母顺序降序排序县的名字，参考SQL正确使用了ORDER BY County_name DESC，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01927",
+      "verdict": "accept",
+      "reason": "问题要求显示蛋白质名称和机构名称，参考SQL正确连接了institution和protein表，并选择protein_name和institution字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_01157",
+      "verdict": "accept",
+      "reason": "问题询问的是总分高于300的健美运动员的名字，参考SQL正确连接了body_builder和people表，并通过T1.Total > 300筛选总分高于300的记录，最终选择Name字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04559",
+      "verdict": "accept",
+      "reason": "问题询问的是'最大高度的建筑物的故事'，参考SQL正确地通过ORDER BY Height DESC LIMIT 1找到最高建筑物，并返回其Stories字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_01513",
+      "verdict": "accept",
+      "reason": "问题询问的是‘超过2个客户使用的所有保险单类型’，即保险单类型被超过2个不同客户使用，参考SQL按policy_type_code分组并统计客户数量，过滤大于2的类型，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06598",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪个县生产的葡萄酒得分高于90的最多’，参考SQL按县分组，筛选得分大于90的葡萄酒，按数量降序排列并取第一条，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02854",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最常用的支付方法’，即支付方法出现频率最高的值，参考SQL通过GROUP BY payment_method统计各支付方法出现次数，并按计数降序排列取第一条，逻辑与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_02806",
+      "verdict": "accept",
+      "reason": "问题询问的是记者的平均工作年限，参考SQL正确选择了journalist表中的Years_working字段并使用avg函数计算平均值，语义一致。"
+    },
+    {
+      "id": "cspider_train_03769",
+      "verdict": "accept",
+      "reason": "问题'找到所提供课程的总数'语义上等价于统计Courses表中的课程数量，参考SQL使用COUNT(*)正确统计了所有课程记录，与问题意图一致。"
+    },
+    {
+      "id": "cspider_train_02540",
+      "verdict": "accept",
+      "reason": "问题要求按警官数量升序显示各省的犯罪率，参考SQL正确选择了Crime_rate字段，并按Police_officers升序排序，语义一致。"
+    },
+    {
+      "id": "cspider_train_01956",
+      "verdict": "accept",
+      "reason": "问题要求找到容量超过300且有多个这样的电影院的位置，参考SQL正确使用了容量大于300的过滤、按位置分组，并通过HAVING COUNT(*) > 1确保每个位置有多个电影院，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03551",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_06110",
+      "verdict": "reject",
+      "reason": "问题询问的是‘订购了最多的物品总数的客户的名字’，但SQL中对order_quantity使用了SUM函数且未将其转换为数值，order_quantity字段类型为text，无法直接求和，应先转换为数值类型，且SQL中使用了SUM(t3.order_quantity)而问题中的‘物品总数’应为数量总和，逻辑不严谨，存在类型转换错误和语义偏差"
+    },
+    {
+      "id": "cspider_train_04156",
+      "verdict": "accept",
+      "reason": "问题询问的是'有最高市场估计的电影的标题'，参考SQL通过JOIN连接电影和市场估计表，按High_Estimate降序排列并取第一条，正确获取了最高市场估计对应的电影标题，语义一致。"
+    },
+    {
+      "id": "cspider_train_04891",
+      "verdict": "accept",
+      "reason": "问题询问的是招生人数最多的学校的学校色彩，参考SQL按招生人数降序排列并取第一条，正确获取了学校色彩字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_02687",
+      "verdict": "accept",
+      "reason": "问题询问的是'最高年龄的主持人的姓名和国籍'，参考SQL按年龄降序排列并取第一条记录，正确获取了年龄最大的主持人的姓名和国籍，语义一致。"
+    },
+    {
+      "id": "cspider_train_01737",
+      "verdict": "accept",
+      "reason": "问题'计算体操运动员的数量'指的是体操运动员的总数，而gymnast表存储的是体操运动员的记录，count(*)正确统计了所有运动员的数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_01159",
+      "verdict": "accept",
+      "reason": "问题询问的是总分最高的健美运动员的出生日期和出生地点，参考SQL通过JOIN连接body_builder和people表，按Total降序排列并取第一条记录，正确获取了最高总分运动员的出生日期和出生地点，语义一致。"
+    },
+    {
+      "id": "cspider_train_02803",
+      "verdict": "accept",
+      "reason": "问题要求按工作年份升序列出记者姓名，参考SQL正确选择了记者表的Name字段，并按Years_working升序排序，语义一致。"
+    },
+    {
+      "id": "cspider_train_04211",
+      "verdict": "accept",
+      "reason": "问题询问的是员工数最少的角色及其角色代码，SQL通过GROUP BY角色代码、COUNT(*)统计每个角色的员工数、ORDER BY COUNT(*) ASC按员工数升序排列、LIMIT 1取最少的，完全匹配问题语义。"
+    },
+    {
+      "id": "cspider_train_02607",
+      "verdict": "accept",
+      "reason": "问题询问的是‘房间总数’，即Rooms表中所有房间的总数，参考SQL使用COUNT(*)计算Rooms表的行数，语义一致。"
+    },
+    {
+      "id": "cspider_train_02926",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_06209",
+      "verdict": "accept",
+      "reason": "问题询问的是过山车的平均速度，SQL选择的是roller_coaster表中的Speed字段并计算其平均值，语义一致。"
+    },
+    {
+      "id": "cspider_train_06525",
+      "verdict": "accept",
+      "reason": "问题询问的是所有葡萄酒的名称和得分，参考SQL正确选择了Name和Score字段，且未添加限制条件，符合'所有'的语义。"
+    },
+    {
+      "id": "cspider_train_02039",
+      "verdict": "accept",
+      "reason": "问题'我们有多少个地区？'询问的是地区数量，参考SQL使用COUNT(*)统计region表的行数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05637",
+      "verdict": "accept",
+      "reason": "问题询问的是按等级升序排列的经理姓名，参考SQL使用ORDER BY LEVEL ASC正确实现了按等级升序排序，字段Name也正确对应经理姓名，语义一致。"
+    },
+    {
+      "id": "cspider_train_04142",
+      "verdict": "accept",
+      "reason": "问题询问的是制作电影数量最多的制片厂名字，SQL通过按Studio分组、计数并按数量降序排列，取第一条记录，正确对应了问题的语义。"
+    },
+    {
+      "id": "cspider_train_00940",
+      "verdict": "accept",
+      "reason": "问题询问的是数据库中最大的OMIM值，参考SQL使用MAX(OMIM)正确获取最大值，字段和语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06846",
+      "verdict": "accept",
+      "reason": "问题询问的是每个国家经营的航空公司数量，参考SQL按国家分组统计航空公司数量并按数量降序排列，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03649",
+      "verdict": "accept",
+      "reason": "问题询问的是‘拥有最少数量运动员的三个国家’，参考SQL按birth_country分组并按计数升序排列，取前3个，完全匹配语义，正确使用了COUNT和ORDER BY ASC，且字段birth_country与问题对象一致。"
+    },
+    {
+      "id": "cspider_train_01511",
+      "verdict": "accept",
+      "reason": "问题询问的是‘使用次数最多’的保险单类型代码，即按Policy_Type_Code分组统计频次并取最高频的，参考SQL通过GROUP BY policy_type_code、COUNT(*) DESC、LIMIT 1准确实现了该语义，符合‘使用次数最多’的严格解释。"
+    },
+    {
+      "id": "cspider_train_00047",
+      "verdict": "accept",
+      "reason": "问题询问的是所有城市中最常见的状态，参考SQL通过GROUP BY status按状态分组，COUNT(*)统计每种状态的城市数量，ORDER BY DESC按数量降序排列，LIMIT 1取最多的一类，完全匹配问题语义。"
+    },
+    {
+      "id": "cspider_train_02679",
+      "verdict": "accept",
+      "reason": "问题要求返回每场聚会的主题名称和对应的主持人的名字，参考SQL通过JOIN连接party_host与host和party表，正确获取了party_theme和name字段，且按聚会（party）分组逻辑清晰，语义一致。"
+    },
+    {
+      "id": "cspider_train_04991",
+      "verdict": "accept",
+      "reason": "问题询问的是'前3大规模班级的学校名称'，'大规模班级'对应'enr'（入学人数），按enr降序排列取前3名，SQL正确使用了ORDER BY enr DESC LIMIT 3，语义一致。"
+    },
+    {
+      "id": "cspider_train_03146",
+      "verdict": "accept",
+      "reason": "问题询问的是员工联系过的工程师的姓名（员工姓名、工程师名字和姓氏），参考SQL通过Staff与Engineer_Visits连接获取联系员工，再通过Engineer_Visits与Maintenance_Engineers连接获取工程师的first_name和last_name，字段和关系完全匹配。"
+    },
+    {
+      "id": "cspider_train_06195",
+      "verdict": "reject",
+      "reason": "问题询问的是'最短登顶周数专辑的发行日期'，但SQL查询的是'volume'表的'Issue_Date'，而'volume'表中没有'发行日期'字段，且'Famous_Release_date'在'artist'表中，与专辑发行日期无关，语义不一致"
+    },
+    {
+      "id": "cspider_train_04937",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最常用的最大页面大小’，即出现频率最高的max_page_size值，参考SQL通过GROUP BY max_page_size统计各值出现次数，按count(*)降序排列并取第一条，准确反映了‘最常用’的语义，逻辑一致。"
+    },
+    {
+      "id": "cspider_train_01755",
+      "verdict": "accept",
+      "reason": "问题要求返回最年轻的体操运动员的总得分，SQL通过JOIN连接gymnast和people表，按people表的Age升序排列并取第一条记录，正确获取了最年轻运动员的Total_Points，语义一致。"
+    },
+    {
+      "id": "cspider_train_06405",
+      "verdict": "accept",
+      "reason": "问题要求查找文档类型代码为‘BK’的所有文档的名称和ID，参考SQL正确选择了文档名称和ID字段，并通过document_type_code = 'BK'进行过滤，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02847",
+      "verdict": "accept",
+      "reason": "问题询问最昂贵产品的名称，参考SQL按产品价格降序排列并取第一条，正确获取了最高价格产品的名称，语义一致。"
+    },
+    {
+      "id": "cspider_train_00806",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪几个月有超过2个快乐时间’，参考SQL按月分组并统计每组的记录数，筛选出数量大于2的月份，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04828",
+      "verdict": "reject",
+      "reason": "问题询问的是按降序列出的所有飞行员的名字，应按名字（Name）排序，而非按年龄（Age）排序。参考SQL错误地使用了Age作为排序字段，与问题语义不符。"
+    },
+    {
+      "id": "cspider_train_01775",
+      "verdict": "reject",
+      "reason": "问题询问的是‘按总得分降序，体操运动员的年龄是多少’，即要求按总得分排序后输出年龄，但参考SQL中使用了ORDER BY T1.total_points DESC，这表示排序依据是总得分，但未明确说明是否只取第一项或所有项，且问题未指定是‘最高得分运动员的年龄’，而SQL返回所有年龄，语义不一致。问题隐含的是‘最高得分者’的年龄，而SQL返回全部年龄，属于范围错误。"
+    },
+    {
+      "id": "cspider_train_06188",
+      "verdict": "reject",
+      "reason": "问题询问的是\"专辑中登顶最多周数的歌曲\"，但数据库中'volume'表的'Song'字段表示歌曲，而非专辑。'专辑'在schema中无对应实体，且'Famous_Title'在artist表中，与歌曲或专辑概念不一致，语义不匹配"
+    },
+    {
+      "id": "cspider_train_01944",
+      "verdict": "accept",
+      "reason": "问题询问的是'有2个或更多容量超过300的电影院的地方'，即按地点分组，筛选容量大于300且该地点有至少2家电影院，参考SQL正确使用了GROUP BY LOCATION和HAVING COUNT(*) >= 2，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01002",
+      "verdict": "accept",
+      "reason": "问题询问的是每个附属类型（affiliation）大学的总入学人数，参考SQL按affiliation分组并求和enrollment，语义一致。"
+    },
+    {
+      "id": "cspider_train_06567",
+      "verdict": "accept",
+      "reason": "问题询问的是'2000年之前或2010年之后'生产的葡萄酒的不同名称，参考SQL使用DISTINCT name并正确过滤YEAR < 2000或YEAR > 2010，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03873",
+      "verdict": "accept",
+      "reason": "问题询问的是所有结算的总结算量，参考SQL使用SUM(Amount_Settled)正确计算了Settlements表中所有记录的Amount_Settled字段总和，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06251",
+      "verdict": "accept",
+      "reason": "问题询问的是所有船只中最常见的标志，参考SQL通过按Flag分组并按计数降序排列，返回计数最高的Flag，语义一致。"
+    },
+    {
+      "id": "cspider_train_01174",
+      "verdict": "accept",
+      "reason": "问题'有多少次选举？'询问的是选举次数，即election表中的记录总数，参考SQL使用COUNT(*)计算总记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03798",
+      "verdict": "accept",
+      "reason": "问题要求按姓氏字母顺序列出学生的个人姓名和姓氏，参考SQL选择personal_name和family_name，并按family_name排序，完全符合语义。"
+    },
+    {
+      "id": "cspider_train_02397",
+      "verdict": "accept",
+      "reason": "问题询问的是'候选人最多的民意调查'，即哪个民意调查来源（Poll_Source）的记录数量最多，参考SQL通过按Poll_Source分组并按计数降序排列，返回数量最多的Poll_Source，语义一致。"
+    },
+    {
+      "id": "cspider_train_06399",
+      "verdict": "accept",
+      "reason": "问题'显示文件的数量'明确要求统计文件数量，即Documents表中的记录数，参考SQL使用COUNT(*)正确统计了Documents表的所有行，语义一致。"
+    },
+    {
+      "id": "cspider_train_02547",
+      "verdict": "reject",
+      "reason": "问题中提到的'省'与数据库表'county_public_safety'中的'county'（县/郡）不一致，且'省'在中文语境下通常指省级行政区，而该表没有省级数据，字段'Name'对应的是县或郡，而非省，语义不匹配"
+    },
+    {
+      "id": "cspider_train_05631",
+      "verdict": "accept",
+      "reason": "问题询问2005年度开放的体育场的平均容量，参考SQL正确使用了opening_year = 2005过滤条件，并计算avg(capacity)，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04743",
+      "verdict": "accept",
+      "reason": "问题询问的是'员工人数最少的部门'，参考SQL通过GROUP BY department_id统计每个部门的员工数量，按COUNT(*)排序并取最小值（LIMIT 1），语义与问题完全一致，正确反映了'最少员工'的逻辑。"
+    },
+    {
+      "id": "cspider_train_02055",
+      "verdict": "accept",
+      "reason": "问题要求列出成员名称和党派名字，参考SQL通过JOIN连接member和party表，正确获取member_name和party_name字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03354",
+      "verdict": "accept",
+      "reason": "问题要求按字母顺序降序排列俱乐部名字，参考SQL使用ORDER BY name DESC正确实现了这一语义。"
+    },
+    {
+      "id": "cspider_train_03704",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪些省有超过2个公园’，参考SQL按state分组并统计公园数量，使用COUNT(*) > 2过滤，语义完全一致，且‘省’对应数据库中的‘state’字段，符合中文语义和数据库字段映射。"
+    },
+    {
+      "id": "cspider_train_00181",
+      "verdict": "reject",
+      "reason": "问题询问的是‘平均能见度低于10的地区’，但‘能见度’在中文语境中通常指‘visibility’，而SQL中使用的是mean_visibility_miles（平均能见度以英里为单位），且问题中的‘地区’应理解为‘邮政编码对应的区域’，但‘平均能见度低于10’的单位是英里，10英里远超日常认知中的‘低于10’，且问题未明确说明单位，存在语义冲突，应为‘低于1英里’或类似合理数值。此外，问题中的‘平均能见度’与SQL中使用‘mean_visibility_miles’的平均值不一致，且‘低于10’在实际气象中不合理，因此语义不一致。"
+    },
+    {
+      "id": "cspider_train_00829",
+      "verdict": "accept",
+      "reason": "问题询问的是所有歌曲的平均单价，SQL选择Track表中的UnitPrice字段并计算平均值，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02597",
+      "verdict": "accept",
+      "reason": "问题询问的是'每一床类型对应的不同床类型对应的平均底价'，即按bedType分组计算basePrice的平均值，参考SQL正确实现了按bedType分组并计算平均底价，语义一致。"
+    },
+    {
+      "id": "cspider_train_05455",
+      "verdict": "accept",
+      "reason": "问题询问'22岁以上的学生的名字'，参考SQL选择fname字段且条件为age > 22，语义一致，符合年龄边界和字段要求。"
+    },
+    {
+      "id": "cspider_train_04977",
+      "verdict": "reject",
+      "reason": "问题询问的是‘按招生号升序列出关于大学的信息’，‘招生号’在数据库中对应的是‘enr’字段，但‘招生号’通常指招生人数或招生规模，而‘enr’是‘enrollment’（入学人数），语义上不准确；且‘按招生号升序’应理解为按enr升序，但问题中的‘招生号’可能被误解为‘大学名称’或‘编号’，而College表的主键是cName，不是enr。因此字段理解错误，语义不一致。"
+    },
+    {
+      "id": "cspider_train_04659",
+      "verdict": "accept",
+      "reason": "问题要求按学分升序排列所有课程信息，参考SQL使用CREDITS字段排序且选择所有课程字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_01256",
+      "verdict": "reject",
+      "reason": "问题询问的是按平均房间数降序排列前3位的公寓类型代码，但SQL中使用了avg(room_count)而room_count字段是text类型，无法进行数值平均运算，且字段应为数值型才能计算平均值，语义不一致"
+    },
+    {
+      "id": "cspider_train_05814",
+      "verdict": "accept",
+      "reason": "问题'有多少提交意见？'询问的是提交意见的数量，即submission表中的记录总数，参考SQL使用COUNT(*)计算submission表的总行数，语义一致。"
+    },
+    {
+      "id": "cspider_train_01853",
+      "verdict": "accept",
+      "reason": "问题要求列出所有摔跤运动员的姓名和位置，参考SQL正确选择了name和LOCATION字段，且未添加额外条件或过滤，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05516",
+      "verdict": "accept",
+      "reason": "问题'有多少产品？'直接询问产品数量，参考SQL使用COUNT(*)统计Products表中的所有记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00537",
+      "verdict": "accept",
+      "reason": "问题要求列出发票数量前5的国家，包含国家名称和发票数量，参考SQL正确使用了billing_country作为国家字段，通过GROUP BY按国家分组，COUNT(*)统计发票数量，ORDER BY COUNT(*) DESC按数量降序排列，LIMIT 5取前5名，完全匹配问题语义。"
+    },
+    {
+      "id": "cspider_train_02015",
+      "verdict": "accept",
+      "reason": "问题询问的是开业年份在2000到2005年之间的加油站数量，参考SQL使用BETWEEN正确过滤了Open_Year字段，并用COUNT(*)统计符合范围的记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04143",
+      "verdict": "accept",
+      "reason": "问题询问的是制作最多电影的工作室名字，SQL通过按工作室分组、统计电影数量、按数量降序排列并取第一条，正确获取了制作电影数量最多的工作室名称，语义一致。"
+    },
+    {
+      "id": "cspider_train_02248",
+      "verdict": "accept",
+      "reason": "问题询问的是'技术人员最多的团队'，参考SQL按Team分组，统计每个团队的技术人员数量，按数量降序排列并取第一条，完全匹配问题语义。"
+    },
+    {
+      "id": "cspider_train_03686",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_03122",
+      "verdict": "accept",
+      "reason": "问题询问邮政编码为'918'的老师的电子邮件地址，参考SQL通过地址表与教师表连接，按zip_postcode = '918'筛选，正确获取对应教师的email_address，语义一致。"
+    },
+    {
+      "id": "cspider_train_01182",
+      "verdict": "accept",
+      "reason": "问题询问的是在选举中获得超过10000票的代表的名字，参考SQL正确使用了JOIN连接election和representative表，通过T1.Votes > 10000筛选出票数超过10000的记录，并查询对应代表的Name字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04593",
+      "verdict": "accept",
+      "reason": "问题要求显示产品的名称和每个产品对应的事件数量，参考SQL通过JOIN连接Products和Products_in_Events，按Product_Name分组并统计事件数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_04769",
+      "verdict": "accept",
+      "reason": "问题询问的是价格低于600或高于900的产品的id和名称，参考SQL正确选择了Products表中的product_id和product_name，并使用了正确的价格条件（<600 OR >900），语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05876",
+      "verdict": "accept",
+      "reason": "问题询问的是最频繁发生的交易类型代码，参考SQL通过GROUP BY transaction_type_code按交易类型分组，按计数降序排列并取第一条，准确对应了‘最频繁’的语义，且字段和逻辑一致。"
+    },
+    {
+      "id": "cspider_train_03732",
+      "verdict": "accept",
+      "reason": "问题询问的是拥有最高评级比率的频道的所有者，参考SQL按评级比率降序排列并取第一条记录，正确获取了所有者字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_03531",
+      "verdict": "reject",
+      "reason": "问题询问的是'最长的歌的ID'，而SQL查询的是files表的f_id并按duration降序排列，但'duration'在files表中是text类型，无法直接用于排序和比较，且'最长的歌'应指song表中的歌曲，而非files表中的文件，语义不一致"
+    },
+    {
+      "id": "cspider_train_04911",
+      "verdict": "accept",
+      "reason": "问题询问面积最小的地区名称，SQL通过ORDER BY City_Area ASC LIMIT 1正确获取最小面积的District_name，语义一致。"
+    },
+    {
+      "id": "cspider_train_01126",
+      "verdict": "accept",
+      "reason": "问题询问的是'前3声望最高山的不同山脉'，'声望'对应'Prominence'，'不同山脉'对应'Range'，SQL按Prominence降序排列并取前3个不同Range，语义一致。"
+    },
+    {
+      "id": "cspider_train_02148",
+      "verdict": "accept",
+      "reason": "问题询问的是‘参与者最多的活动ID’，参考SQL通过GROUP BY event_id统计每个活动的参与者数量，按数量降序排列并取第一条，准确对应了问题的语义。"
+    },
+    {
+      "id": "cspider_train_05769",
+      "verdict": "accept",
+      "reason": "问题'统计客户的数量'明确要求统计客户总数，参考SQL使用COUNT(*)统计Customers表的所有记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_01633",
+      "verdict": "accept",
+      "reason": "问题要求展示1830至1840年间开办的教堂的组织者和姓名，参考SQL正确选择了组织者（organized_by）和姓名（name）字段，且使用BETWEEN过滤开馆年份，语义一致。"
+    },
+    {
+      "id": "cspider_train_01031",
+      "verdict": "reject",
+      "reason": "问题中询问的是'硬件型号为LG-P760的电话屏幕的Char单元、像素和硬件颜色'，但SQL中连接条件错误地使用了T1.graphics_mode = T2.screen_mode，而screen_mode表的主键是Graphics_mode，phone表的screen_mode字段是文本类型，应为字符串匹配，而非数值相等；且字段名应为'Char_cells'、'Pixels'、'Hardware_colours'，但SQL中写成了'char_cells'、'pixels'、'hardware_colours'，大小写不一致，且字段名应严格匹配表定义。此外，phone表的字段是'Hardware_Model_name'，SQL中写为'hardware_model_name'，大小写错误，应为'Hardware_Model_name'。"
+    },
+    {
+      "id": "cspider_train_06282",
+      "verdict": "accept",
+      "reason": "问题询问的是‘城市地区人口最多’的三个城市，SQL通过按Regional_Population降序排列并取前3条记录，准确对应了问题中‘人口最多’的语义，且使用City字段作为返回结果，符合问题要求。"
+    },
+    {
+      "id": "cspider_train_00221",
+      "verdict": "accept",
+      "reason": "问题要求列出最低价格出版物的出版日期，SQL按价格升序排列并取前3条，正确对应了‘3个最低价格’和‘出版日期’的语义，字段和排序逻辑一致。"
+    },
+    {
+      "id": "cspider_train_04383",
+      "verdict": "accept",
+      "reason": "问题询问的是‘具有最多成果的组织的id’及‘有多少成果’，参考SQL通过连接Projects和Project_Outcomes，按组织id分组，按成果数量降序排列并取第一条，正确获取了成果最多的组织及其成果数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_00996",
+      "verdict": "accept",
+      "reason": "问题询问的是'1850年以前成立的大学的平均招生人数'，参考SQL正确使用了avg(enrollment)计算平均值，且WHERE条件founded < 1850准确表达了'1850年以前成立'的语义，字段对应正确，逻辑一致。"
+    },
+    {
+      "id": "cspider_train_05605",
+      "verdict": "accept",
+      "reason": "问题'有多少个体育场？'直接询问体育场的数量，参考SQL使用COUNT(*)统计stadium表的行数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06421",
+      "verdict": "accept",
+      "reason": "问题要求显示‘少于3个文档’的文档类型代码，参考SQL按文档类型代码分组并筛选计数小于3的组，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03518",
+      "verdict": "accept",
+      "reason": "问题询问每个雇员的全名、部门、城市和所在省份，参考SQL正确连接了employees、departments和locations表，返回了first_name、last_name、department_name、city、state_province，字段和关联关系与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_02861",
+      "verdict": "accept",
+      "reason": "问题'统计机构数量'明确要求统计机构的总数，参考SQL使用COUNT(*)统计INST表的所有记录，与语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00146",
+      "verdict": "accept",
+      "reason": "问题询问94107邮政编码地区中最常见的3种云覆盖，参考SQL正确筛选zip_code=94107的天气数据，按cloud_cover分组并按出现次数降序排列前3种，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02271",
+      "verdict": "accept",
+      "reason": "问题询问的是按体重上升顺序排列的人的名字，参考SQL正确使用了ORDER BY Weight ASC，字段Name和Weight对应正确，语义一致。"
+    },
+    {
+      "id": "cspider_train_05683",
+      "verdict": "reject",
+      "reason": "问题询问的是'所有宿舍的学生总人数'，即实际居住在宿舍里的学生人数，而参考SQL计算的是宿舍的容量总和，与学生实际人数无关，语义不一致"
+    },
+    {
+      "id": "cspider_train_02903",
+      "verdict": "accept",
+      "reason": "问题询问的是‘哪个机构发表的论文最多’，即按机构统计论文数量并取最多的一个，SQL通过JOIN连接机构与论文记录，按机构名称分组，按论文数量降序排列并取第一条，逻辑与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_03056",
+      "verdict": "accept",
+      "reason": "问题要求按账户类型分组，计算信用评分低于50的客户的平均账户余额，参考SQL正确使用了WHERE过滤信用评分，GROUP BY按acc_type分组，并使用AVG(acc_bal)计算平均余额，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02306",
+      "verdict": "accept",
+      "reason": "问题询问的是所有犯罪者伤害的平均人数，即每个犯罪者造成的受伤人数的平均值，SQL选择perpetrator表中的Injured字段并计算其平均值，语义一致。"
+    },
+    {
+      "id": "cspider_train_06057",
+      "verdict": "accept",
+      "reason": "问题'那里有多少顾客？'询问顾客总数，参考SQL使用COUNT(*)统计Customers表中的记录，语义一致。"
+    },
+    {
+      "id": "cspider_train_06128",
+      "verdict": "accept",
+      "reason": "问题要求查找'最近订购的客户的姓名'，参考SQL通过连接Customers和Customer_Orders表，按order_date降序排列并取第一条记录，正确获取了最近下单客户的姓名，语义一致。"
+    },
+    {
+      "id": "cspider_train_01376",
+      "verdict": "accept",
+      "reason": "问题询问的是'预算最低的部门'，参考SQL通过ORDER BY budget ASC LIMIT 1正确获取了预算最小的部门，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01024",
+      "verdict": "accept",
+      "reason": "问题询问的是'RAM最少'的型号，参考SQL按RAM_MiB升序排列并取第一条，正确返回Model_name和RAM_MiB，语义一致。"
+    },
+    {
+      "id": "cspider_train_03431",
+      "verdict": "accept",
+      "reason": "问题询问在70或90部门工作的员工的名字和姓，参考SQL正确选择了employees表中的first_name和last_name，并用department_id = 70 OR department_id = 90过滤，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03389",
+      "verdict": "accept",
+      "reason": "问题'总共有多少家具部件？'明确询问所有家具的部件总数，SQL使用SUM(Num_of_Component)正确计算了furniture表中所有记录的Num_of_Component字段总和，语义一致。"
+    },
+    {
+      "id": "cspider_train_03734",
+      "verdict": "accept",
+      "reason": "问题'有多少节目？'明确询问节目总数，对应program表中的所有记录，COUNT(*)正确统计总数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_05404",
+      "verdict": "reject",
+      "reason": "问题询问的是'会员人数最多的三大分支机构'，应基于会员注册数据（membership_register_branch）统计各分支机构的会员人数，而参考SQL使用membership_amount（分支的金额）排序，与'会员人数'无关，语义不一致"
+    },
+    {
+      "id": "cspider_train_03339",
+      "verdict": "accept",
+      "reason": "问题要求按字母升序列出俱乐部的不同区域，参考SQL正确使用DISTINCT去重并按Region ASC排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02987",
+      "verdict": "accept",
+      "reason": "问题询问的是‘商店1库存物品的数量’，即统计store_id为1的库存记录数量，参考SQL使用COUNT(*)统计满足store_id=1的inventory记录，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00040",
+      "verdict": "accept",
+      "reason": "问题要求显示主办城市人口超过1000人的比赛主题，参考SQL正确连接了city和farm_competition表，通过city表的Population字段过滤人口大于1000的城市，并查询对应比赛主题Theme，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00492",
+      "verdict": "accept",
+      "reason": "问题'最大的专业是什么？'询问的是专业数量最多的专业，SQL通过GROUP BY Major统计各专业的学生数量，按数量降序排列并取第一条，语义一致。"
+    },
+    {
+      "id": "cspider_train_02902",
+      "verdict": "accept",
+      "reason": "问题要求查找发表论文数量最多的组织机构名称，参考SQL通过连接Inst、Authorship和Papers表，按机构名称分组，按论文数量降序排列并取第一条，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06561",
+      "verdict": "accept",
+      "reason": "问题要求列出按价格排序的不同葡萄酒的名称，参考SQL使用DISTINCT确保名称不重复，并按Price排序，与问题语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04810",
+      "verdict": "accept",
+      "reason": "问题询问的是‘至少25岁的每名飞行员的名字’，参考SQL正确使用了Age >= 25的条件，且选择Name字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05699",
+      "verdict": "accept",
+      "reason": "问题询问的是容量大于300或小于100的宿舍的名称和类型，参考SQL正确选择了dorm表的dorm_name和gender字段，且条件准确匹配了student_capacity > 300 OR student_capacity < 100，语义一致。"
+    },
+    {
+      "id": "cspider_train_05291",
+      "verdict": "reject",
+      "reason": "问题中'收益在100到150之间'应理解为Revenue字段值在100到150之间，但未明确单位，且'公司名称'对应'Name'字段，SQL中使用BETWEEN 100 AND 150可能被解释为数值范围，但实际业务中'收益'通常为大数值，100-150可能不合理，且问题未说明是否包含边界，SQL使用BETWEEN默认包含边界，存在语义不一致风险"
+    },
+    {
+      "id": "cspider_train_05330",
+      "verdict": "accept",
+      "reason": "问题询问所有产品的平均价格，参考SQL使用avg(Price)从products表计算平均价格，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05419",
+      "verdict": "accept",
+      "reason": "问题询问的是‘人数最多的会员等级’，即各等级会员人数最多的等级，SQL通过GROUP BY LEVEL统计各等级人数，按count(*)降序排列并取第一条，逻辑与问题完全一致。"
+    },
+    {
+      "id": "cspider_train_03050",
+      "verdict": "accept",
+      "reason": "问题要求查找信用评分最高的客户，SQL按credit_score降序排列并取第一条，正确获取了名字、账户类型和账户余额，语义一致。"
+    },
+    {
+      "id": "cspider_train_01983",
+      "verdict": "accept",
+      "reason": "问题询问的是‘电话最贵的运营商’，即在所有电话中按价格降序排列，找出价格最高的电话对应的运营商（Carrier）。参考SQL按Price降序排列并取第一条记录，正确获取了最贵电话的Carrier，语义一致。"
+    },
+    {
+      "id": "cspider_train_06217",
+      "verdict": "accept",
+      "reason": "问题要求显示国家名称和每个国家过山车的平均速度，参考SQL正确连接国家和过山车表，按国家名称分组，并计算平均速度，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04496",
+      "verdict": "accept",
+      "reason": "问题要求显示在轮次中具有高于等级3的成员的姓名，参考SQL通过JOIN连接member和round表，筛选rank_in_round > 3的记录，并返回member的name，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03086",
+      "verdict": "accept",
+      "reason": "问题'总共有多少个评估记录？'明确询问评估记录的总数，参考SQL使用COUNT(*)统计Assessment_Notes表的记录数，语义一致。"
+    },
+    {
+      "id": "cspider_train_05058",
+      "verdict": "accept",
+      "reason": "问题询问的是‘库存的平均数量’，即所有库存记录中设备数量的平均值，SQL通过avg(Quantity)正确计算了平均数量，语义一致。"
+    },
+    {
+      "id": "cspider_train_01133",
+      "verdict": "accept",
+      "reason": "问题询问的是‘分数最高的登山者所爬的山的高度’，参考SQL通过JOIN连接climber和mountain表，按Points降序排列并取第一条记录，正确获取了分数最高的登山者对应的山的高度，语义一致。"
+    },
+    {
+      "id": "cspider_train_02958",
+      "verdict": "accept",
+      "reason": "问题询问的是所有付款的总额，参考SQL使用SUM(amount)正确计算了payment表中所有记录的金额总和，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02680",
+      "verdict": "accept",
+      "reason": "问题要求按主持人年龄升序显示聚会位置和聚会主持人的名称，参考SQL通过连接party_host、host和party表，正确获取了位置（Location）和主持人名称（Name），并按Host的Age升序排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06349",
+      "verdict": "accept",
+      "reason": "问题要求显示所有司机的姓名、家乡和年龄，参考SQL准确选择了driver表中的Name、Home_city和Age字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_03057",
+      "verdict": "accept",
+      "reason": "问题询问的是‘信用评分低于50的客户的平均账户余额’，参考SQL正确筛选了credit_score < 50的客户，按acc_type分组并计算avg(acc_bal)，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05276",
+      "verdict": "accept",
+      "reason": "问题要求按收益最高排序列出制造商名称和总部，参考SQL正确选择了名称和总部字段，并按收益降序排列，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_01625",
+      "verdict": "accept",
+      "reason": "问题要求显示订单ID和每个订单的总数量，参考SQL正确使用了Order_Items表的order_id和product_quantity，通过GROUP BY order_id计算每个订单的总数量，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_02393",
+      "verdict": "accept",
+      "reason": "问题'校园的总数是多少？'询问的是校园数量，即Campuses表中的记录总数，参考SQL使用COUNT(*)计算总行数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05679",
+      "verdict": "accept",
+      "reason": "问题'数据库中有多少个宿舍？'询问的是宿舍总数，参考SQL使用COUNT(*)统计Dorm表中的记录数，语义一致。"
+    },
+    {
+      "id": "cspider_train_04976",
+      "verdict": "reject",
+      "reason": "问题中'按招生号升序'的'招生号'应指'enr'字段，但'关于大学的信息'应包含大学的完整信息（如cName、state等），而参考SQL仅按enr排序并返回所有字段，语义上未明确对应'信息'的完整性要求，且'招生号'在中文语境中通常指'招生人数'而非'enr'，存在概念偏差"
+    },
+    {
+      "id": "cspider_train_06213",
+      "verdict": "reject",
+      "reason": "问题询问的是‘有最快的速度过山车的公园’，即速度最快的过山车所属的公园，但SQL中使用了ORDER BY Speed DESC LIMIT 1，而Speed字段是text类型，无法直接进行数值排序，且未对Speed进行有效转换或判断是否为数值，存在语义和类型错误，无法保证正确性。"
+    },
+    {
+      "id": "cspider_train_04013",
+      "verdict": "accept",
+      "reason": "问题询问的是'最常见的船舶类型'，即船舶类型中出现频率最高的类型，参考SQL通过GROUP BY TYPE、COUNT(*) DESC、LIMIT 1准确实现了这一语义，符合语义一致要求。"
+    },
+    {
+      "id": "cspider_train_02352",
+      "verdict": "accept",
+      "reason": "问题询问1996年CSU大学的平均费用，参考SQL正确使用了csu_fees表，通过YEAR=1996过滤，并使用avg(CampusFee)计算平均费用，语义一致。"
+    },
+    {
+      "id": "cspider_train_01884",
+      "verdict": "accept",
+      "reason": "问题'有多少学校？'询问的是学校总数，参考SQL使用COUNT(*)统计school表中的记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_00805",
+      "verdict": "reject",
+      "reason": "问题询问的是'哪一个月有最多的快乐时间'，应理解为'快乐时间活动的总次数最多'，但参考SQL中使用了GROUP BY MONTH和COUNT(*)，而'快乐时间'在数据库中是通过'happy_hour'表的'Month'字段体现的，每个Month记录一个活动，因此'最多快乐时间'应理解为该月的happy_hour记录数最多。然而，SQL中使用了MONTH作为字段名，但表中字段是'Month'（首字母大写），且字段名大小写不匹配，存在语义和语法错误，应为'Month'而非'MONTH'，因此语义不一致。"
+    },
+    {
+      "id": "cspider_train_03472",
+      "verdict": "accept",
+      "reason": "问题询问每个部门的最低工资，参考SQL通过GROUP BY department_id并使用MIN(salary)正确计算每个部门的最低工资，语义一致。"
+    },
+    {
+      "id": "cspider_train_05780",
+      "verdict": "reject",
+      "reason": "问题询问的是'最近投诉的客户的电话号码'，SQL中使用了ORDER BY date_complaint_raised DESC LIMIT 1，但date_complaint_raised是时间类型，且未明确说明是'最近'的投诉，同时'最近'应理解为时间上最晚，但该字段为time类型（非日期），无法准确表示时间顺序，且字段类型错误导致语义不成立"
+    },
+    {
+      "id": "cspider_train_02250",
+      "verdict": "accept",
+      "reason": "问题询问的是‘至少有2名技术人员的团队’，即团队中技术人员数量不少于2的团队，参考SQL通过GROUP BY Team并使用HAVING COUNT(*) >= 2准确实现了这一语义，符合问题要求。"
+    },
+    {
+      "id": "cspider_train_06228",
+      "verdict": "reject",
+      "reason": "问题中提到的'级别'和'等级'在SQL中被分别映射为'Class'和'Rank'，但'级别'和'等级'在中文语义上不明确对应，且'Class'在船（Ship）表中表示船型，而'Rank'表示船长等级，二者语义不一致，存在概念混淆"
+    },
+    {
+      "id": "cspider_train_04250",
+      "verdict": "accept",
+      "reason": "问题'有多少个俱乐部？'直接询问俱乐部的数量，参考SQL使用COUNT(*)统计Club表的记录数，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04902",
+      "verdict": "uncertain",
+      "reason": "无法解析或回答截断，按不通过处理。"
+    },
+    {
+      "id": "cspider_train_02473",
+      "verdict": "accept",
+      "reason": "问题要求按评论者名字、片名、星级顺序排序，返回评论者名字、电影片名、星级和评价日期，参考SQL正确连接了三个表，字段匹配，排序顺序与问题一致，且包含评价日期字段。"
+    },
+    {
+      "id": "cspider_train_03634",
+      "verdict": "accept",
+      "reason": "问题要求列出1998年参加全明星赛的球员的名字和姓氏，参考SQL通过join连接player和all_star表，筛选year=1998的记录，正确获取了player表中的name_first和name_last字段，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04722",
+      "verdict": "accept",
+      "reason": "问题询问的是‘最频繁订购的产品的ID’，参考SQL通过按product_id分组并按计数降序排列，取第一条记录，准确反映了‘订购频率最高’的逻辑，语义一致。"
+    },
+    {
+      "id": "cspider_train_03579",
+      "verdict": "reject",
+      "reason": "问题要求按分辨率排序列出所有歌曲的名称，但SQL中使用了resolution字段，而schema中resolution是number类型，且在song表中，但问题未明确是否要求升序或降序，且未说明是所有歌曲还是特定条件下的歌曲，参考SQL缺少排序方向（ASC/DESC），语义不完整"
+    },
+    {
+      "id": "cspider_train_01858",
+      "verdict": "accept",
+      "reason": "问题要求列出摔跤选手和淘汰赛队伍的名单，SQL通过JOIN连接Elimination和wrestler表，获取Name和Team，符合语义；按Days_held降序排列也符合'按举行日数降序排列'的要求。"
+    },
+    {
+      "id": "cspider_train_00900",
+      "verdict": "accept",
+      "reason": "问题要求查找使用超过4个客户的保险单类型，即每个类型代码对应客户数量大于4，SQL通过GROUP BY policy_type_code并用HAVING COUNT(*) > 4实现，语义一致。"
+    },
+    {
+      "id": "cspider_train_00131",
+      "verdict": "accept",
+      "reason": "问题要求返回曾有7辆可用自行车的车站的唯一名称，参考SQL通过JOIN连接station和status表，筛选bikes_available = 7，使用DISTINCT确保名称唯一，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_04662",
+      "verdict": "accept",
+      "reason": "问题询问的是‘按学分排序的课程名称’，参考SQL正确选择了课程名称CName，并按Credits字段排序，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_05796",
+      "verdict": "accept",
+      "reason": "问题询问的是‘投诉状态’出现次数超过3条的记录，参考SQL通过GROUP BY complaint_status_code并使用HAVING COUNT(*) > 3准确筛选出出现次数超过3的投诉状态，语义完全一致。"
+    },
+    {
+      "id": "cspider_train_06400",
+      "verdict": "accept",
+      "reason": "问题'计算文件数量'明确指代文档数量，而Documents表是存储文档的主表，count(*)准确统计了文档总数，语义一致。"
+    },
+    {
+      "id": "cspider_train_05946",
+      "verdict": "reject",
+      "reason": "问题询问的是‘最常用哪种交通方式’，而SQL查询的是‘How_to_Get_There’字段，该字段描述的是到达景点的交通方式，但‘最常用’应基于实际访问频率或游客行为统计，而当前SQL仅按COUNT(*)分组并取最多，未体现‘常用’的统计依据，且未结合Visits表中的访问行为，属于语义偏差，无法准确回答‘最常用’这一问题。"
+    },
+    {
+      "id": "cspider_train_04560",
+      "verdict": "accept",
+      "reason": "问题询问的是最高建筑物的故事数，SQL通过按高度降序排列并取第一条记录来获取最高建筑物的Stories字段，语义一致。"
+    },
+    {
+      "id": "cspider_train_00076",
+      "verdict": "reject",
+      "reason": "问题询问的是'最近访问课程的候选人'，'访问课程'对应的是Student_Course_Attendance表中的date_of_attendance，而非Candidate_Assessments表的assessment_date，参考SQL错误地将'访问课程'映射为'评估日期'，语义不一致"
+    },
+    {
+      "id": "cspider_train_01928",
+      "verdict": "accept",
+      "reason": "问题询问的是在至少20层楼的建筑中，有多少机构与蛋白质相关联，参考SQL通过连接institution、protein和building表，筛选floors >= 20的建筑，统计关联的机构数量，语义一致。"
+    }
+  ]
+}

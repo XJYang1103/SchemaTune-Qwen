@@ -1,5 +1,7 @@
 # SchemaTune-Qwen
 
+> **定向偏好构建完成**：新增595对明确标源的程序语义负例；混合集699对/574题/136库，原自然集104对保持原样。通过执行、辅助审核、分层抽审和框架格式检查，尚未训练。详见[结果](experiments/cspider/targeted_preferences/results.md)。
+
 > **偏好数据第一轮扩充完成**：从2000道原始训练题生成4000条响应，经筛选与审核新增60对；合并种子为104对/88题/57库，新版本训练80对、留出24对。未达到千对目标，未启动正式训练。见[结果](experiments/cspider/preference_expansion/results.md)。
 
 > **DPO/追加SFT八步小实验完成**：统一batch2/累积8，修复FP16初始缩放后均无跳步；峰值显存13.27/30.82GiB。7道内部困难留出题三模型均可执行7/7、EX1/7，仅验证流程，未证明泛化提升。详见 [小实验结果](experiments/cspider/preference_pilot/results.md)。

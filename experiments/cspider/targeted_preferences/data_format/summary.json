@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "actual_framework_processors_used": true,
+  "groups": {
+    "train": {
+      "pairs": 547,
+      "max_sequence_tokens": 2973,
+      "combined_chosen_rejected_tokens": 452565,
+      "response_tokens": 27571,
+      "truncated_pairs": 0,
+      "prompt_labels_masked": true,
+      "same_chosen_sft_rows_and_repetitions": true
+    },
+    "validation": {
+      "pairs": 152,
+      "max_sequence_tokens": 1181,
+      "combined_chosen_rejected_tokens": 149784,
+      "response_tokens": 7872,
+      "truncated_pairs": 0,
+      "prompt_labels_masked": true,
+      "same_chosen_sft_rows_and_repetitions": true
+    }
+  },
+  "preference_split_database_overlap": false,
+  "uses_gpu": false
+}

@@ -1,0 +1,37 @@
+{
+  "purpose": "仅辅助审核，不是重新随机采样SQL候选",
+  "jobs": [
+    {
+      "sample_count": 306,
+      "generation_seconds": 360.389,
+      "peak_gpu_memory_gib": 31.036,
+      "batch_size_changes": [
+        {
+          "after_samples": 32,
+          "from": 32,
+          "to": 16,
+          "reason": "oom"
+        },
+        {
+          "after_samples": 160,
+          "from": 16,
+          "to": 8,
+          "reason": "oom"
+        }
+      ]
+    },
+    {
+      "sample_count": 306,
+      "generation_seconds": 324.119,
+      "peak_gpu_memory_gib": 31.036,
+      "batch_size_changes": [
+        {
+          "after_samples": 0,
+          "from": 32,
+          "to": 16,
+          "reason": "oom"
+        }
+      ]
+    }
+  ]
+}

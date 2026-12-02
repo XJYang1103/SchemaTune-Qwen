@@ -1,0 +1,3 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_mixed_preferences.py\", line 115, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_mixed_preferences.py\", line 72, in main\n    if code:raise RuntimeError(\"双卡DPO运行异常，详见training_dual_gpu.log\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: 双卡DPO运行异常，详见training_dual_gpu.log\n"
+}

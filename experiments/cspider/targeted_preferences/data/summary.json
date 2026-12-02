@@ -1,0 +1,26 @@
+{
+  "status": "drafts_prepared_pending_reference_review",
+  "supported_questions_before_mutation": 1240,
+  "draft_questions": 600,
+  "draft_pairs": 732,
+  "databases": 134,
+  "rule_counts": {
+    "reversed_order": 246,
+    "wrong_existing_projection": 165,
+    "wrong_existing_join_key": 73,
+    "wrong_count_scope": 77,
+    "wrong_aggregate": 81,
+    "reversed_comparison": 90
+  },
+  "construction_counts": {
+    "unsupported_execution": 75,
+    "retain": 732,
+    "same_result": 146
+  },
+  "source_pool": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/expanded/reference.jsonl",
+  "source_pool_sha256": "2b7b26eda6b93dd71ae0ab1f14710ad0de41b98aeba3069d6e40d256eb33b4b9",
+  "natural_dataset_sha256": "d7dec5075d208fa0d8777fd4676ebde0c527f738ca75a4ac3b0d77738b59453b",
+  "test_used": false,
+  "training_started": false,
+  "label_origin": "程序构造语义负例，不是模型自然失败；所有保留负例均能在当前SQLite上执行且结果不同，参考语义仍需审核。"
+}

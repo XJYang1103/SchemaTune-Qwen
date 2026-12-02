@@ -1,0 +1,26 @@
+{
+  "status": "controlled_silver_ready_for_experiments",
+  "pairs": 595,
+  "unique_questions": 486,
+  "databases": 132,
+  "splits": {
+    "train": 467,
+    "validation": 128
+  },
+  "rules": {
+    "reversed_order": 190,
+    "wrong_existing_projection": 140,
+    "wrong_count_scope": 71,
+    "wrong_existing_join_key": 56,
+    "wrong_aggregate": 66,
+    "reversed_comparison": 72
+  },
+  "negative_origin": "program_constructed_semantic_error",
+  "test_used": false,
+  "training_started": false,
+  "quality_limit": "可执行且结果不同仅证明当前数据库区分，问题/正例依赖自动与助手审阅的银标，不能当成独立人工金标。",
+  "surface_sample_count": 60,
+  "retained_sample_count": 56,
+  "excluded_sample_count": 4,
+  "independent_human_certification": false
+}

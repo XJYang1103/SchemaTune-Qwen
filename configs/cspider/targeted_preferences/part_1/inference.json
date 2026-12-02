@@ -1,0 +1,14 @@
+{
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/controlled_semantic_v1/reference_review/part_1/reference.jsonl",
+  "gpu_index": 0,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 192,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "adapter_path": null,
+  "run_kind": "controlled_preference_reference_review",
+  "batch_size": 32
+}

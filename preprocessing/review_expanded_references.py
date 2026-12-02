@@ -27,9 +27,11 @@ def prepare():
     save(ROOT/"configs/cspider/preference_expansion/reference_review/inference.json",cfg)
     return {"production_questions":len(pair_ids),"calibration_questions":len(CALIBRATION),"total":len(request),"role":"原始Qwen辅助审核，非独立人工认证，与SFT有共同预训练来源。"}
 
-def parse():
-    result=DATA/"evaluations/cspider/preference_expansion/reference_review"
-    meta=read(result/"run_config.json");assert meta["completed"] and meta["input_sha256"]==hashlib.sha256(PROMPTS.read_bytes()).hexdigest()
+def parse(result=None,prompts=None,report=None,update_original=True):
+    result=Path(result) if result is not None else DATA/"evaluations/cspider/preference_expansion/reference_review"
+    prompts=Path(prompts) if prompts is not None else PROMPTS
+    report=Path(report) if report is not None else REPORT/"reference_review/summary.json"
+    meta=read(result/"run_config.json");assert meta["completed"] and meta["input_sha256"]==hashlib.sha256(prompts.read_bytes()).hexdigest()
     decisions=[];expected={"calibration_"+k:v for k,v in CALIBRATION.items()};cal=[];approved=[]
     for r in rows(result/"predictions.jsonl"):
         try:
@@ -42,9 +44,9 @@ def parse():
             cal.append(item)
         elif decision=="accept":approved.append(r["id"])
     gate=len(cal)==len(expected) and all(r["meets_gate"] for r in cal)
-    save(REPORT/"reference_review/summary.json",{"status":"calibration_passed" if gate else "calibration_failed_no_auto_approval","calibration":cal,"production_accepted":len(approved),"production_total":len(decisions)-len(cal),"quality_limit":"原始Qwen辅助审核并非独立人工认证；六题校准只是最低功能检查，不能估计整体准确率。","decisions":decisions})
-    if gate:
+    save(report,{"status":"calibration_passed" if gate else "calibration_failed_no_auto_approval","calibration":cal,"production_accepted":len(approved),"production_total":len(decisions)-len(cal),"quality_limit":"原始Qwen辅助审核并非独立人工认证；六题校准只是最低功能检查，不能估计整体准确率。","decisions":decisions})
+    if gate and update_original:
         p=ROOT/"preprocessing/expanded_preference_reviews.json";v=read(p);v.update(require_reference_review=True,critic_approved_prompts=approved,critic_report=str(REPORT/"reference_review/summary.json"));save(p,v)
-    return {"calibration_passed":gate,"production_accepted":len(approved)}
+    return {"calibration_passed":gate,"production_accepted":len(approved),"approved_ids":approved if gate else []}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("stage",choices=["prepare","parse"]);a=p.parse_args();print(json.dumps(prepare() if a.stage=="prepare" else parse(),ensure_ascii=False))

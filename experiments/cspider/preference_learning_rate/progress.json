@@ -1,0 +1,6 @@
+{
+  "phase": "compare_dpo",
+  "status": "completed",
+  "returncode": 0,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/preference_learning_rate/logs/compare_dpo.log"
+}

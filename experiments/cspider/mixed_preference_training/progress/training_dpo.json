@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "returncode": 1,
+  "gpu": 1,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/mixed_preference_training/dpo/logs/training_batch1.log"
+}

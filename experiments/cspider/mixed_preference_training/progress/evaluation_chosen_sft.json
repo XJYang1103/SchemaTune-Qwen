@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "gpu": null,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/mixed_preference_training/chosen_sft/logs/evaluation.log"
+}

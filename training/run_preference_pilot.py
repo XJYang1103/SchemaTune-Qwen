@@ -40,7 +40,7 @@ def child(config):
                 if any(k in logs and not math.isfinite(float(logs[k])) for k in ["loss","grad_norm"]):raise RuntimeError("Loss或梯度范数出现非有限值")
     run_exp(args=cfg,callbacks=[MemoryCallback()])
     if any(u["optimizer_step_skipped"] for u in updates):raise RuntimeError("FP16跳过了优化器更新，需要复核")
-    save(Path(cfg["output_dir"]).parent/"training_profile.json",{"elapsed_seconds":round(time.perf_counter()-started,2),"peak_allocated_gib":round(torch.cuda.max_memory_allocated()/1024**3,3),"peak_reserved_gib":round(torch.cuda.max_memory_reserved()/1024**3,3),"logs":metrics,"fp16_initial_scale":8192,"optimizer_updates":updates,"micro_batch":cfg["per_device_train_batch_size"],"gradient_accumulation":cfg["gradient_accumulation_steps"],"max_steps":8})
+    save(Path(cfg["output_dir"]).parent/"training_profile.json",{"elapsed_seconds":round(time.perf_counter()-started,2),"peak_allocated_gib":round(torch.cuda.max_memory_allocated()/1024**3,3),"peak_reserved_gib":round(torch.cuda.max_memory_reserved()/1024**3,3),"logs":metrics,"fp16_initial_scale":8192,"optimizer_updates":updates,"micro_batch":cfg["per_device_train_batch_size"],"gradient_accumulation":cfg["gradient_accumulation_steps"],"max_steps":cfg.get("max_steps",-1)})
 
 def command(args,log,gpu,phase):
     env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES=str(gpu),TOKENIZERS_PARALLELISM="false",PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",HF_DATASETS_CACHE=str(DATA/"cache/preference_pilot"/phase))
