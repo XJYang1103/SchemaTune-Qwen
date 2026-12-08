@@ -1,0 +1,17 @@
+{
+  "data_manifest": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/signal_selection/manifest.json",
+  "data_manifest_sha256": "2d2300ca65bef90e1f519fd08f8cf6b3c66d457d73a55d4869b3159e606b771b",
+  "model": "/data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model",
+  "reference": "same merged-SFT, newLoRA disabled",
+  "reward": "tiered_1_0.1_0",
+  "axis": "uniform_vs_75_percent_initially_informative_question_replay",
+  "max_steps_per_arm": 128,
+  "nominal_response_budget_per_arm": 2048,
+  "hypothesis": "提高组内奖励差异及有效梯度更新比例；泛化效果需完整验证",
+  "evaluation": "1034题验证+预先定义703题子集，固定greedy，batch32+OOM回退",
+  "stop_rule": "先做这两组；信号问题解决后以验证效果决定是否继续，不无限用测试调参。",
+  "learning_rate": 1e-06,
+  "beta": 0.02,
+  "source_sha256": "7d63deb71901014d6abd5b51979c7ebc32a07a8f987c2b2138792f7c77cd5de1",
+  "training_source_sha256": "a6159fef5ae5780716c57348d30ca71384a2d982af4a0f4b9d869e34c34a43cd"
+}

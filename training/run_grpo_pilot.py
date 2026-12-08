@@ -1,0 +1,178 @@
+"""合并SFT、核验身份，并在双卡各运行一个8步GRPO奖励方案。"""
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import traceback
+import yaml
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from training.run_parameter_experiments import save
+REPORT = ROOT / 'experiments/cspider/grpo_pilot'
+OUT = Path('/data/SchemaTune-Qwen/outputs/cspider/grpo_pilot')
+
+def read(p): return json.loads(p.read_text())
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def cfg(mode): return yaml.safe_load((ROOT / f'configs/cspider/grpo/pilot/{mode}/train.yaml').read_text())
+
+def merge():
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from peft import PeftModel
+    c = cfg('binary'); m = c['model']; target = Path(m['merged_base_path'])
+    if (REPORT/'merge/summary.json').exists():
+        s=read(REPORT/'merge/summary.json'); assert s['status']=='passed' and (target/'config.json').exists(); return
+    assert not target.exists(), '未完成合并目录需要先检查，不覆盖'
+    protocol=read(ROOT/'configs/cspider/grpo/reward_design/protocol.json')
+    for n,h in protocol['starting_sft_adapter_sha256'].items(): assert sha(Path(m['starting_sft_adapter'])/n)==h
+    tokenizer=AutoTokenizer.from_pretrained(m['original_model_path'],local_files_only=True)
+    model=AutoModelForCausalLM.from_pretrained(m['original_model_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
+    model=PeftModel.from_pretrained(model,m['starting_sft_adapter'],autocast_adapter_dtype=False).eval()
+    sample=read(Path(c['data']['train_file']).parent.parent/'manifest.json')
+    rows=[json.loads(l) for l in Path(c['data']['train_file']).read_text().splitlines()][:3]
+    inputs=[tokenizer.apply_chat_template(r['prompt'],tokenize=True,add_generation_prompt=True,return_tensors='pt').to('cuda') for r in rows]
+    with torch.no_grad(): before=[model(input_ids=x,use_cache=False,logits_to_keep=1).logits.float().log_softmax(-1).cpu() for x in inputs]
+    model=model.merge_and_unload().eval(); model.generation_config.eos_token_id=tokenizer.eos_token_id; model.generation_config.pad_token_id=tokenizer.pad_token_id
+    with torch.no_grad(): after=[model(input_ids=x,use_cache=False,logits_to_keep=1).logits.float().log_softmax(-1).cpu() for x in inputs]
+    differences=[float((a-b).abs().mean()) for a,b in zip(before,after)]
+    assert max(differences)<0.1, differences
+    target.mkdir(parents=True);model.save_pretrained(target);tokenizer.save_pretrained(target)
+    save(REPORT/'merge/summary.json',{'status':'passed','merged_base':str(target),'source_adapter':m['starting_sft_adapter'],'source_adapter_sha256':protocol['starting_sft_adapter_sha256'],'probe_mean_abs_last_token_logp_difference':differences,'note':'合并FP16存在舍入差异，正式效果评价需重建merged-SFT基线。','files_sha256':{p.name:sha(p) for p in target.iterdir() if p.is_file()}})
+    print('SFT合并和身份探针完成。',flush=True)
+
+def train(mode, config_path=None):
+    import torch
+    from accelerate import Accelerator
+    from accelerate.utils import GradScalerKwargs
+    original=Accelerator.__init__
+    def init(self,*a,**kw):
+        kw['kwargs_handlers']=[*kw.get('kwargs_handlers',[]),GradScalerKwargs(init_scale=8192.0)];original(self,*a,**kw)
+    Accelerator.__init__=init
+    from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback, set_seed
+    from peft import LoraConfig, get_peft_model, PeftModel
+    from datasets import Dataset
+    from trl import GRPOConfig, GRPOTrainer
+    from rewards.sql_execution_reward import make_sql_execution_reward
+    c=yaml.safe_load(Path(config_path).read_text()) if config_path else cfg(mode)
+    started=time.perf_counter(); target=Path(c['training_args']['output_dir']).parent; target.mkdir(parents=True,exist_ok=True)
+    max_steps=c['training_args']['max_steps']
+    assert not (target/'adapter/adapter_model.safetensors').exists(),'正式权重已存在，拒绝重复训练'
+    source=Path(c['data']['train_file']);manifest=read(Path(c['data']['manifest_file']))
+    assert sha(source)==manifest['files_sha256'][c['data'].get('manifest_key','pilot/prompts.jsonl')]
+    rows=[json.loads(l) for l in source.read_text().splitlines()];set_seed(c['training_args']['seed'])
+    tokenizer=AutoTokenizer.from_pretrained(c['model']['merged_base_path'],local_files_only=True);tokenizer.padding_side='left'
+    assert tokenizer.eos_token_id==c['reward']['eos_token_id']==151645
+    lengths=[len(tokenizer.apply_chat_template(r['prompt'],tokenize=True,add_generation_prompt=True)) for r in rows];assert max(lengths)<=c['data']['prompt_length_limit']
+    model=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
+    model.generation_config.eos_token_id=151645;model.generation_config.pad_token_id=tokenizer.pad_token_id
+    model=get_peft_model(model,LoraConfig(**c['model']['new_lora']))
+    # 生成上下文可能重新启用checkpoint并丢失原kwargs，显式保留非reentrant设置。
+    original_checkpoint_enable=model.gradient_checkpointing_enable
+    def checkpoint_enable(gradient_checkpointing_kwargs=None):
+        return original_checkpoint_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
+    model.gradient_checkpointing_enable=checkpoint_enable
+    model.enable_input_require_grads()
+    assert all(p.dtype==torch.float32 for p in model.parameters() if p.requires_grad)
+    assert all(torch.count_nonzero(p).item()==0 for n,p in model.named_parameters() if 'lora_B' in n)
+    probe=tokenizer.apply_chat_template(rows[0]['prompt'],tokenize=True,add_generation_prompt=True,return_tensors='pt').to('cuda')
+    model.eval()
+    with torch.no_grad(): policy=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
+    with torch.no_grad(),model.disable_adapter(): ref=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
+    delta=float((policy-ref).abs().max());assert delta<0.002,delta
+    save(target/'identity.json',{'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':'关闭新LoRA后的merged-SFT','merged_base':c['model']['merged_base_path']})
+    del policy,ref,probe
+    reward=make_sql_execution_reward(mode,151645,4)
+    def traced_reward(*args,**kwargs):
+        values=reward(*args,**kwargs)
+        with (target/'reward_trace.jsonl').open('a') as f:
+            for record,completion in zip(reward.last_batch_details,kwargs['completions']):
+                f.write(json.dumps(record|{'completion':completion},ensure_ascii=False)+'\n')
+        return values
+    traced_reward.__name__=reward.__name__
+    logs=[];updates=[];holder={}
+    class Monitor(TrainerCallback):
+        def on_log(self,args,state,control,logs=None,**kw):
+            if logs:
+                row={'step':state.global_step,**logs}
+                if any(k in row and not math.isfinite(float(row[k])) for k in ['loss','grad_norm']):raise RuntimeError('Loss或梯度非有限')
+                records.append(row);save(target/'progress.json',{'step':state.global_step,'max_steps':max_steps,'last_log':row})
+        def on_step_end(self,args,state,control,**kw):
+            a=holder['trainer'].accelerator;item={'step':state.global_step,'optimizer_step_skipped':bool(a.optimizer_step_was_skipped),'loss_scale':a.scaler.get_scale()};updates.append(item)
+            if item['optimizer_step_skipped']:raise RuntimeError('FP16跳过更新，停止检查')
+    records=[]
+    trainer=GRPOTrainer(model=model,args=GRPOConfig(**c['training_args']),train_dataset=Dataset.from_list(rows),processing_class=tokenizer,reward_funcs=traced_reward,callbacks=[Monitor()]);holder['trainer']=trainer
+    assert trainer.ref_model is None and trainer.beta==0.02 and trainer.accelerator.num_processes==1
+    trainer.train();trainer.save_model(c['training_args']['output_dir']);trainer.save_state()
+    assert trainer.state.global_step==max_steps and len(updates)==max_steps
+    # 从实际保存路径重新加载一次Adapter，检查没有丢失SFT底座。
+    del trainer,holder,model
+    import gc
+    gc.collect();torch.cuda.empty_cache()
+    base=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
+    loaded=PeftModel.from_pretrained(base,c['training_args']['output_dir'],autocast_adapter_dtype=False).eval()
+    prompt=tokenizer.apply_chat_template(rows[0]['prompt'],tokenize=True,add_generation_prompt=True,return_tensors='pt').to('cuda')
+    with torch.no_grad(): output=loaded.generate(input_ids=prompt,max_new_tokens=128,do_sample=False,eos_token_id=151645,pad_token_id=tokenizer.pad_token_id)
+    text=tokenizer.decode(output[0,prompt.shape[1]:],skip_special_tokens=True)
+    save(target/'reload_check.json',{'status':'passed','sample_id':rows[0]['id'],'prediction':text,'scope':'仅保存重载与生成检查，非完整EX评价'})
+    save(target/'training_profile.json',{'status':'completed','global_step':max_steps,'elapsed_seconds':round(time.perf_counter()-started,2),'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,'optimizer_updates':updates,'reward_mode':mode,'gpu_generation_group_size':4,'training_micro_batch':1,'gradient_accumulation':16,'identity_checked':True,'reload_checked':True})
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    plots=(Path(c['report_dir']) if config_path else REPORT/mode/'curves');plots.mkdir(parents=True,exist_ok=True)
+    if config_path:
+        # 正式实验合并为一张常用图，不给每个指标单独生成报告文件。
+        fig,axes=plt.subplots(2,3,figsize=(12,7))
+        for ax,metric in zip(axes.flat,['loss','grad_norm','reward','kl','frac_reward_zero_std','completions/clipped_ratio']):
+            points=[(r['step'],r[metric]) for r in records if metric in r]
+            if points:ax.plot(*zip(*points))
+            ax.set(xlabel='Optimizer step',ylabel=metric);ax.grid(alpha=.3)
+        fig.tight_layout();fig.savefig(plots/'training_curves.png');plt.close(fig)
+        print(str(max_steps)+'步训练和重载完成：'+mode,flush=True)
+        return
+    for metric,name in [('loss','loss'),('grad_norm','gradient_norm'),('reward','reward'),('kl','kl'),('frac_reward_zero_std','zero_variance_groups')]:
+        points=[(r['step'],r[metric]) for r in records if metric in r]
+        if not points:continue
+        fig,ax=plt.subplots();ax.plot(*zip(*points),marker='o');ax.set(xlabel='Optimizer step',ylabel=metric,title=mode+' / '+metric);ax.grid(alpha=.3);fig.tight_layout();fig.savefig(plots/(name+'.png'));plt.close(fig)
+    print('8步训练和重载完成：'+mode,flush=True)
+
+def run_child(args,gpu,log):
+    env=os.environ|{'CUDA_VISIBLE_DEVICES':str(gpu),'TOKENIZERS_PARALLELISM':'false','PYTORCH_CUDA_ALLOC_CONF':'expandable_segments:True'}
+    log.parent.mkdir(parents=True,exist_ok=True)
+    with log.open('w') as f:
+        p=subprocess.Popen([sys.executable,'-u',str(Path(__file__)),*args],cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT)
+        save(REPORT/('progress_'+args[-1]+'.json'),{'pid':p.pid,'gpu':gpu,'log':str(log)})
+        code=p.wait()
+    if code:raise RuntimeError('子任务失败，详见'+str(log))
+
+def main():
+    import fcntl,concurrent.futures
+    OUT.mkdir(parents=True,exist_ok=True);lock=(OUT/'runner.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if (REPORT/'summary.json').exists():
+        old=read(REPORT/'summary.json');assert '--resume' in sys.argv and old['status']=='failed','已有任务，先核对而非重复启动'
+        save(REPORT/'previous_failure.json',old)
+        for mode in ['binary','tiered']:
+            for name in ['training.log','reward_trace.jsonl']:
+                path=OUT/mode/name
+                if path.exists():path.rename(path.with_name('failed_checkpoint_'+name))
+    state={'status':'merging','pid':os.getpid(),'max_steps':8,'modes':['binary','tiered'],'estimated_minutes':[20,40],'scope':'流程试跑，不证明泛化提升'};save(REPORT/'summary.json',state)
+    run_child(['--merge'],0,OUT/'logs/merge.log')
+    state['status']='training';save(REPORT/'summary.json',state)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        futures=[pool.submit(run_child,['--train',mode],gpu,OUT/mode/'training.log') for gpu,mode in enumerate(['binary','tiered'])]
+        for f in futures:f.result()
+    state['profiles']={mode:read(OUT/mode/'training_profile.json') for mode in ['binary','tiered']};state['status']='completed';save(REPORT/'summary.json',state)
+if __name__=='__main__':
+    try:
+        if '--merge' in sys.argv:merge()
+        elif '--config' in sys.argv:
+            path=Path(sys.argv[sys.argv.index('--config')+1]);train(yaml.safe_load(path.read_text())['reward']['mode'],path)
+        elif '--train' in sys.argv:train(sys.argv[-1])
+        else:main()
+    except Exception:
+        if len(sys.argv)==1 and (REPORT/'summary.json').exists():
+            s=read(REPORT/'summary.json');s.update(status='failed',error=traceback.format_exc());save(REPORT/'summary.json',s)
+        raise

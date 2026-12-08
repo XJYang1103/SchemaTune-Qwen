@@ -1,0 +1,127 @@
+{
+  "stage": "reward_and_architecture_design_cpu_validated",
+  "starting_sft_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+  "starting_sft_adapter_sha256": {
+    "adapter_model.safetensors": "9472612cf92370cbb881c97f14749d1c5bf3813a3c4d99c8a6cd1284d7248805",
+    "adapter_config.json": "b0694e7a181f2b9a980c5edf870f815387d863b54a6ec3f9e4af79aef6da4062"
+  },
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "merged_base_path": "/data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model",
+  "initialization": "原Qwen+只读SFT Adapter合并并重载为冻结底座，再加全新零增量LoRA。GPU身份验证前不视为完成。",
+  "reference_policy": "beta0.02，两奖励组固定；关闭新LoRA必须回到merged-SFT，不能回原始Qwen。在线新SQL需实时计算参考logp，不能复用DPO静态缓存。",
+  "baseline_policy": "合并FP16可能有数值差异；重新生成merged-SFT验证基线，并用相同merged基座比较新GRPO Adapter。旧SFT结果仅历史参考。",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "trl": "0.23.1",
+    "accelerate": "1.10.1",
+    "sqlglot": "30.35.0"
+  },
+  "data_manifest": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/manifest.json",
+  "data_manifest_sha256": "e597d9a373caae2355dc65aea58b30442f8a025184e684ce4a5a0b4a2e2076f3",
+  "experiment_axis": "仅binary/tiered奖励不同，数据、预算、模型、KL、学习率、采样参数和随机种子一致",
+  "rewards": {
+    "binary": {
+      "execution_correct": 1,
+      "executable_incorrect": 0,
+      "invalid_or_failed": 0,
+      "truncated": 0
+    },
+    "tiered": {
+      "execution_correct": 1,
+      "executable_incorrect": 0.1,
+      "invalid_or_failed": 0,
+      "truncated": 0
+    }
+  },
+  "reward_entry": "rewards.sql_execution_reward.make_sql_execution_reward",
+  "eos_token_id": 151645,
+  "pad_token_id": 151643,
+  "eos_contract": "统一模型生成设置、TRL mask、reward factory的单个EOS；completion_ids包含首EOS，不含后续padding。没有EOS判截断，0分且mask_loss；仍参与组均值，不声称完全删除该样本。",
+  "sql_timeout": "10秒协作式进度/读取检查，不保证阻塞I/O硬墙钟；实际阻塞后再定向做隔离",
+  "admission": "参考失败/空行/全NULL/未准入均报错阻断更新，预测失败才得0；候选未全量人工审阅",
+  "limits": [
+    "三档预测空行但完整执行成功仍给0.1，需记录empty_prediction_rate。",
+    "同组全0或全0.1仍缺少相对奖励信号。",
+    "SELECT 0偶合已复现并隔离具体题，但不是根治单库奖励碰撞。",
+    "loss_type=grpo按序列归一有长度偏置，显式固定避免无意沿用TRL默认dapo及改变累积归一尺度。"
+  ],
+  "monitoring": {
+    "per_update": [
+      "loss",
+      "grad_norm_before_clipping",
+      "optimizer_step_skipped",
+      "loss_scale",
+      "learning_rate"
+    ],
+    "per_generation": [
+      "reward_mean",
+      "execution_match_rate",
+      "executable_rate",
+      "empty_prediction_rate",
+      "frac_reward_zero_std",
+      "kl",
+      "completion_length",
+      "truncation_rate"
+    ],
+    "generation_trace": [
+      "id",
+      "db_id",
+      "reward_scheme",
+      "group_rewards",
+      "advantages",
+      "completion_sql",
+      "reference_sql_for_audit_only"
+    ],
+    "figures_after_real_training": [
+      "loss.png",
+      "gradient_norm.png",
+      "reward_and_execution.png",
+      "kl_and_truncation.png"
+    ],
+    "plot_policy": "从真实日志生成曲线，附原始点；没有训练日志就不画Loss，不拿示意曲线充实验。"
+  },
+  "evaluation": {
+    "development": "固定1034题项目验证，另报703题来源一致子集",
+    "internal_holdout": "原训练来源数据库内部隔离，仅用于诊断；这些库此前参加SFT",
+    "test_policy": "2147题已用于v0最终评价，GRPO不得用其答案构造数据或调参；将来复用必须注明既有测试扩展比较"
+  },
+  "formal_training_enabled": false,
+  "gpu_smoke_test_passed": false,
+  "status_notes": "已实现奖励接口和CPU检查；合并模型、GPU训练入口、真实采样/梯度/保存重载尚待下一步。",
+  "research_sources": {
+    "arctic_text2sql_r1": "https://arxiv.org/html/2505.20315v1",
+    "reasoning_sql": "https://arxiv.org/html/2503.23157v1",
+    "test_suite": "https://github.com/taoyds/test-suite-sql-eval"
+  },
+  "v0_protocol_sha256": "41718d4c4a69efc00a2deb03892243ac0f37e5b07f2958e6aea12c92d86426c4",
+  "reward_code_sha256": "e7cc5d6e3b128be7219fa816c347e77cad1a4b819608eed99cfe8b78bb3edabd",
+  "configs": [
+    {
+      "mode": "binary",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/binary/train.yaml",
+      "config_sha256": "3b397568bfb968d4b9da006153f534f9ab8f7c4369c49d229d6a1504b1654e13",
+      "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+      "generation_batch_size": 4,
+      "steps_per_generation": 4,
+      "global_responses_per_update_nominal": 16,
+      "unique_questions_per_update_nominal": 4,
+      "loss_type": "grpo"
+    },
+    {
+      "mode": "tiered",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/tiered/train.yaml",
+      "config_sha256": "cec966c1ad53f3efa50ade35680c2facff106c613d386ff75f9f7e9fe9f99440",
+      "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+      "generation_batch_size": 4,
+      "steps_per_generation": 4,
+      "global_responses_per_update_nominal": 16,
+      "unique_questions_per_update_nominal": 4,
+      "loss_type": "grpo"
+    }
+  ],
+  "parallel_execution": "未来两GPU各一独立单进程实验，每进程只可见一张GPU；本回调不支持组跨rank切分，禁止直接DDP启动。",
+  "planned_pilot_max_steps": 8,
+  "planned_pilot_scope": "每组8更新、名义每更新16回答/4道题；约32道题次，不宣称覆盖全部64题。"
+}

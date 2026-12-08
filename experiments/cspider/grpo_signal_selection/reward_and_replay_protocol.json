@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "pid": 202260,
+  "started_unix": 1796718936.4038105,
+  "axis": "两项分别对照已完成的tiered/75%/1e-5/128步：binary只改奖励；35%组只改回放频率。",
+  "hypothesis": "高学习率原组修复18题但退步18题，EX持平、可执行率提高；分别检验小额可执行奖励和窄题过度回放。均为待验证假设。",
+  "data_manifest_sha256": "26dfb4bddac22bf1e5290462aef512456a5c12c54a38ff8c260027b21ff659d6",
+  "baseline": "sft_baseline",
+  "previous_focused_model": "focused",
+  "configs": {
+    "binary_reward": "b624b59dfe654b57f261756d66104879bd627e081bc641a4927e27dfe3cafece",
+    "focused_35_percent": "071f5c8edca0cabb530d843d3fe560bedd7986decfacb9263d3ba5b38bddc9d1"
+  },
+  "validation_reused_for_development": true,
+  "test_not_used": true,
+  "source_sha256": "f460d346436017e0fb1de5e01fd7b34abf5ead74cfb38f5abe3ea4a842e73b6a",
+  "comparison_model": "learning_rate_1e_minus5",
+  "elapsed_seconds": 2304.39
+}

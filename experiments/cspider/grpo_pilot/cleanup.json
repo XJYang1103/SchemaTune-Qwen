@@ -1,0 +1,7 @@
+{
+  "removed": [
+    "/data/SchemaTune-Qwen/outputs/cspider/grpo_pilot/binary/failed_checkpoint_reward_trace.jsonl",
+    "/data/SchemaTune-Qwen/outputs/cspider/grpo_pilot/tiered/failed_checkpoint_reward_trace.jsonl"
+  ],
+  "preserved": "合并底座、最终Adapter、必要失败日志、正式reward trace、曲线与身份/重载证据；无无用中间检查点。"
+}

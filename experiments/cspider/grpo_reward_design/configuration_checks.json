@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "binary",
+    "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/binary/train.yaml",
+    "config_sha256": "3b397568bfb968d4b9da006153f534f9ab8f7c4369c49d229d6a1504b1654e13",
+    "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+    "generation_batch_size": 4,
+    "steps_per_generation": 4,
+    "global_responses_per_update_nominal": 16,
+    "unique_questions_per_update_nominal": 4,
+    "loss_type": "grpo"
+  },
+  {
+    "mode": "tiered",
+    "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/tiered/train.yaml",
+    "config_sha256": "cec966c1ad53f3efa50ade35680c2facff106c613d386ff75f9f7e9fe9f99440",
+    "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+    "generation_batch_size": 4,
+    "steps_per_generation": 4,
+    "global_responses_per_update_nominal": 16,
+    "unique_questions_per_update_nominal": 4,
+    "loss_type": "grpo"
+  }
+]

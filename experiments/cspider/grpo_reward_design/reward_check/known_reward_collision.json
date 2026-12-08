@@ -1,0 +1,20 @@
+{
+  "id": "cspider_train_08503",
+  "db_id": "imdb",
+  "question": "2013年制作了多少部电影？",
+  "reference_sql": "SELECT COUNT ( DISTINCT title  ) FROM movie WHERE release_year  =  2013;",
+  "demonstration_sql": "SELECT 0",
+  "binary_reward": 1,
+  "tiered_reward": 1,
+  "result": {
+    "category": "execution_correct",
+    "reason": "execution_match",
+    "execution_match": true,
+    "prediction_status": "ok",
+    "prediction_error": null,
+    "reference_rows": 1,
+    "prediction_rows": 1,
+    "removed_code_fence": false
+  },
+  "scope": "人工构造的错误答案在当前库碰巧匹配，不是真实模型输出；已从新训练视图隔离。"
+}

@@ -1,0 +1,14 @@
+{
+  "model_path": "/data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+  "gpu_index": 1,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "batch_size": 32,
+  "run_kind": "grpo_signal_selection",
+  "adapter_path": "/data/SchemaTune-Qwen/outputs/cspider/grpo_signal_selection/learning_rate_1e_minus5/adapter"
+}

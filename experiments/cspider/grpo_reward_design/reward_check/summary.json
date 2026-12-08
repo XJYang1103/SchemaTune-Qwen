@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "real_questions": 4,
+  "scored_cases": 15,
+  "categories": {
+    "execution_correct": 8,
+    "executable_incorrect": 4,
+    "invalid_or_failed": 2,
+    "truncated": 1
+  },
+  "callback_eos_and_group_binding_passed": true,
+  "reference_admission_gate_passed": true,
+  "timeout_resource_classification_only_checked": true,
+  "known_collision_reproduced_not_solved": true,
+  "pilot": 64,
+  "pilot_max_prompt_tokens": 2930,
+  "eos_token_id": 151645,
+  "pad_token_id": 151643,
+  "gpu_used": false,
+  "training_started": false,
+  "reward_code_sha256": "e7cc5d6e3b128be7219fa816c347e77cad1a4b819608eed99cfe8b78bb3edabd",
+  "limitations": [
+    "接口人工EOS检查不替代真实生成/截断mask的GPU验收。",
+    "同组全0或全0.1仍缺少相对信号；本步没有测实际rollout零方差组比例。",
+    "单数据库执行偶合仍在，参考未全量人工审核，SQL超时为协作式而非I/O硬墙钟超时。"
+  ]
+}

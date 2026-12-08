@@ -1,0 +1,78 @@
+# GPU试跑配置：尚未运行；两组仅奖励方案不同。外层由项目入口解析，不是LLaMA Factory YAML。
+status: planned_gpu_pilot_cpu_argument_validated_not_trained
+model:
+  original_model_path: /data/qwen-project/models/Qwen3-4B-Instruct-2507
+  starting_sft_adapter: /data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter
+  merged_base_path: /data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model
+  initialization: merge_sft_then_reload_and_attach_new_lora
+  torch_dtype: float16
+  attn_implementation: eager
+  new_lora:
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.0
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    task_type: CAUSAL_LM
+    init_lora_weights: true
+data:
+  train_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/pilot/prompts.jsonl
+  internal_validation_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/validation/prompts.jsonl
+  manifest_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/manifest.json
+  prompt_length_limit: 3072
+  require_complete_schema: true
+reward:
+  factory: rewards.sql_execution_reward.make_sql_execution_reward
+  mode: binary
+  eos_token_id: 151645
+  group_size: 4
+runtime:
+  fp16_initial_scale: 8192.0
+  gradient_nonfinite_action: raise
+  optimizer_step_skipped_action: raise
+training_args:
+  output_dir: /data/SchemaTune-Qwen/outputs/cspider/grpo_pilot/binary/adapter
+  max_steps: 8
+  learning_rate: 1.0e-06
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  generation_batch_size: 4
+  num_generations: 4
+  num_iterations: 1
+  loss_type: grpo
+  scale_rewards: group
+  beta: 0.02
+  epsilon: 0.2
+  max_prompt_length: null
+  max_completion_length: 512
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 0
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  disable_dropout: true
+  mask_truncated_completions: true
+  remove_unused_columns: false
+  use_vllm: false
+  use_transformers_paged: false
+  dataloader_num_workers: 0
+  do_eval: false
+  eval_strategy: 'no'
+  per_device_eval_batch_size: 4
+  logging_steps: 1
+  save_strategy: 'no'
+  report_to: []
+  seed: 42
+  data_seed: 42

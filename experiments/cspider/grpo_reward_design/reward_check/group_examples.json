@@ -1,0 +1,122 @@
+[
+  {
+    "name": "mixed_correctness",
+    "categories": [
+      "execution_correct",
+      "executable_incorrect",
+      "invalid_or_failed",
+      "truncated"
+    ],
+    "scope": "人工分组说明，不是新模型rollout",
+    "binary": {
+      "rewards": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_std": 0.5,
+      "advantages": [
+        1.4997000599880024,
+        -0.4999000199960008,
+        -0.4999000199960008,
+        -0.4999000199960008
+      ]
+    },
+    "tiered": {
+      "rewards": [
+        1.0,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "sample_std": 0.4856267428111155,
+      "advantages": [
+        1.492608777939844,
+        -0.3602848774337555,
+        -0.5661619502530443,
+        -0.5661619502530443
+      ]
+    }
+  },
+  {
+    "name": "all_wrong_mixed_validity",
+    "categories": [
+      "executable_incorrect",
+      "executable_incorrect",
+      "invalid_or_failed",
+      "truncated"
+    ],
+    "scope": "人工分组说明，不是新模型rollout",
+    "binary": {
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_std": 0.0,
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tiered": {
+      "rewards": [
+        0.1,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "sample_std": 0.05773502691896258,
+      "advantages": [
+        0.8645279973684307,
+        0.8645279973684307,
+        -0.8645279973684307,
+        -0.8645279973684307
+      ]
+    }
+  },
+  {
+    "name": "all_executable_wrong",
+    "categories": [
+      "executable_incorrect",
+      "executable_incorrect",
+      "executable_incorrect",
+      "executable_incorrect"
+    ],
+    "scope": "人工分组说明，不是新模型rollout",
+    "binary": {
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_std": 0.0,
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tiered": {
+      "rewards": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "sample_std": 0.0,
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

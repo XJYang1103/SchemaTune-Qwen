@@ -1,0 +1,90 @@
+{
+  "status": "reward_architecture_first_step_completed",
+  "reward_check": {
+    "status": "passed",
+    "real_questions": 4,
+    "scored_cases": 15,
+    "categories": {
+      "execution_correct": 8,
+      "executable_incorrect": 4,
+      "invalid_or_failed": 2,
+      "truncated": 1
+    },
+    "callback_eos_and_group_binding_passed": true,
+    "reference_admission_gate_passed": true,
+    "timeout_resource_classification_only_checked": true,
+    "known_collision_reproduced_not_solved": true,
+    "pilot": 64,
+    "pilot_max_prompt_tokens": 2930,
+    "eos_token_id": 151645,
+    "pad_token_id": 151643,
+    "gpu_used": false,
+    "training_started": false,
+    "reward_code_sha256": "e7cc5d6e3b128be7219fa816c347e77cad1a4b819608eed99cfe8b78bb3edabd",
+    "limitations": [
+      "接口人工EOS检查不替代真实生成/截断mask的GPU验收。",
+      "同组全0或全0.1仍缺少相对信号；本步没有测实际rollout零方差组比例。",
+      "单数据库执行偶合仍在，参考未全量人工审核，SQL超时为协作式而非I/O硬墙钟超时。"
+    ]
+  },
+  "data": {
+    "status": "candidate_view_for_reward_comparison_pilot",
+    "source_directory": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/execution_reward_v1",
+    "source_manifest_sha256": "b53df75e1dc3e49c73be2242739f7b5bf0c142dd0145c01cad3082e27affe38a",
+    "training": 778,
+    "internal_validation": 221,
+    "pilot": 64,
+    "pilot_model_assisted_reviewed": 64,
+    "quarantined_ids": {
+      "cspider_train_08503": "聚合零值执行偶合：SELECT 0也返回同样结果，另有按title而非mid计数的单位风险；隔离不等于判定原题必错。"
+    },
+    "pilot_replaced_ids": [
+      "cspider_train_08337",
+      "cspider_train_01276",
+      "cspider_train_08503"
+    ],
+    "new_pilot_ids": [
+      "cspider_train_00234",
+      "cspider_train_00236",
+      "cspider_train_00240"
+    ],
+    "formal_training_enabled": false,
+    "limits": "只隔离本轮已发现的具体风险，未重新执行或全量人工审阅全部训练候选；pilot有辅助模型审核也不是人工金标。",
+    "test_answers_read": false,
+    "files_sha256": {
+      "validation/prompts.jsonl": "16df2551c074ad05efa118be7b2d53534fe7c16df912873617f063851713e601",
+      "pilot/prompts.jsonl": "a1938b91fc88d450e8c86e1371bc363759e6662e4257b212afd9365f005f4d18",
+      "training/prompts.jsonl": "e8aeb4125703e80b34f2ac8a9360c230abb789c95f6dea45da7574afb130e06b"
+    }
+  },
+  "configuration_checks": [
+    {
+      "mode": "binary",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/binary/train.yaml",
+      "config_sha256": "3b397568bfb968d4b9da006153f534f9ab8f7c4369c49d229d6a1504b1654e13",
+      "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+      "generation_batch_size": 4,
+      "steps_per_generation": 4,
+      "global_responses_per_update_nominal": 16,
+      "unique_questions_per_update_nominal": 4,
+      "loss_type": "grpo"
+    },
+    {
+      "mode": "tiered",
+      "config": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/pilot/tiered/train.yaml",
+      "config_sha256": "cec966c1ad53f3efa50ade35680c2facff106c613d386ff75f9f7e9fe9f99440",
+      "parsed_on": "CPU validation override use_cpu=True; GPU config keeps default use_cpu=False",
+      "generation_batch_size": 4,
+      "steps_per_generation": 4,
+      "global_responses_per_update_nominal": 16,
+      "unique_questions_per_update_nominal": 4,
+      "loss_type": "grpo"
+    }
+  ],
+  "protocol": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/reward_design/protocol.json",
+  "protocol_sha256": "61242258594dde4fc94583578e01e10df6259791ef40dbfc184617b8ace1374d",
+  "gpu_used": false,
+  "model_merged": false,
+  "training_started": false,
+  "next": "实现一次SFT合并与身份核验、实际单卡GRPO入口；用64题候选做两组8步试跑，核验分组/EOS/mask/梯度/保存重载后再正式训练。"
+}

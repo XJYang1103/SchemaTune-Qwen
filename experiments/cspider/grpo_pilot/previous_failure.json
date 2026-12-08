@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "pid": 186242,
+  "max_steps": 8,
+  "modes": [
+    "binary",
+    "tiered"
+  ],
+  "estimated_minutes": [
+    20,
+    40
+  ],
+  "scope": "流程试跑，不证明泛化提升",
+  "error": "Traceback (most recent call last):\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_grpo_pilot.py\", line 148, in <module>\n    else:main()\n         ^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_grpo_pilot.py\", line 142, in main\n    for f in futures:f.result()\n                     ^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_grpo_pilot.py\", line 131, in run_child\n    if code:raise RuntimeError('子任务失败，详见'+str(log))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: 子任务失败，详见/data/SchemaTune-Qwen/outputs/cspider/grpo_pilot/binary/training.log\n"
+}

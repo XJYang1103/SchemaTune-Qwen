@@ -1,0 +1,16 @@
+{
+  "model_path": "/data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/signal_selection/sampling/gpu_1/inference_samples.jsonl",
+  "gpu_index": 1,
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": true,
+  "seed": 43,
+  "use_model_defaults": false,
+  "batch_size": 8,
+  "run_kind": "grpo_signal_selection",
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "top_k": 0
+}

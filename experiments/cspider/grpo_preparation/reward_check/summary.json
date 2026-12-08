@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scored_cases": 15,
+  "real_questions": 4,
+  "callback_alignment_passed": true,
+  "ineligible_reference_blocked": true,
+  "gpu_used": false,
+  "scope": "评分接口及实际偏好样例检查；不是模型推理结果或语义正确率，不覆盖全部候选参考的语义审核。",
+  "remaining_limits": [
+    "当前数据库执行偶合仍可能得1，尤其聚合和常量答案；非空参考过滤不能消除此风险。",
+    "实际GRPO分组、截断mask、优势、参考策略身份尚需下一步在线采样小实验核验。"
+  ]
+}

@@ -320,3 +320,28 @@ GROUP BY director HAVING count(*) = 1;
 - 三模型无缺失、参考全正常执行、batch32及末批3完全一致，无OOM回退；冻结权重哈希未变。结果只用于最终报告，不反过来调整模型或数据。
 
 结果：experiments/cspider/final_test/results.md；冻结证据：protocol.json；交付入口：README.md与docs/REPRODUCE.md。
+
+## GRPO奖励设计：截断、零值偶合与配置默认值
+
+- imdb的cspider_train_08503参考COUNT(DISTINCT title)返回一行0；错误SELECT 0也能得1。现有空行/全NULL过滤拦不住，两种奖励都存在该局限；本轮只从新训练视图隔离这一题，没有改原答案或宣称解决所有碰撞。
+- TRL0.23.1不会自动传finish_reason。在线奖励改用completion_ids中的EOS=151645判截断；PAD=151643不能擅自当第二EOS，否则与Trainer mask不一致。mask_truncated仅屏蔽损失，样本奖励仍参与组归一。
+- 三档奖励只对完整执行成功但错误给0.1；超时/资源超限/写操作/截断均0。预测空结果在参考非空时仍可得0.1，要监控而不暗改配方；全组0.1依然无相对奖励差异。
+- max_prompt_length默认512会左截Schema，本轮明确null并预检；试跑64题最大2930 tokens。本地loss_type默认dapo，disable_dropout默认False，均须显式固定，不把默认当原始GRPO设定。
+- 微批1/累积16不意味着只同时生成1条；明确generation_batch_size4后才是一题四回答，每更新约四题。后续两组8步GPU试跑已验证梯度、合并身份与保存重载；初次反传因生成上下文丢失checkpoint kwargs而失败，固定非reentrant并启用输入梯度后通过。
+
+证据：experiments/cspider/grpo_reward_design/；旧数据保留，新视图reward_design_v1为训练778、内部留出221、试跑64。
+
+## GRPO有效信号与奖励误判
+
+- 训练候选128题各采样4次，94题四次执行均匹配；二元奖励25组有差异，三档仅26组。SFT已学会多数训练题时，简单增加0.1分无法充分解决全同奖励问题；训练题诊断高分也不是跨数据库泛化成绩。
+- cspider_train_01817问“姓名、支票余额、存款余额”，参考却按“支票余额、存款余额、姓名”输出。不能只因严格列序EX为0，就用其强化模型；本轮隔离，不改原答案。
+- cspider_train_03449用聚合后的裸commission_pct条件，碰巧匹配COUNT(commission_pct)；cspider_train_04737的EXCEPT price<avg保留等于均值的商品，碰巧匹配严格price>avg。单库满分不能证明语义正确，本轮隔离这类已发现的碰撞。
+- cspider_train_05143参考仅返回NULL，运行时准入报错；必须按参考风险隔离，不能将四次评分失败算成模型四次答错。
+- 定向回放只改变同一候选池内的题目频率，不产生新题。75%回放来自39道曾经部分匹配的题，可能提高有效组比例，也可能过拟合；需与同预算普通回放及同加载方式SFT的完整验证结果对照。
+
+本轮正式对照：有效组从92/512升至249/512，但1e-6下EX没有提高。1e-5、75%三档修复18题又退步18题，可执行率提高而EX持平；增加背景至65%的组合全量净增4题、703子集净增2题。不能把奖励更高、信号更多或最低Loss单独当作效果结论；完整结果见README的GRPO扩展。
+
+- 表列修复与语义退步同时存在：00200从CountryAbbrev改为AirportCode修复字段选择；较强更新也曾把00968/00969的COUNT(DISTINCT professional_id)改成关联后COUNT(*)，把实体数混成记录数。不能只展示修复题，也不能未经二元对照就断言0.1分是唯一原因。
+- 来源一致仍可能碰巧匹配：00664的新SQL按Final_Table_Made分组、再按COUNT(*)排序，当前结果匹配参考，却不等于普遍正确的排序逻辑。
+- 兼容差异单列：00929的三列EXCEPT查询只有表名大小写变化，当前conda SQLite3.54.1与系统SQLite3.46.1均复现一条报错、一条成功；一列简化查询则都成功。固定环境原分保留，不能概括为所有SQLite查询大小写敏感，也不把它算作语义推理能力提升。
+- GRPO的loss可因组内优势均值抵消而接近0，同时梯度非零；较大学习率下KL增长也可使loss上升。本轮看真实梯度、跳步、奖励差异、KL、截断及独立生成结果，不要求RL loss单调下降。

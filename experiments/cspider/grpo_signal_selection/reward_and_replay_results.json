@@ -1,0 +1,222 @@
+{
+  "binary_reward": {
+    "total": 1034,
+    "executable_count": 978,
+    "execution_match_count": 686,
+    "em_count": 646,
+    "executable_rate": 0.9458413926499033,
+    "execution_accuracy": 0.6634429400386848,
+    "spider_em": 0.6247582205029013,
+    "spider_em_normalized": 0.6247582205029013,
+    "em_normalized_status_counts": {
+      "ok": 967,
+      "prediction_parse_error": 64,
+      "gold_parse_error": 2,
+      "invalid_single_query": 1
+    },
+    "missing_prediction_count": 0,
+    "prediction_status_counts": {
+      "ok": 978,
+      "error": 56
+    },
+    "gold_status_counts": {
+      "ok": 1034
+    },
+    "em_status_counts": {
+      "ok": 971,
+      "prediction_parse_error": 62,
+      "invalid_single_query": 1
+    },
+    "reliable_execution_subset": {
+      "total": 703,
+      "coverage": 0.6798839458413927,
+      "execution_match_count": 497,
+      "execution_accuracy": 0.7069701280227596,
+      "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+    },
+    "reference_quality_counts": {
+      "source_sql_consistent": 703,
+      "changed_quoted_values": 307,
+      "changed_structure_or_numbers": 24
+    },
+    "metric_version": "schematune_sql_eval_v3_reference_checked",
+    "split": "dev",
+    "run_kind": "model_evaluation",
+    "full_processed_split": true,
+    "matches_default_reference_file": true,
+    "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+    "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+    "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/grpo_signal_selection/binary_reward/validation/predictions.jsonl",
+    "predictions_sha256": "2b74aa083b11404adc3af6c2c0b410da634a47fb24abab717d2e5d533f568dfe",
+    "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+    "timeout_seconds": 10.0,
+    "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+    "database_sha256": {
+      "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+      "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+      "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+      "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+      "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+      "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+      "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+      "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+      "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+      "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+      "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+      "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+      "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+      "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+      "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+      "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+      "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+      "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+      "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+      "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+    },
+    "max_rows": 100000,
+    "max_result_bytes": 16777216,
+    "ex_rules": {
+      "column_order": "strict",
+      "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+      "duplicates": "preserved",
+      "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+      "empty_results": "require_equal_column_count",
+      "text_decoding": "utf8_surrogateescape"
+    },
+    "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+    "spider_em_rules": {
+      "disable_value": true,
+      "disable_distinct": true,
+      "upstream": {
+        "repository": "https://github.com/taoyds/spider",
+        "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+        "license": "Apache-2.0",
+        "modified": false,
+        "files_sha256": {
+          "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+          "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+          "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+          "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+        }
+      }
+    },
+    "versions": {
+      "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+      "sqlite": "3.54.1",
+      "sqlglot": "30.35.0",
+      "nltk": "3.10.4"
+    },
+    "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+  },
+  "focused_35_percent": {
+    "total": 1034,
+    "executable_count": 973,
+    "execution_match_count": 687,
+    "em_count": 644,
+    "executable_rate": 0.9410058027079303,
+    "execution_accuracy": 0.6644100580270793,
+    "spider_em": 0.6228239845261122,
+    "spider_em_normalized": 0.6218568665377177,
+    "em_normalized_status_counts": {
+      "ok": 960,
+      "prediction_parse_error": 71,
+      "gold_parse_error": 2,
+      "invalid_single_query": 1
+    },
+    "missing_prediction_count": 0,
+    "prediction_status_counts": {
+      "ok": 973,
+      "error": 61
+    },
+    "gold_status_counts": {
+      "ok": 1034
+    },
+    "em_status_counts": {
+      "ok": 965,
+      "prediction_parse_error": 68,
+      "invalid_single_query": 1
+    },
+    "reliable_execution_subset": {
+      "total": 703,
+      "coverage": 0.6798839458413927,
+      "execution_match_count": 496,
+      "execution_accuracy": 0.705547652916074,
+      "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+    },
+    "reference_quality_counts": {
+      "source_sql_consistent": 703,
+      "changed_quoted_values": 307,
+      "changed_structure_or_numbers": 24
+    },
+    "metric_version": "schematune_sql_eval_v3_reference_checked",
+    "split": "dev",
+    "run_kind": "model_evaluation",
+    "full_processed_split": true,
+    "matches_default_reference_file": true,
+    "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+    "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+    "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/grpo_signal_selection/focused_35_percent/validation/predictions.jsonl",
+    "predictions_sha256": "95fdebab4e642d91c00b60def18878968e30ab2d278863d6a7865c7466d4b9bc",
+    "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+    "timeout_seconds": 10.0,
+    "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+    "database_sha256": {
+      "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+      "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+      "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+      "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+      "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+      "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+      "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+      "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+      "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+      "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+      "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+      "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+      "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+      "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+      "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+      "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+      "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+      "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+      "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+      "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+    },
+    "max_rows": 100000,
+    "max_result_bytes": 16777216,
+    "ex_rules": {
+      "column_order": "strict",
+      "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+      "duplicates": "preserved",
+      "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+      "empty_results": "require_equal_column_count",
+      "text_decoding": "utf8_surrogateescape"
+    },
+    "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+    "spider_em_rules": {
+      "disable_value": true,
+      "disable_distinct": true,
+      "upstream": {
+        "repository": "https://github.com/taoyds/spider",
+        "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+        "license": "Apache-2.0",
+        "modified": false,
+        "files_sha256": {
+          "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+          "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+          "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+          "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+        }
+      }
+    },
+    "versions": {
+      "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+      "sqlite": "3.54.1",
+      "sqlglot": "30.35.0",
+      "nltk": "3.10.4"
+    },
+    "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+  },
+  "status": "completed",
+  "elapsed_seconds": 2304.39
+}

@@ -1,0 +1,50 @@
+{
+  "stage": "data_and_reward_preparation_only",
+  "model": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "starting_sft_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+  "adapter_sha256": {
+    "adapter_model.safetensors": "9472612cf92370cbb881c97f14749d1c5bf3813a3c4d99c8a6cd1284d7248805",
+    "adapter_config.json": "b0694e7a181f2b9a980c5edf870f815387d863b54a6ec3f9e4af79aef6da4062"
+  },
+  "planned_method": "LoRA GRPO; TRL 0.23.1; SQL-only completions",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "trl": "0.23.1",
+    "accelerate": "1.10.1",
+    "sqlglot": "30.35.0"
+  },
+  "data_directory": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/execution_reward_v1",
+  "reward": {
+    "entry": "rewards.sql_execution_reward.sql_execution_reward",
+    "values": [
+      0.0,
+      1.0
+    ],
+    "criterion": "固定项目SQLite执行结果一致，严格输出列顺序；最外层ORDER BY决定行序，其他情况多重集合保留重复次数",
+    "timeout_seconds": 10,
+    "reference_anomaly": "raise，禁止将参考失败记为模型0分",
+    "empty_reference": "候选复用历史非空行结果；全NULL在奖励运行时拦截，未全量重验。",
+    "truncation": "明确finish_reason=length时得0；训练器还须启用并实测截断屏蔽，当前未接在线采样",
+    "limit": "执行一致仅为可验证代理，不证明普遍语义正确，仍可能出现偶合奖励"
+  },
+  "planned_generations_per_prompt": 4,
+  "formal_training_enabled": false,
+  "model_loading_and_reference_identity_verified_for_grpo": false,
+  "kl_reference_requirement": "如启用KL，参考必须为该冻结SFT；不能直接关闭原SFT Adapter退回原始Qwen。优先核验合并SFT底座加新LoRA路径。",
+  "evaluation": {
+    "development": "固定1034题项目验证，另报703题来源一致子集",
+    "internal_holdout": "原训练来源数据库内部隔离，仅用于诊断；这些库此前参加SFT",
+    "test_policy": "2147题已用于v0最终评价，GRPO不得用其答案构造数据或调参；将来复用必须注明既有测试扩展比较"
+  },
+  "v0_protocol_sha256": "41718d4c4a69efc00a2deb03892243ac0f37e5b07f2958e6aea12c92d86426c4",
+  "files_sha256": {
+    "rewards/sql_execution_reward.py": "336a2a56003656fbae4649ddab6f083cbc03520ab4d8e9dff59f7e3eb28cc242",
+    "preprocessing/prepare_grpo_data.py": "127dedd0a9c9939e5557122394d797565bb74df59c2575faadaf0db7f9d583ce",
+    "evaluation/check_grpo_rewards.py": "585b0700c582ae4d825443dece13ec2a48d3ebed20f11d3f791ff8630cb020fc",
+    "evaluation/evaluate_sql.py": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1"
+  },
+  "scope_note": "本步不加载模型、不占GPU、不修改既有训练权重或v0评价脚本；未创建或切换Git分支。",
+  "data_manifest_sha256": "b53df75e1dc3e49c73be2242739f7b5bf0c142dd0145c01cad3082e27affe38a"
+}

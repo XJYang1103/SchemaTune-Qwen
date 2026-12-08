@@ -1,0 +1,144 @@
+{
+  "binary": {
+    "name": "sql_execution_binary",
+    "rewards": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "last_batch_details": [
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "execution_correct",
+        "reason": "execution_match",
+        "execution_match": true,
+        "prediction_status": "ok",
+        "prediction_error": null,
+        "reference_rows": 5,
+        "prediction_rows": 5,
+        "removed_code_fence": false,
+        "reward": 1.0,
+        "reward_mode": "binary"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "executable_incorrect",
+        "reason": "execution_mismatch_or_failure",
+        "execution_match": false,
+        "prediction_status": "ok",
+        "prediction_error": null,
+        "reference_rows": 5,
+        "prediction_rows": 0,
+        "removed_code_fence": false,
+        "reward": 0.0,
+        "reward_mode": "binary"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "invalid_or_failed",
+        "reason": "execution_mismatch_or_failure",
+        "execution_match": false,
+        "prediction_status": "error",
+        "prediction_error": "OperationalError: no such column: grpo_nonexistent_column",
+        "reference_rows": 5,
+        "prediction_rows": 0,
+        "removed_code_fence": false,
+        "reward": 0.0,
+        "reward_mode": "binary"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "length",
+        "completion_tokens": 2,
+        "category": "truncated",
+        "reason": "truncated",
+        "prediction_status": "not_executed",
+        "execution_match": false,
+        "reward": 0.0,
+        "reward_mode": "binary"
+      }
+    ]
+  },
+  "tiered": {
+    "name": "sql_execution_tiered",
+    "rewards": [
+      1.0,
+      0.1,
+      0.0,
+      0.0
+    ],
+    "last_batch_details": [
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "execution_correct",
+        "reason": "execution_match",
+        "execution_match": true,
+        "prediction_status": "ok",
+        "prediction_error": null,
+        "reference_rows": 5,
+        "prediction_rows": 5,
+        "removed_code_fence": false,
+        "reward": 1.0,
+        "reward_mode": "tiered"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "executable_incorrect",
+        "reason": "execution_mismatch_or_failure",
+        "execution_match": false,
+        "prediction_status": "ok",
+        "prediction_error": null,
+        "reference_rows": 5,
+        "prediction_rows": 0,
+        "removed_code_fence": false,
+        "reward": 0.1,
+        "reward_mode": "tiered"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "eos",
+        "completion_tokens": 2,
+        "category": "invalid_or_failed",
+        "reason": "execution_mismatch_or_failure",
+        "execution_match": false,
+        "prediction_status": "error",
+        "prediction_error": "OperationalError: no such column: grpo_nonexistent_column",
+        "reference_rows": 5,
+        "prediction_rows": 0,
+        "removed_code_fence": false,
+        "reward": 0.0,
+        "reward_mode": "tiered"
+      },
+      {
+        "id": "cspider_train_01156",
+        "db_id": "body_builder",
+        "finish_reason": "length",
+        "completion_tokens": 2,
+        "category": "truncated",
+        "reason": "truncated",
+        "prediction_status": "not_executed",
+        "execution_match": false,
+        "reward": 0.0,
+        "reward_mode": "tiered"
+      }
+    ]
+  }
+}

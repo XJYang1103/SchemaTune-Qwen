@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "pid": 197311,
+  "started_unix": 1796716439.780174,
+  "axis": "仅提高学习率，其余沿用75%有效题回放、三档奖励和128步",
+  "hypothesis": "原1e-6模型相对SFT仅出现三道执行退步、未修复题，检查更新强度是否不足。假设而非已证实根因。",
+  "data_manifest_sha256": "2d2300ca65bef90e1f519fd08f8cf6b3c66d457d73a55d4869b3159e606b771b",
+  "baseline": "sft_baseline",
+  "previous_focused_model": "focused",
+  "configs": {
+    "learning_rate_3e_minus6": "ce05b14f9c908c076486396cd5f9ca10b7550e9dba3e0a049c39d94b002fab76",
+    "learning_rate_1e_minus5": "5e127a5c3502ea5fe8d10b674c8fe36b7de562c3cc7269d92a1e6c78e1b50ef7"
+  },
+  "validation_reused_for_development": true,
+  "test_not_used": true,
+  "source_sha256": "9b844ce6288f8732484ea23ac30d39113dcfe98be1f433e1c0565c4047a7fe40",
+  "elapsed_seconds": 2423.86
+}

@@ -1,0 +1,6 @@
+{
+  "deleted": [
+    "/data/SchemaTune-Qwen/evaluations/cspider/grpo_reward_difficulty/runner.lock"
+  ],
+  "note": "运行进程已退出，删除失效锁文件。未生成临时模型权重；样本、配置、预测、评分和必要日志为复现证据，保留。"
+}

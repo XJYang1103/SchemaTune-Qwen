@@ -1,0 +1,32 @@
+{
+  "status": "candidate_data_ready_for_reward_and_rollout_audit",
+  "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl",
+  "source_sha256": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+  "source_rows": 5233,
+  "candidate_pool": 1000,
+  "reference_execution_audit": "/data/SchemaTune-Qwen/datasets/audit/cspider_v1/train_reference_execution.jsonl",
+  "reference_execution_audit_sha256": "ea7844675736bbd5273e766d9d620141db95c8cb898761d9a9085a45d3ee220c",
+  "reference_execution_policy": "复用未改写原SQL的历史执行记录；全NULL等异常在奖励运行时检查，不宣称已全量重验。",
+  "training": 779,
+  "internal_validation": 221,
+  "pilot": 64,
+  "databases": 144,
+  "review_tiers": {
+    "source_and_program_rules_only": 467,
+    "previous_model_assisted_review": 533
+  },
+  "test_answers_read": false,
+  "training_started": false,
+  "quality_limit": "候选而非人工金标。source_and_program_rules_only未通过逐题语义审核，正式训练前仍需试采样奖励审计；空结果隔离不意味着原题错误。内部留出库此前用于SFT，不是独立泛化测试。",
+  "audit_decisions": {
+    "excluded_from_first_pool": 1530,
+    "not_selected_by_first_pool_budget": 2703,
+    "candidate_selected": 1000
+  },
+  "files_sha256": {
+    "audit.jsonl": "4a86bbd34d9a763cedca3efc58e993ac173d656ee345828359d609d8c51184a3",
+    "validation/prompts.jsonl": "16df2551c074ad05efa118be7b2d53534fe7c16df912873617f063851713e601",
+    "pilot/prompts.jsonl": "5624da359aeea33b7c02fad20c2bc66a308b968920d1dda2c9be2be04933597b",
+    "training/prompts.jsonl": "7ec69dbbd8872bc02338dd0bf9777ca99a99f3aebe1adeab1b909e1d99105646"
+  }
+}
