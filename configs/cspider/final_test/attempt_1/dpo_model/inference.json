@@ -1,0 +1,14 @@
+{
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_new_tokens": 512,
+  "do_sample": false,
+  "seed": 42,
+  "use_model_defaults": false,
+  "batch_size": 32,
+  "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "data_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/test/reference.jsonl",
+  "gpu_index": 0,
+  "run_kind": "frozen_final_test",
+  "adapter_path": "/data/SchemaTune-Qwen/frozen/cspider/final_dpo/adapter"
+}

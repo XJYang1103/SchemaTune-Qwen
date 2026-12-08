@@ -1,0 +1,4 @@
+{
+  "removed_regenerable_cache": "/data/SchemaTune-Qwen/cache/preference_quality",
+  "preserved": "正式Adapter、配置、源审核、reference常量证据、训练日志、预测评分和比较"
+}

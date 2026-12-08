@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "gpu": null,
+  "log": "/data/SchemaTune-Qwen/outputs/cspider/preference_quality/logs/old_dpo_vs_dpo_learning_rate_1e_minus6.log"
+}

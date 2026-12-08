@@ -1,0 +1,10 @@
+{
+  "torch": "2.6.0+cu124",
+  "transformers": "4.56.2",
+  "peft": "0.17.1",
+  "trl": "0.23.1",
+  "accelerate": "1.10.1",
+  "datasets": "4.0.0",
+  "sqlglot": "30.35.0",
+  "llamafactory_commit": "ec15cd7ca34673c788c0a77c5bf653f0e0345948"
+}

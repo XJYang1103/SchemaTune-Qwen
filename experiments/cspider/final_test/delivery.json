@@ -1,0 +1,16 @@
+{
+  "status": "completed_and_reviewed",
+  "readme": "README.md",
+  "reproduce": "docs/REPRODUCE.md",
+  "presentation": "docs/PROJECT_PRESENTATION.md",
+  "historical_notes": "docs/PROJECT_HISTORY.md",
+  "test_protocol_frozen": true,
+  "test_based_retuning": false,
+  "checks": {
+    "complete_predictions_each": 2147,
+    "reference_execution_all_ok": true,
+    "strict_comparisons_match": true,
+    "frozen_adapters_unchanged": true,
+    "missing_predictions": 0
+  }
+}

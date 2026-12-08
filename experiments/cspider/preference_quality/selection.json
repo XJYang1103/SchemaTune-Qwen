@@ -1,0 +1,20 @@
+{
+  "status": "validation_candidate_selected",
+  "candidate": "dpo_learning_rate_5e_minus6",
+  "adapter": "/data/SchemaTune-Qwen/outputs/cspider/preference_quality/dpo_learning_rate_5e_minus6/adapter",
+  "adapter_sha256": {
+    "adapter_config.json": "43c26bde8f146af7f2c191c4171aa33a03238243c8b91c637e48835f5ec0b251",
+    "adapter_model.safetensors": "14139ba14b48cc0b402ac9418b6f70ea9c1269452e977830dab35809b7cfab21"
+  },
+  "basis": "预定来源一致EX优先，兼顾全量EX和可执行率；A在本轮A/B三个指标均较高。单种子小幅收益，非统计显著证明。",
+  "validation_correct": {
+    "full": 689,
+    "source_consistent": 498
+  },
+  "frozen_sft_control_correct": {
+    "full": 681,
+    "source_consistent": 494
+  },
+  "test_used": false,
+  "backup": "dpo_learning_rate_1e_minus6"
+}

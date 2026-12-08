@@ -1,0 +1,73 @@
+{
+  "status": "frozen_before_model_test",
+  "frozen_at_utc": "2026-12-03T03:42:25.174700+00:00",
+  "client_date": "2026-12-03",
+  "models": {
+    "base_model": {
+      "adapter": null
+    },
+    "sft_model": {
+      "adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+      "adapter_sha256": {
+        "adapter_model.safetensors": "9472612cf92370cbb881c97f14749d1c5bf3813a3c4d99c8a6cd1284d7248805",
+        "adapter_config.json": "b0694e7a181f2b9a980c5edf870f815387d863b54a6ec3f9e4af79aef6da4062"
+      }
+    },
+    "dpo_model": {
+      "adapter": "/data/SchemaTune-Qwen/frozen/cspider/final_dpo/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "43c26bde8f146af7f2c191c4171aa33a03238243c8b91c637e48835f5ec0b251",
+        "adapter_model.safetensors": "14139ba14b48cc0b402ac9418b6f70ea9c1269452e977830dab35809b7cfab21"
+      }
+    }
+  },
+  "selection_basis": "只依据既有验证结果：SFT为lr2e-5第3轮；DPO为质控版本5e-6、16步。测试分数不用于调参、换模型或重选检查点。",
+  "base_model": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+  "base_model_source": {
+    "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "weight_sizes": {
+      "model-00001-of-00003.safetensors": 3957900840,
+      "model-00002-of-00003.safetensors": 3987450520,
+      "model-00003-of-00003.safetensors": 99630640
+    }
+  },
+  "base_model_source_sha256": "5ee496727dae5bb4b39db51ab4cc2830ac42b5d1c498b47c99e13a5b881543e5",
+  "test_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/test/reference.jsonl",
+  "expected_rows": 2147,
+  "expected_databases": 40,
+  "generation": {
+    "dtype": "float16",
+    "attn_implementation": "eager",
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "seed": 42,
+    "use_model_defaults": false,
+    "batch_size": 32
+  },
+  "batch_policy": "直接复用batch32；实际OOM按既有脚本减半且不丢样本。若三模型实际批次不同，全部以本轮最小已运行batch重新生成，评分前统一安排；不根据成绩决定重跑。",
+  "scoring": {
+    "split": "test",
+    "sql_timeout_seconds": 10,
+    "primary": "reliable_execution_subset.execution_accuracy",
+    "report": [
+      "full EX",
+      "source-consistent EX with denominator and coverage",
+      "SQL executable rate",
+      "raw Spider EM",
+      "normalized Spider EM",
+      "fixed/regressed counts"
+    ]
+  },
+  "limits": [
+    "项目EX不是官方Spider EX或Test Suite Accuracy",
+    "来源一致子集不是人工金标",
+    "单训练种子与多次验证选模，不宣称显著稳定提升",
+    "公开基准无法保证预训练无污染"
+  ],
+  "implementation_sha256": {
+    "inference/predict_sql.py": "6b45b8a51090f8a7667e1f9df1e11f704dea1e8afd3c631ea691c2814e91fe08",
+    "evaluation/evaluate_sql.py": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+    "evaluation/compare_models.py": "b31a80acff4f9a5597bde67db2e8ecde3c304ae889894d6ad0782607f77c499e"
+  }
+}

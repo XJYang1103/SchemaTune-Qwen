@@ -1,0 +1,1305 @@
+{
+  "scope": "实际逐项阅读全部56对wrong_existing_join_key和140对wrong_existing_projection的中文问题、chosen、rejected差异；风险项针对性只读查询SQLite。不是抽样结论，不证明全部数据库业务语义。",
+  "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/mixed_semantic_v1/pairs.jsonl",
+  "source_sha256": "0c3eb757778361b3c4fad9ba96ebcd4a3d620d831789bec2a280b5aa5625b078",
+  "reviewed_pairs": 196,
+  "reviewed_prompts": 175,
+  "independent_human_certification": false,
+  "summary": {
+    "retain": 183,
+    "exclude": 13,
+    "join_pairs": 56,
+    "projection_pairs": 140
+  },
+  "format_risk": {
+    "projection_pairs_with_more_table_qualifiers_in_rejected": 101,
+    "total_projection_pairs": 140,
+    "action": "导出新版时对简单单表投影统一双方限定符，并核对修改前后执行结果；本文件retain不表示可忽略此问题。"
+  },
+  "database_evidence": [
+    {
+      "db_id": "department_store",
+      "source_prompt": "cspider_train_04750",
+      "query": "SELECT date_assigned_from,date_assigned_to,date_assigned_to-date_assigned_from,julianday(date_assigned_to)-julianday(date_assigned_from) FROM staff_department_assignments LIMIT 5",
+      "observations": [
+        "2017-06-11 22:55:20到2018-03-23 21:59:11:直接相减1，实际284.96100694453344天",
+        "2017-12-18 19:12:15到2018-03-23 20:25:24:直接相减1，实际95.05079861124977天",
+        "2018-02-14 03:15:29到2018-03-24 19:57:56:直接相减0，实际38.69614583346993天"
+      ],
+      "note": "原chosen与julianday修正版本当前最短员工均为Tom；仅结果偶合不证明日期算法正确。"
+    },
+    {
+      "db_id": "icfp_1",
+      "query": "SELECT i.country,count(*),count(distinct a.paperID) FROM authorship a JOIN inst i ON i.instID=a.instID GROUP BY i.country",
+      "rows": [
+        [
+          "France",
+          1,
+          1
+        ],
+        [
+          "Japan",
+          3,
+          2
+        ],
+        [
+          "UK",
+          4,
+          2
+        ],
+        [
+          "USA",
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "db_id": "gas_company",
+      "query": "SELECT company_id,count(*) FROM station_company GROUP BY company_id",
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "db_id": "e_learning",
+      "query": "SELECT course_id,count(*),count(distinct student_id) FROM student_course_enrolment GROUP BY course_id",
+      "key_row": [
+        11,
+        2,
+        1
+      ],
+      "schema_note": "registration_id为主键，student_id/course_id无联合唯一约束。"
+    },
+    {
+      "db_id": "solvency_ii",
+      "query": "SELECT product_id,count(*),count(distinct event_id) FROM products_in_events GROUP BY product_id",
+      "key_rows": [
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          45,
+          2,
+          1
+        ]
+      ],
+      "schema_note": "Product_in_Event_ID为主键，Event_ID/Product_ID无联合唯一约束。"
+    },
+    {
+      "db_id": "movie_1",
+      "source_prompt": "cspider_train_02511",
+      "observation": "chosen实际10行，去重后6行；Gone with the Wind、Snow White、Raiders of the Lost Ark、Avatar各重复出现。"
+    },
+    {
+      "db_id": "wine_1",
+      "query": "SELECT name,count(*) FROM wine GROUP BY name HAVING count(*)>1",
+      "observations": [
+        "Cabernet Sauvignon 25条",
+        "Chardonnay 41条",
+        "Pinot Noir 34条",
+        "Reserve 10条"
+      ],
+      "note": "不同名称按未聚合Price排序含义不明确。"
+    }
+  ],
+  "records": [
+    {
+      "id": "cspider_train_00293_controlled_2",
+      "prompt_id": "cspider_train_00293",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05111_controlled_2",
+      "prompt_id": "cspider_train_05111",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01615_controlled_1",
+      "prompt_id": "cspider_train_01615",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05640_controlled_1",
+      "prompt_id": "cspider_train_05640",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05640_controlled_2",
+      "prompt_id": "cspider_train_05640",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01987_controlled_1",
+      "prompt_id": "cspider_train_01987",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02094_controlled_1",
+      "prompt_id": "cspider_train_02094",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00661_controlled_1",
+      "prompt_id": "cspider_train_00661",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06529_controlled_1",
+      "prompt_id": "cspider_train_06529",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01848_controlled_2",
+      "prompt_id": "cspider_train_01848",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01161_controlled_1",
+      "prompt_id": "cspider_train_01161",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02642_controlled_1",
+      "prompt_id": "cspider_train_02642",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02102_controlled_1",
+      "prompt_id": "cspider_train_02102",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02038_controlled_1",
+      "prompt_id": "cspider_train_02038",
+      "decision": "exclude",
+      "reason": "问题要求资产前3家公司拥有的加油站，但chosen在JOIN后的站点关联记录上LIMIT 3，不能保证先选3家公司。实际company_id=1对应2条站点关联。"
+    },
+    {
+      "id": "cspider_train_02812_controlled_1",
+      "prompt_id": "cspider_train_02812",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02812_controlled_2",
+      "prompt_id": "cspider_train_02812",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05290_controlled_1",
+      "prompt_id": "cspider_train_05290",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01181_controlled_1",
+      "prompt_id": "cspider_train_01181",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01181_controlled_2",
+      "prompt_id": "cspider_train_01181",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04990_controlled_2",
+      "prompt_id": "cspider_train_04990",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00936_controlled_2",
+      "prompt_id": "cspider_train_00936",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02131_controlled_1",
+      "prompt_id": "cspider_train_02131",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01635_controlled_2",
+      "prompt_id": "cspider_train_01635",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02828_controlled_1",
+      "prompt_id": "cspider_train_02828",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01048_controlled_1",
+      "prompt_id": "cspider_train_01048",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00095_controlled_1",
+      "prompt_id": "cspider_train_00095",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03158_controlled_1",
+      "prompt_id": "cspider_train_03158",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02274_controlled_1",
+      "prompt_id": "cspider_train_02274",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02274_controlled_2",
+      "prompt_id": "cspider_train_02274",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00111_controlled_2",
+      "prompt_id": "cspider_train_00111",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00341_controlled_2",
+      "prompt_id": "cspider_train_00341",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05431_controlled_1",
+      "prompt_id": "cspider_train_05431",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05112_controlled_2",
+      "prompt_id": "cspider_train_05112",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00290_controlled_2",
+      "prompt_id": "cspider_train_00290",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04750_controlled_2",
+      "prompt_id": "cspider_train_04750",
+      "decision": "exclude",
+      "reason": "chosen用date_assigned_to-date_assigned_from直接相减日期字符串。实际284.961天和95.051天都被算成1，38.696天算成0；不能表达真实时长。当前最短员工结果恰好相同不证明语义正确。"
+    },
+    {
+      "id": "cspider_train_03406_controlled_1",
+      "prompt_id": "cspider_train_03406",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03406_controlled_2",
+      "prompt_id": "cspider_train_03406",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02900_controlled_1",
+      "prompt_id": "cspider_train_02900",
+      "decision": "exclude",
+      "reason": "问题数论文，chosen数authorship关联行而非不同paperID。只读查询实际Japan为3行/2论文、UK为4行/2论文、USA为6行/3论文，存在计数粒度错误。"
+    },
+    {
+      "id": "cspider_train_00173_controlled_2",
+      "prompt_id": "cspider_train_00173",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02766_controlled_1",
+      "prompt_id": "cspider_train_02766",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02972_controlled_1",
+      "prompt_id": "cspider_train_02972",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02093_controlled_1",
+      "prompt_id": "cspider_train_02093",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06655_controlled_1",
+      "prompt_id": "cspider_train_06655",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06201_controlled_1",
+      "prompt_id": "cspider_train_06201",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03517_controlled_1",
+      "prompt_id": "cspider_train_03517",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03517_controlled_2",
+      "prompt_id": "cspider_train_03517",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01852_controlled_1",
+      "prompt_id": "cspider_train_01852",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00336_controlled_2",
+      "prompt_id": "cspider_train_00336",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00204_controlled_2",
+      "prompt_id": "cspider_train_00204",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02031_controlled_2",
+      "prompt_id": "cspider_train_02031",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06319_controlled_2",
+      "prompt_id": "cspider_train_06319",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02272_controlled_1",
+      "prompt_id": "cspider_train_02272",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00250_controlled_1",
+      "prompt_id": "cspider_train_00250",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06621_controlled_1",
+      "prompt_id": "cspider_train_06621",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01953_controlled_1",
+      "prompt_id": "cspider_train_01953",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01953_controlled_2",
+      "prompt_id": "cspider_train_01953",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00412_controlled_1",
+      "prompt_id": "cspider_train_00412",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02819_controlled_2",
+      "prompt_id": "cspider_train_02819",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00240_controlled_1",
+      "prompt_id": "cspider_train_00240",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05277_controlled_1",
+      "prompt_id": "cspider_train_05277",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01911_controlled_1",
+      "prompt_id": "cspider_train_01911",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02852_controlled_1",
+      "prompt_id": "cspider_train_02852",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01849_controlled_2",
+      "prompt_id": "cspider_train_01849",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04599_controlled_2",
+      "prompt_id": "cspider_train_04599",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06681_controlled_1",
+      "prompt_id": "cspider_train_06681",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01728_controlled_1",
+      "prompt_id": "cspider_train_01728",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01728_controlled_2",
+      "prompt_id": "cspider_train_01728",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00314_controlled_1",
+      "prompt_id": "cspider_train_00314",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00314_controlled_2",
+      "prompt_id": "cspider_train_00314",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02202_controlled_1",
+      "prompt_id": "cspider_train_02202",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05143_controlled_1",
+      "prompt_id": "cspider_train_05143",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04182_controlled_1",
+      "prompt_id": "cspider_train_04182",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05675_controlled_1",
+      "prompt_id": "cspider_train_05675",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01124_controlled_2",
+      "prompt_id": "cspider_train_01124",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04485_controlled_2",
+      "prompt_id": "cspider_train_04485",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04253_controlled_1",
+      "prompt_id": "cspider_train_04253",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00255_controlled_1",
+      "prompt_id": "cspider_train_00255",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04157_controlled_1",
+      "prompt_id": "cspider_train_04157",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03578_controlled_1",
+      "prompt_id": "cspider_train_03578",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04492_controlled_1",
+      "prompt_id": "cspider_train_04492",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04492_controlled_2",
+      "prompt_id": "cspider_train_04492",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00335_controlled_2",
+      "prompt_id": "cspider_train_00335",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02281_controlled_1",
+      "prompt_id": "cspider_train_02281",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04557_controlled_2",
+      "prompt_id": "cspider_train_04557",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04008_controlled_2",
+      "prompt_id": "cspider_train_04008",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04971_controlled_1",
+      "prompt_id": "cspider_train_04971",
+      "decision": "exclude",
+      "reason": "Schema仅给HS数值列，缺少独立业务含义说明，不能核实问题“训练小时”与HS对应；保守隔离，不认定标签必错。"
+    },
+    {
+      "id": "cspider_train_04907_controlled_2",
+      "prompt_id": "cspider_train_04907",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06532_controlled_2",
+      "prompt_id": "cspider_train_06532",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01871_controlled_2",
+      "prompt_id": "cspider_train_01871",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04847_controlled_1",
+      "prompt_id": "cspider_train_04847",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01927_controlled_1",
+      "prompt_id": "cspider_train_01927",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01927_controlled_2",
+      "prompt_id": "cspider_train_01927",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01157_controlled_1",
+      "prompt_id": "cspider_train_01157",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02678_controlled_1",
+      "prompt_id": "cspider_train_02678",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02678_controlled_2",
+      "prompt_id": "cspider_train_02678",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05382_controlled_1",
+      "prompt_id": "cspider_train_05382",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02681_controlled_1",
+      "prompt_id": "cspider_train_02681",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05137_controlled_2",
+      "prompt_id": "cspider_train_05137",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03826_controlled_1",
+      "prompt_id": "cspider_train_03826",
+      "decision": "exclude",
+      "reason": "问题问招生人数，chosen COUNT(*)数注册记录。只读核查course_id=11有2条注册记录但只有1个不同student_id，实际存在重复学生。"
+    },
+    {
+      "id": "cspider_train_02592_controlled_2",
+      "prompt_id": "cspider_train_02592",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01915_controlled_2",
+      "prompt_id": "cspider_train_01915",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04906_controlled_2",
+      "prompt_id": "cspider_train_04906",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04156_controlled_1",
+      "prompt_id": "cspider_train_04156",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02687_controlled_2",
+      "prompt_id": "cspider_train_02687",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04493_controlled_1",
+      "prompt_id": "cspider_train_04493",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02803_controlled_2",
+      "prompt_id": "cspider_train_02803",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05068_controlled_1",
+      "prompt_id": "cspider_train_05068",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05068_controlled_2",
+      "prompt_id": "cspider_train_05068",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06525_controlled_1",
+      "prompt_id": "cspider_train_06525",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00493_controlled_1",
+      "prompt_id": "cspider_train_00493",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02084_controlled_2",
+      "prompt_id": "cspider_train_02084",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05637_controlled_2",
+      "prompt_id": "cspider_train_05637",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01183_controlled_1",
+      "prompt_id": "cspider_train_01183",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01183_controlled_2",
+      "prompt_id": "cspider_train_01183",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04131_controlled_1",
+      "prompt_id": "cspider_train_04131",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04131_controlled_2",
+      "prompt_id": "cspider_train_04131",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05861_controlled_1",
+      "prompt_id": "cspider_train_05861",
+      "decision": "exclude",
+      "reason": "中文“大量批次”等表达不自然，lot与大量的翻译含义混杂；高可信版本保守隔离，并非已经证明chosen错误。"
+    },
+    {
+      "id": "cspider_train_02679_controlled_1",
+      "prompt_id": "cspider_train_02679",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02679_controlled_2",
+      "prompt_id": "cspider_train_02679",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04991_controlled_2",
+      "prompt_id": "cspider_train_04991",
+      "decision": "exclude",
+      "reason": "中文“前3大规模班级”与College.enr所表示的学校招生规模未明确对齐，高可信版本保守隔离。"
+    },
+    {
+      "id": "cspider_train_03146_controlled_1",
+      "prompt_id": "cspider_train_03146",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03146_controlled_2",
+      "prompt_id": "cspider_train_03146",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02157_controlled_1",
+      "prompt_id": "cspider_train_02157",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02241_controlled_1",
+      "prompt_id": "cspider_train_02241",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06405_controlled_1",
+      "prompt_id": "cspider_train_06405",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02252_controlled_1",
+      "prompt_id": "cspider_train_02252",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02847_controlled_2",
+      "prompt_id": "cspider_train_02847",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01652_controlled_1",
+      "prompt_id": "cspider_train_01652",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05110_controlled_2",
+      "prompt_id": "cspider_train_05110",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03256_controlled_1",
+      "prompt_id": "cspider_train_03256",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00793_controlled_1",
+      "prompt_id": "cspider_train_00793",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06567_controlled_1",
+      "prompt_id": "cspider_train_06567",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03916_controlled_1",
+      "prompt_id": "cspider_train_03916",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03798_controlled_1",
+      "prompt_id": "cspider_train_03798",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01902_controlled_1",
+      "prompt_id": "cspider_train_01902",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02825_controlled_2",
+      "prompt_id": "cspider_train_02825",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02055_controlled_1",
+      "prompt_id": "cspider_train_02055",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03354_controlled_2",
+      "prompt_id": "cspider_train_03354",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06817_controlled_1",
+      "prompt_id": "cspider_train_06817",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02032_controlled_2",
+      "prompt_id": "cspider_train_02032",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05455_controlled_1",
+      "prompt_id": "cspider_train_05455",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01890_controlled_2",
+      "prompt_id": "cspider_train_01890",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01853_controlled_1",
+      "prompt_id": "cspider_train_01853",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01912_controlled_2",
+      "prompt_id": "cspider_train_01912",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03152_controlled_1",
+      "prompt_id": "cspider_train_03152",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03122_controlled_1",
+      "prompt_id": "cspider_train_03122",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01182_controlled_1",
+      "prompt_id": "cspider_train_01182",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04593_controlled_1",
+      "prompt_id": "cspider_train_04593",
+      "decision": "exclude",
+      "reason": "问题数事件，chosen COUNT(*)数关联行。实际product_id=45为2关联行/1事件，product_id=3为3行/2事件，不能认为关联行数等于事件数。"
+    },
+    {
+      "id": "cspider_train_06526_controlled_1",
+      "prompt_id": "cspider_train_06526",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02159_controlled_1",
+      "prompt_id": "cspider_train_02159",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04911_controlled_2",
+      "prompt_id": "cspider_train_04911",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04982_controlled_1",
+      "prompt_id": "cspider_train_04982",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01633_controlled_1",
+      "prompt_id": "cspider_train_01633",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01504_controlled_1",
+      "prompt_id": "cspider_train_01504",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01504_controlled_2",
+      "prompt_id": "cspider_train_01504",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02682_controlled_1",
+      "prompt_id": "cspider_train_02682",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03518_controlled_1",
+      "prompt_id": "cspider_train_03518",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00992_controlled_2",
+      "prompt_id": "cspider_train_00992",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02271_controlled_1",
+      "prompt_id": "cspider_train_02271",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02903_controlled_1",
+      "prompt_id": "cspider_train_02903",
+      "decision": "exclude",
+      "reason": "问题数机构论文，chosen数authorship关联行而非不同paperID；同一论文有多作者的署名记录可能放大计数。"
+    },
+    {
+      "id": "cspider_train_06128_controlled_1",
+      "prompt_id": "cspider_train_06128",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01024_controlled_2",
+      "prompt_id": "cspider_train_01024",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03431_controlled_1",
+      "prompt_id": "cspider_train_03431",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02902_controlled_1",
+      "prompt_id": "cspider_train_02902",
+      "decision": "exclude",
+      "reason": "问题数机构论文，chosen数authorship关联行而非不同paperID；同一论文有多作者的署名记录可能放大计数。"
+    },
+    {
+      "id": "cspider_train_06561_controlled_1",
+      "prompt_id": "cspider_train_06561",
+      "decision": "exclude",
+      "reason": "问题要求不同葡萄酒名称按价格排列，但同名实际对应不同价格，chosen DISTINCT Name ORDER BY Price未明确每个名称采用何价格；排序语义存在歧义。"
+    },
+    {
+      "id": "cspider_train_01662_controlled_2",
+      "prompt_id": "cspider_train_01662",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02511_controlled_1",
+      "prompt_id": "cspider_train_02511",
+      "decision": "exclude",
+      "reason": "问题问3到5星电影集合，chosen对Rating JOIN Movie返回10行却仅6种电影；未明确按评价记录输出，重复实体存在监督歧义。"
+    },
+    {
+      "id": "cspider_train_03050_controlled_2",
+      "prompt_id": "cspider_train_03050",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03956_controlled_1",
+      "prompt_id": "cspider_train_03956",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06217_controlled_1",
+      "prompt_id": "cspider_train_06217",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04496_controlled_2",
+      "prompt_id": "cspider_train_04496",
+      "decision": "exclude",
+      "reason": "“高于等级3”可指rank数值大于3，也可能指排名更好；缺少明确业务含义，高可信版本保守隔离。"
+    },
+    {
+      "id": "cspider_train_06603_controlled_2",
+      "prompt_id": "cspider_train_06603",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04000_controlled_2",
+      "prompt_id": "cspider_train_04000",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00236_controlled_2",
+      "prompt_id": "cspider_train_00236",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03405_controlled_1",
+      "prompt_id": "cspider_train_03405",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03405_controlled_2",
+      "prompt_id": "cspider_train_03405",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02680_controlled_1",
+      "prompt_id": "cspider_train_02680",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05346_controlled_2",
+      "prompt_id": "cspider_train_05346",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_06349_controlled_1",
+      "prompt_id": "cspider_train_06349",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05276_controlled_1",
+      "prompt_id": "cspider_train_05276",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05660_controlled_2",
+      "prompt_id": "cspider_train_05660",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02706_controlled_2",
+      "prompt_id": "cspider_train_02706",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02256_controlled_2",
+      "prompt_id": "cspider_train_02256",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01023_controlled_1",
+      "prompt_id": "cspider_train_01023",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03915_controlled_1",
+      "prompt_id": "cspider_train_03915",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03915_controlled_2",
+      "prompt_id": "cspider_train_03915",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02273_controlled_1",
+      "prompt_id": "cspider_train_02273",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02273_controlled_2",
+      "prompt_id": "cspider_train_02273",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_02473_controlled_1",
+      "prompt_id": "cspider_train_02473",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_03634_controlled_1",
+      "prompt_id": "cspider_train_03634",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_05366_controlled_1",
+      "prompt_id": "cspider_train_05366",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01858_controlled_1",
+      "prompt_id": "cspider_train_01858",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_00131_controlled_1",
+      "prompt_id": "cspider_train_00131",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04662_controlled_1",
+      "prompt_id": "cspider_train_04662",
+      "decision": "retain",
+      "reason": "已阅读中文问题、chosen及rejected的投影差异：问题明确要求的名称、数值或其他字段被替换为不同含义字段。通过助手表面语义审阅；需统一双方投影限定符以避免格式捷径，仍须执行检查，非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_01502_controlled_1",
+      "prompt_id": "cspider_train_01502",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    },
+    {
+      "id": "cspider_train_04715_controlled_1",
+      "prompt_id": "cspider_train_04715",
+      "decision": "retain",
+      "reason": "已阅读中文问题与正负SQL：chosen的输出对象、过滤和连接方向与问题表面意图一致；rejected将关联键改为不相应的真实字段，关系含义改变。通过助手表面语义审阅，仍须执行检查；非独立人工金标。"
+    }
+  ]
+}

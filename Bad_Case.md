@@ -1,6 +1,6 @@
 # Bad Case 与评测注意事项
 
-目前记录的是五题真实推理中发现的问题、工程问题及教学示例，不全部属于模型错误。完整验证集 Baseline 尚未运行。
+记录数据、推理、SFT、回放与DPO中的真实问题及教学示例，不全部属于模型错误。Baseline、SFT消融和DPO均已完成验证评价；最终2147题测试已完成，最新结果见文末。后文早期记录保留当时范围，最新DPO结果见文末。
 
 ## 1. 参考答案与数据库值不一致（真实样本）
 
@@ -120,7 +120,7 @@ assistant：训练时的参考 SQL / 推理时的模型输出
 - 评分与别名兼容：`evaluation/evaluate_sql.py`
 - 固定推理配置：`configs/base_inference.json`
 
-下一步：运行完整验证集 Baseline，再把实际模型错误按选表列、条件、JOIN、聚合等类别补充到这里。
+完整验证集Baseline及后续训练已完成，以下按实验阶段保留发现的问题。
 
 ## 完整 Baseline 新增实例
 
@@ -231,3 +231,92 @@ assistant：训练时的参考 SQL / 推理时的模型输出
 - 未要求输出顺序的TOP问题，如果正负仅结果排列不同，不作语义负例；两侧统一格式，避免引号等构造痕迹泄露标签。
 - 混合版699对、574题，含原104对自然错误；分层60项助手审阅不是全量人工金标。
 - 新最长2973 token，不能照搬1163-token八步试跑的DPO batch2显存结论。
+
+## DPO偏好准确率高，不等于正确SQL更容易生成
+
+教学示例：以下是同一问题下完整答案的假设概率，不是实际测量值。
+
+| 答案 | 冻结参考概率 | DPO后概率 | 相对参考的概率比 |
+| --- | ---: | ---: | ---: |
+| chosen | 0.40 | 0.30 | 0.75 |
+| rejected | 0.20 | 0.01 | 0.05 |
+
+当前sigmoid DPO的隐式奖励为 `beta × (策略log概率 − 参考log概率)`，偏好准确率判断chosen奖励是否高于rejected。上例0.75大于0.05，偏好指标判对，但chosen自身概率下降。它不等于独立生成SQL的正确率，也不直接要求chosen绝对概率高于rejected。
+
+真实日志：70步训练末尾一次记录的chosen/rejected平均奖励为-0.209/-1.647，偏好准确率约95.5%。说明该段统计中两边相对参考的平均log概率均下降、负例下降更多；不能外推所有题。95.5%不是独立留出准确率，也不是完整训练集的最终测量。
+
+结果：冻结SFT全量EX为681/1034，DPO为668/1034；来源一致子集494/703降至479/703。能拉开训练偏好不代表生成泛化改善，不能只继续增加轮数。
+
+证据：`experiments/cspider/mixed_preference_training/{summary.json,results.md}`；计算见`/home/SFT_project/LLaMA Factory/LlamaFactory/src/llamafactory/train/dpo/trainer.py`的`get_batch_loss_metrics`，奖励公式见当前TRL的`dpo_loss`。
+
+## 正式偏好对：漏掉明确过滤条件
+
+实际训练样本：`cspider_train_02492_clarified_pair_1`，movie_1库；来自真实模型输出对比。
+
+问题：排除导演字段为文本null的记录，找出只导演过一部电影的导演姓名。
+
+```sql
+-- chosen
+SELECT director FROM Movie
+WHERE director != "null"
+GROUP BY director HAVING count(*) = 1;
+-- rejected：漏掉过滤条件
+SELECT director FROM Movie
+GROUP BY director HAVING count(*) = 1;
+```
+
+这里是文本`"null"`，不能随意改成`IS NOT NULL`。原始训练文件保留完整Schema；本例仅展示问题和SQL。数据见`/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/mixed_semantic_v1/{train_preference.json,pairs.jsonl}`。
+
+## 偏好学会了但生成退步：待验证原因
+
+- 覆盖：699对中595对（约85%）为构造负例；训练仅547对，同题可能多对，不等于547种独立SQL能力。容易区分的排序、聚合错误可能掩盖真实JOIN等薄弱点。
+- 分布：部分问题为对齐SQL而改写；构造错误与实际生成错误不一定同分布，格式线索也可能成为捷径。已有格式统一不代表完全消除风险。
+- 标签：chosen可执行、与来源一致，都不能证明问题语义正确；参考歧义和结果偶合仍需检查。
+- 目标差异：训练给定完整答案计算概率，推理要逐token独立生成；压低指定负例未必提高正确答案，剩余概率也可能分给未列出的错误答案。
+- 过拟合与能力退化：窄数据重复学习可能提高训练偏好、同时损伤原能力；没有独立偏好留出结果，不能宣布偏好泛化已解决。
+- 更新强度：同批chosen追加SFT学习率5e-6降到1e-6，子集EX由474/703回到492/703，接近起点494/703。提示更新强度可能参与退化，不证明低学习率DPO一定有效。
+
+处理方向（尚未完成的新实验）：优先语义明确的原问题和真实模型负例，复核chosen、限制同题重复与题型失衡；训练偏好、留出偏好、独立SQL生成分别报告。不能提前把上述假设认定为已证实根因。
+
+## 普通回放控制题也可能含监督错误
+
+真实配对：派生题`cspider_train_06871_clarified`问美国航空，SQL筛选`American Airlines`；普通控制题`cspider_train_06872`仍问山东航空，却配相同SQL。两者每遍各重复4次，实际位于各组`reference.jsonl`第866—869行。
+
+“普通控制题”只表示从原训练池匹配，不代表语义审核正确。审计回放全量EX685/1034高于普通663，但子集488/703低于续训前494；不能宣称优于干净普通数据或稳定提升原模型。保留为探索性对照，不据此替换主模型。
+
+证据：`/data/SchemaTune-Qwen/datasets/processed/cspider_audited_replay/{audited_replay,uniform_replay}/reference.jsonl`；`experiments/cspider/audited_replay/results.md`。
+
+## 正式DPO显存与评价条件
+
+- 新训练最长2973 token，单卡batch2及batch1均实际OOM；双卡分别放策略和冻结SFT参考后完成70步、无优化器跳步。两卡不是一个自动合并的64GB显存池。
+- 统一batch32验证：冻结SFT/追加SFT/DPO的全量EX为65.86%/63.83%/64.60%；子集为70.27%/67.43%/68.14%。DPO优于本轮追加SFT，但没有超过起点。
+- 多次验证选模会增加乐观偏差；单种子小分差不等于显著稳定提升。最终测试保留到方案冻结，不根据测试结果调参；本项目EX不冒充官方Spider EX。
+
+
+## 偏好质量复核的新证据与最后一轮对照
+
+- 自然05599：warm有3条产品特性记录，却只有1个不同产品，chosen的COUNT(*)错误纳入；04595：Men suits有2条产品事件记录，却只有1个不同事件。两条均排除，不再只假设chosen可能有问题。
+- 构造02038先JOIN后LIMIT3不等于先选3家公司；02900等把署名行数当论文数；04750日期文本直接相减不等于真实时长，当前结果偶合同样不能证明标签正确。
+- 140对投影候选中101对仅负例额外加表限定符，存在标签捷径。新版简单单表双方统一写法，并确认各自执行结果未变；格式统一不能代替语义审核。
+- 02109复核纠正：rejected实际报ambiguous column name: role_code，不是纯列顺序错误，故保留；02851子查询地址列实际NOT NULL，不能见NOT IN就一刀切剔除。
+- 本轮实审300对候选，进一步去重/执行核对/平衡后160对（训练118、内部留出42），自然与构造各一半，仍为银标。两组DPO仅学习率5e-6/1e-6不同，各16步约两遍；与旧70步比较还包含数据量与预算变化，不能孤立证明质量修正的因果收益。
+
+进度及最终结果：experiments/cspider/preference_quality/；原数据及参考答案不覆盖。
+
+## 质控DPO完成后的修复与退步
+
+- A（5e-6）全量689/1034、子集498/703，较同条件冻结SFT净多8/4题；B（1e-6）净多3/1题。A全量修复14却新增退步6，不能只展示修复。
+- A修复00056：pet_type改回真实pettype；修复00033：按concert_name分组改为concert_id。退步00270：district被改为LOCATION；退步00135：年份过滤被改为车型过滤并多加JOIN（均为cspider_dev样本）。
+- 42对内部留出，两组训练后偏好准确率均73.81%；chosen平均logp变化A+0.5842/B+0.1884，rejected为-0.4948/-0.0252。该诊断不是SQL生成正确率，初始策略/合并参考精度差异仍存在。
+- 训练步数从旧70改为16，数据规模、类别和格式也改变。新版小幅正向成绩不证明清洗单项有效、问题已全部解决或跨种子显著稳定；最终测试仍需在方案冻结后统一进行。
+
+完整结果与选择记录：experiments/cspider/preference_quality/{results.md,selection.json}。
+
+## 最终测试与解释边界
+
+- 测试前冻结Base/SFT/DPO，2147题/40库；全量EX依次53.47%/58.22%/59.48%。DPO对SFT修复47、退步20，净多27题，不能只展示修复；相对Base累计净多129题。
+- 测试来源一致子集是2092题（97.44%覆盖），不是验证的703题；不得混用分母或把验证到测试分数下降直接归因于模型变化。
+- DPO可执行率95.99%仍低于Base97.90%，EX收益不等于各维度都提升。单种子与公开基准污染限制仍在，未开展跨种子或数据库聚类显著性复验。
+- 三模型无缺失、参考全正常执行、batch32及末批3完全一致，无OOM回退；冻结权重哈希未变。结果只用于最终报告，不反过来调整模型或数据。
+
+结果：experiments/cspider/final_test/results.md；冻结证据：protocol.json；交付入口：README.md与docs/REPRODUCE.md。

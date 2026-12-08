@@ -1,0 +1,837 @@
+{
+  "status": "completed",
+  "pid": 4181610,
+  "protocol_sha256": "41718d4c4a69efc00a2deb03892243ac0f37e5b07f2958e6aea12c92d86426c4",
+  "test_file_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+  "test_rows": 2147,
+  "test_databases": 40,
+  "estimated_minutes": [
+    30,
+    60
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "requested_batch": 32,
+      "actual_batch_sizes": {
+        "base_model": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          3
+        ],
+        "dpo_model": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          3
+        ],
+        "sft_model": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          3
+        ]
+      },
+      "batch_changes": {
+        "base_model": [],
+        "dpo_model": [],
+        "sft_model": []
+      }
+    }
+  ],
+  "selected_attempt": 1,
+  "model_directories": {
+    "base_model": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/base_model",
+    "dpo_model": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model",
+    "sft_model": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/sft_model"
+  },
+  "metrics": {
+    "base_model": {
+      "total": 2147,
+      "executable_count": 2102,
+      "execution_match_count": 1148,
+      "em_count": 296,
+      "executable_rate": 0.9790405216581276,
+      "execution_accuracy": 0.5346995808104331,
+      "spider_em": 0.13786679087098277,
+      "spider_em_normalized": 0.3782021425244527,
+      "em_normalized_status_counts": {
+        "ok": 1381,
+        "prediction_parse_error": 741,
+        "gold_parse_error": 21,
+        "invalid_single_query": 4
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 2102,
+        "error": 45
+      },
+      "gold_status_counts": {
+        "ok": 2147
+      },
+      "em_status_counts": {
+        "ok": 402,
+        "prediction_parse_error": 1741,
+        "invalid_single_query": 4
+      },
+      "reliable_execution_subset": {
+        "total": 2092,
+        "coverage": 0.9743828598043782,
+        "execution_match_count": 1127,
+        "execution_accuracy": 0.5387189292543021,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "test",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/base_model/evaluation_gold.jsonl",
+      "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/base_model/predictions.jsonl",
+      "predictions_sha256": "979447c5fd306f6f9184dfbffaae159638f27f4de1e3298a767826e069f393fb",
+      "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+        "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+        "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+        "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+        "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+        "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+        "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+        "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+        "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+        "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+        "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+        "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+        "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+        "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+        "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+        "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+        "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+        "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+        "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+        "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+        "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+        "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+        "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+        "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+        "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+        "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+        "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+        "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+        "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+        "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+        "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+        "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+        "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+        "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+        "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+        "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "sft_model": {
+      "total": 2147,
+      "executable_count": 2060,
+      "execution_match_count": 1250,
+      "em_count": 1313,
+      "executable_rate": 0.95947834187238,
+      "execution_accuracy": 0.5822077317186772,
+      "spider_em": 0.6115510013972986,
+      "spider_em_normalized": 0.607824871914299,
+      "em_normalized_status_counts": {
+        "ok": 2019,
+        "prediction_parse_error": 104,
+        "gold_parse_error": 21,
+        "invalid_single_query": 3
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 2060,
+        "error": 87
+      },
+      "gold_status_counts": {
+        "ok": 2147
+      },
+      "em_status_counts": {
+        "ok": 2046,
+        "prediction_parse_error": 98,
+        "invalid_single_query": 3
+      },
+      "reliable_execution_subset": {
+        "total": 2092,
+        "coverage": 0.9743828598043782,
+        "execution_match_count": 1222,
+        "execution_accuracy": 0.5841300191204589,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "test",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/sft_model/evaluation_gold.jsonl",
+      "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/sft_model/predictions.jsonl",
+      "predictions_sha256": "70374a2c26fa09ce665033974221d801ccf7578cffb16a6151f84c925a6d9aa2",
+      "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+        "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+        "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+        "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+        "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+        "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+        "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+        "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+        "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+        "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+        "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+        "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+        "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+        "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+        "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+        "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+        "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+        "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+        "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+        "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+        "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+        "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+        "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+        "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+        "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+        "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+        "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+        "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+        "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+        "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+        "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+        "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+        "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+        "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+        "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+        "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "dpo_model": {
+      "total": 2147,
+      "executable_count": 2061,
+      "execution_match_count": 1277,
+      "em_count": 1316,
+      "executable_rate": 0.959944108057755,
+      "execution_accuracy": 0.5947834187238007,
+      "spider_em": 0.6129482999534234,
+      "spider_em_normalized": 0.6092221704704238,
+      "em_normalized_status_counts": {
+        "ok": 2014,
+        "prediction_parse_error": 110,
+        "gold_parse_error": 21,
+        "invalid_single_query": 2
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 2061,
+        "error": 86
+      },
+      "gold_status_counts": {
+        "ok": 2147
+      },
+      "em_status_counts": {
+        "ok": 2042,
+        "prediction_parse_error": 103,
+        "invalid_single_query": 2
+      },
+      "reliable_execution_subset": {
+        "total": 2092,
+        "coverage": 0.9743828598043782,
+        "execution_match_count": 1248,
+        "execution_accuracy": 0.5965583173996176,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "test",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model/evaluation_gold.jsonl",
+      "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model/predictions.jsonl",
+      "predictions_sha256": "d76d4347fb61d390a2504c421eac899fe56a158dd2fd8fd8d0e42f10bc29b834",
+      "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+        "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+        "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+        "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+        "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+        "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+        "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+        "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+        "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+        "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+        "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+        "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+        "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+        "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+        "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+        "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+        "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+        "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+        "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+        "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+        "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+        "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+        "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+        "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+        "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+        "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+        "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+        "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+        "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+        "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+        "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+        "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+        "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+        "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+        "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+        "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    }
+  },
+  "comparisons": {
+    "base_model_vs_sft_model": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/base_model",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/sft_model",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 1,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.9790405216581276,
+          "candidate": 0.95947834187238,
+          "change_percentage_points": -1.956217978574759
+        },
+        "execution_accuracy": {
+          "baseline": 0.5346995808104331,
+          "candidate": 0.5822077317186772,
+          "change_percentage_points": 4.750815090824412
+        },
+        "spider_em": {
+          "baseline": 0.13786679087098277,
+          "candidate": 0.6115510013972986,
+          "change_percentage_points": 47.36842105263158
+        },
+        "spider_em_normalized": {
+          "baseline": 0.3782021425244527,
+          "candidate": 0.607824871914299,
+          "change_percentage_points": 22.96227293898463
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.5387189292543021,
+          "candidate": 0.5841300191204589,
+          "total": 2092,
+          "coverage": 0.9743828598043782,
+          "baseline_correct": 1127,
+          "candidate_correct": 1222,
+          "change_percentage_points": 4.541108986615683
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 979,
+        "regressed": 169,
+        "fixed": 271,
+        "both_wrong": 728
+      },
+      "reliable_subset_changes": {
+        "both_correct": 958,
+        "regressed": 169,
+        "fixed": 264,
+        "both_wrong": 701
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 1381,
+          "prediction_parse_error": 741,
+          "gold_parse_error": 21,
+          "invalid_single_query": 4
+        },
+        "candidate": {
+          "ok": 2019,
+          "prediction_parse_error": 104,
+          "gold_parse_error": 21,
+          "invalid_single_query": 3
+        }
+      }
+    },
+    "base_model_vs_dpo_model": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/base_model",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 0,
+        "candidate": 0,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.9790405216581276,
+          "candidate": 0.959944108057755,
+          "change_percentage_points": -1.909641360037262
+        },
+        "execution_accuracy": {
+          "baseline": 0.5346995808104331,
+          "candidate": 0.5947834187238007,
+          "change_percentage_points": 6.008383791336758
+        },
+        "spider_em": {
+          "baseline": 0.13786679087098277,
+          "candidate": 0.6129482999534234,
+          "change_percentage_points": 47.50815090824406
+        },
+        "spider_em_normalized": {
+          "baseline": 0.3782021425244527,
+          "candidate": 0.6092221704704238,
+          "change_percentage_points": 23.10200279459711
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.5387189292543021,
+          "candidate": 0.5965583173996176,
+          "total": 2092,
+          "coverage": 0.9743828598043782,
+          "baseline_correct": 1127,
+          "candidate_correct": 1248,
+          "change_percentage_points": 5.7839388145315525
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 993,
+        "fixed": 284,
+        "regressed": 155,
+        "both_wrong": 715
+      },
+      "reliable_subset_changes": {
+        "both_correct": 972,
+        "fixed": 276,
+        "regressed": 155,
+        "both_wrong": 689
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 1381,
+          "prediction_parse_error": 741,
+          "gold_parse_error": 21,
+          "invalid_single_query": 4
+        },
+        "candidate": {
+          "ok": 2014,
+          "prediction_parse_error": 110,
+          "gold_parse_error": 21,
+          "invalid_single_query": 2
+        }
+      }
+    },
+    "sft_model_vs_dpo_model": {
+      "baseline": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/sft_model",
+      "candidate": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model",
+      "conditions_match": true,
+      "metrics_directory_name": "metrics_timeout10",
+      "runtime_gpu_placement": {
+        "baseline": 1,
+        "candidate": 0,
+        "gpu_name": "Tesla V100-PCIE-32GB"
+      },
+      "metrics": {
+        "executable_rate": {
+          "baseline": 0.95947834187238,
+          "candidate": 0.959944108057755,
+          "change_percentage_points": 0.04657661853749717
+        },
+        "execution_accuracy": {
+          "baseline": 0.5822077317186772,
+          "candidate": 0.5947834187238007,
+          "change_percentage_points": 1.257568700512346
+        },
+        "spider_em": {
+          "baseline": 0.6115510013972986,
+          "candidate": 0.6129482999534234,
+          "change_percentage_points": 0.1397298556124804
+        },
+        "spider_em_normalized": {
+          "baseline": 0.607824871914299,
+          "candidate": 0.6092221704704238,
+          "change_percentage_points": 0.1397298556124804
+        },
+        "reliable_subset_execution_accuracy": {
+          "baseline": 0.5841300191204589,
+          "candidate": 0.5965583173996176,
+          "total": 2092,
+          "coverage": 0.9743828598043782,
+          "baseline_correct": 1222,
+          "candidate_correct": 1248,
+          "change_percentage_points": 1.24282982791587
+        }
+      },
+      "full_set_changes": {
+        "both_correct": 1230,
+        "fixed": 47,
+        "both_wrong": 850,
+        "regressed": 20
+      },
+      "reliable_subset_changes": {
+        "both_correct": 1202,
+        "fixed": 46,
+        "both_wrong": 824,
+        "regressed": 20
+      },
+      "parser_status": {
+        "baseline": {
+          "ok": 2019,
+          "prediction_parse_error": 104,
+          "gold_parse_error": 21,
+          "invalid_single_query": 3
+        },
+        "candidate": {
+          "ok": 2014,
+          "prediction_parse_error": 110,
+          "gold_parse_error": 21,
+          "invalid_single_query": 2
+        }
+      }
+    }
+  },
+  "frozen_adapters_unchanged": true
+}

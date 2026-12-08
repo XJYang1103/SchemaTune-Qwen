@@ -1,0 +1,659 @@
+{
+  "scope": "对mixed_semantic_v1内104条自然模型偏好对/88个不同prompt逐条阅读中文问题与双方SQL；必要时只读实际SQLite Schema与结果核对。不评阅595条程序构造对，不使用项目验证/测试答案，不宣称全面业务语义证明。",
+  "reviewed_pairs": 104,
+  "reviewed_prompts": 88,
+  "independent_human_certification": false,
+  "source_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/mixed_semantic_v1/pairs.jsonl",
+  "summary": {
+    "retain": 97,
+    "exclude": 7
+  },
+  "evidence": [
+    {
+      "prompt_id": "cspider_train_05599",
+      "finding": "Product_Characteristics重复(product_id=11,characteristic_id=3)；按特性名称统计：fast 6行/5产品，slow 4行/4产品，warm 3行/1产品。COUNT(*)>=2返回warm，但COUNT(DISTINCT product_id)>=2不返回warm。"
+    },
+    {
+      "prompt_id": "cspider_train_04595",
+      "finding": "Products_in_Events存在重复(product=3,event=7)和(product=45,event=4)；Men suits 2关联/1事件，被chosen错误纳入。"
+    },
+    {
+      "prompt_id": "cspider_train_02851_clarified",
+      "finding": "Employees.employee_address_id声明NOT NULL；当前Employees15行，NULL为0。"
+    },
+    {
+      "prompt_id": "cspider_train_02109_clarified",
+      "finding": "实际执行rejected返回OperationalError: ambiguous column name: role_code，不能归为纯输出列顺序差异。"
+    },
+    {
+      "prompt_id": "cspider_train_01297",
+      "finding": "Player_Attributes每球员2至56条带date的属性记录，中文问题未指定时间与平均粒度。"
+    }
+  ],
+  "records": [
+    {
+      "id": "cspider_train_02492_clarified_pair_1",
+      "prompt_id": "cspider_train_02492_clarified",
+      "decision": "retain",
+      "reason": "问题明确排除director为文本null的记录，预测漏掉该过滤条件。"
+    },
+    {
+      "id": "cspider_train_01177_clarified_pair_1",
+      "prompt_id": "cspider_train_01177_clarified",
+      "decision": "retain",
+      "reason": "要求同时输出最低与最高两个聚合值，预测却返回最小的两条原始记录，列数和聚合目标都不同。"
+    },
+    {
+      "id": "cspider_train_04611_clarified_pair_1",
+      "prompt_id": "cspider_train_04611_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_01674_clarified_pair_1",
+      "prompt_id": "cspider_train_01674_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_06607_clarified_pair_1",
+      "prompt_id": "cspider_train_06607_clarified",
+      "decision": "retain",
+      "reason": "要求排除拥有任何至少15站台车站的地点；逐行筛number_of_platforms<15不能排除同地点另一大型车站。"
+    },
+    {
+      "id": "cspider_train_06607_clarified_pair_2",
+      "prompt_id": "cspider_train_06607_clarified",
+      "decision": "retain",
+      "reason": "地点层面排除任意大型车站所在地点不能化为仅保留小车站再去重。"
+    },
+    {
+      "id": "cspider_train_06165_clarified_pair_1",
+      "prompt_id": "cspider_train_06165_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_04107_clarified_pair_1",
+      "prompt_id": "cspider_train_04107_clarified",
+      "decision": "retain",
+      "reason": "问题明确仅输出公司名和员工名，预测额外输出Year_working；不是仅交换两列。"
+    },
+    {
+      "id": "cspider_train_01278_clarified_pair_1",
+      "prompt_id": "cspider_train_01278_clarified",
+      "decision": "retain",
+      "reason": "问题按capacity_percentage>100筛场馆且不再求平均，预测改为按平均人数聚合并过滤，字段和粒度均改变。"
+    },
+    {
+      "id": "cspider_train_02771_clarified_pair_1",
+      "prompt_id": "cspider_train_02771_clarified",
+      "decision": "retain",
+      "reason": "问题要Comptroller审计长，预测选Attorney_General司法部长，输出字段语义错误。"
+    },
+    {
+      "id": "cspider_train_02771_clarified_pair_2",
+      "prompt_id": "cspider_train_02771_clarified",
+      "decision": "retain",
+      "reason": "题目审计长Comptroller被换成attorney_general。"
+    },
+    {
+      "id": "cspider_train_06855_clarified_pair_1",
+      "prompt_id": "cspider_train_06855_clarified",
+      "decision": "retain",
+      "reason": "问题只要机场数>1的城市，预测缺HAVING条件。"
+    },
+    {
+      "id": "cspider_train_06871_clarified_pair_1",
+      "prompt_id": "cspider_train_06871_clarified",
+      "decision": "retain",
+      "reason": "问题指名American Airlines这一家公司，预测以USA国家代替公司实体，筛选集合不同。"
+    },
+    {
+      "id": "cspider_train_06871_clarified_pair_2",
+      "prompt_id": "cspider_train_06871_clarified",
+      "decision": "retain",
+      "reason": "指名American Airlines公司被换为航司国家US。"
+    },
+    {
+      "id": "cspider_train_06789_clarified_pair_1",
+      "prompt_id": "cspider_train_06789_clarified",
+      "decision": "retain",
+      "reason": "题目要求未满20岁并参加过任意活动，预测额外指定Fishing与Hiking，缩窄活动范围。"
+    },
+    {
+      "id": "cspider_train_06789_clarified_pair_2",
+      "prompt_id": "cspider_train_06789_clarified",
+      "decision": "retain",
+      "reason": "题目要求未满20岁参与任意活动，预测要求同时参加football和dancing并漏掉年龄限制。"
+    },
+    {
+      "id": "cspider_train_03556_clarified_pair_1",
+      "prompt_id": "cspider_train_03556_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_03556_clarified_pair_2",
+      "prompt_id": "cspider_train_03556_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_03382_clarified_pair_1",
+      "prompt_id": "cspider_train_03382_clarified",
+      "decision": "retain",
+      "reason": "要求按points得分筛选，预测使用Apps出场数；不止输出列顺序差异。"
+    },
+    {
+      "id": "cspider_train_03382_clarified_pair_2",
+      "prompt_id": "cspider_train_03382_clarified",
+      "decision": "retain",
+      "reason": "问题得分points<30被替换为Apps出场数<30。"
+    },
+    {
+      "id": "cspider_train_04814_clarified_pair_1",
+      "prompt_id": "cspider_train_04814_clarified",
+      "decision": "retain",
+      "reason": "不超过30岁包含30岁，预测Age<30漏掉边界。"
+    },
+    {
+      "id": "cspider_train_05871_clarified_pair_1",
+      "prompt_id": "cspider_train_05871_clarified",
+      "decision": "retain",
+      "reason": "批次与交易的关联应经过Transactions_Lots，预测直接以lot_id=transaction_id连接，不是该Schema声明的关联。"
+    },
+    {
+      "id": "cspider_train_05871_clarified_pair_2",
+      "prompt_id": "cspider_train_05871_clarified",
+      "decision": "retain",
+      "reason": "批次与交易应经Transactions_Lots关联，预测以lot_id=transaction_id直接连接。"
+    },
+    {
+      "id": "cspider_train_03312_clarified_pair_1",
+      "prompt_id": "cspider_train_03312_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_03312_clarified_pair_2",
+      "prompt_id": "cspider_train_03312_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_01974_clarified_pair_1",
+      "prompt_id": "cspider_train_01974_clarified",
+      "decision": "retain",
+      "reason": "要求按产品排除booked_amount>200的预订，预测变为聚合count>200并对两个总数作EXCEPT，语义不同。"
+    },
+    {
+      "id": "cspider_train_01974_clarified_pair_2",
+      "prompt_id": "cspider_train_01974_clarified",
+      "decision": "retain",
+      "reason": "要求按产品和booked_amount排除，预测按product_type_code整类排除并使用booked_count，筛选对象改变。"
+    },
+    {
+      "id": "cspider_train_00840_clarified_pair_1",
+      "prompt_id": "cspider_train_00840_clarified",
+      "decision": "retain",
+      "reason": "要求每个专辑编号一行，预测未GROUP BY或DISTINCT导致多曲目专辑重复。"
+    },
+    {
+      "id": "cspider_train_01386_clarified_pair_1",
+      "prompt_id": "cspider_train_01386_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_01386_clarified_pair_2",
+      "prompt_id": "cspider_train_01386_clarified",
+      "decision": "retain",
+      "reason": "题目只指定2008年，预测额外限制Fall学期，漏掉其他学期。"
+    },
+    {
+      "id": "cspider_train_01387_clarified_pair_1",
+      "prompt_id": "cspider_train_01387_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_01387_clarified_pair_2",
+      "prompt_id": "cspider_train_01387_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_03951_clarified_pair_1",
+      "prompt_id": "cspider_train_03951_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_03951_clarified_pair_2",
+      "prompt_id": "cspider_train_03951_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_06498_clarified_pair_1",
+      "prompt_id": "cspider_train_06498_clarified",
+      "decision": "retain",
+      "reason": "单个项目工时>300被替换成连接后按名称sum(hours)>300，受分配记录重复影响，筛选条件不同。"
+    },
+    {
+      "id": "cspider_train_06498_clarified_pair_2",
+      "prompt_id": "cspider_train_06498_clarified",
+      "decision": "retain",
+      "reason": "项目本身hours>300被改成连接后sum(hours)>300，连接重复会改变筛选。"
+    },
+    {
+      "id": "cspider_train_00950_clarified_pair_1",
+      "prompt_id": "cspider_train_00950_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_06202_clarified_pair_1",
+      "prompt_id": "cspider_train_06202_clarified",
+      "decision": "retain",
+      "reason": "问题要所发行专辑的Issue_Date，预测改为artist表的Famous_Release_date，字段和对象不同。"
+    },
+    {
+      "id": "cspider_train_05483_clarified_pair_1",
+      "prompt_id": "cspider_train_05483_clarified",
+      "decision": "retain",
+      "reason": "总统选票President_VOTE被换成班级总统选票CLASS_PRESIDENT_VOTE，对应不同角色。"
+    },
+    {
+      "id": "cspider_train_02356_clarified_pair_1",
+      "prompt_id": "cspider_train_02356_clarified",
+      "decision": "retain",
+      "reason": "要求按学校求1998至2002学位总数，预测只列各年degrees，未求和分组。"
+    },
+    {
+      "id": "cspider_train_02109_clarified_pair_1",
+      "prompt_id": "cspider_train_02109_clarified",
+      "decision": "retain",
+      "reason": "问题明确角色描述、代码、人数，chosen匹配；rejected除了排列变化，还因两表都含role_code而实际报ambiguous column name: role_code。已实际执行核对，不能误记为纯列顺序负例。"
+    },
+    {
+      "id": "cspider_train_02857_clarified_pair_1",
+      "prompt_id": "cspider_train_02857_clarified",
+      "decision": "retain",
+      "reason": "要求统计customer_addresses关联记录，预测直接数Addresses行，未使用客户地址关联表。"
+    },
+    {
+      "id": "cspider_train_02851_clarified_pair_1",
+      "prompt_id": "cspider_train_02851_clarified",
+      "decision": "retain",
+      "reason": "按地址实体排除员工使用地址，chosen按address_id排除，rejected从Employees取不存在state_province_county。实际Employees.employee_address_id声明INTEGER NOT NULL且当前0个NULL，本例NOT IN无该子查询NULL陷阱，不因关键字一刀切排除。"
+    },
+    {
+      "id": "cspider_train_04562_clarified_pair_1",
+      "prompt_id": "cspider_train_04562_clarified",
+      "decision": "retain",
+      "reason": "chosen为已审阅派生问题的参考SQL且非空可执行；rejected有确定执行错误；不以EX0或EM0直接标负。"
+    },
+    {
+      "id": "cspider_train_04093_pair_1",
+      "prompt_id": "cspider_train_04093",
+      "decision": "retain",
+      "reason": "问题明确教师姓名，chosen按教室连接学生与教师，rejected把真实firstname/lastname改为不存在的first_name/last_name；偏好明确。"
+    },
+    {
+      "id": "cspider_train_00784_pair_1",
+      "prompt_id": "cspider_train_00784",
+      "decision": "retain",
+      "reason": "要求比赛名、日期与赛道名，chosen分别取race和track字段，rejected把比赛名换成赛道名；不是纯列交换。"
+    },
+    {
+      "id": "cspider_train_01156_pair_1",
+      "prompt_id": "cspider_train_01156",
+      "decision": "retain",
+      "reason": "问全部健美运动员姓名，chosen连接人物姓名，rejected无依据增加Total>2000筛选。"
+    },
+    {
+      "id": "cspider_train_00251_pair_1",
+      "prompt_id": "cspider_train_00251",
+      "decision": "retain",
+      "reason": "要求演员姓名与音乐剧名，chosen字段对应；rejected输出音乐剧名和角色，漏演员姓名。"
+    },
+    {
+      "id": "cspider_train_01131_pair_1",
+      "prompt_id": "cspider_train_01131",
+      "decision": "retain",
+      "reason": "要求登山者名与山高，chosen按所属表取列，rejected将Name与Height归错表。"
+    },
+    {
+      "id": "cspider_train_01175_pair_1",
+      "prompt_id": "cspider_train_01175",
+      "decision": "retain",
+      "reason": "要求选票降序，chosen选Votes并降序，rejected选Date；字段含义不同。"
+    },
+    {
+      "id": "cspider_train_02414_pair_1",
+      "prompt_id": "cspider_train_02414",
+      "decision": "retain",
+      "reason": "最高支持率候选人姓名性别，chosen从people取name/sex，rejected从candidate取不存在sex；偏好明确。"
+    },
+    {
+      "id": "cspider_train_01746_pair_1",
+      "prompt_id": "cspider_train_01746",
+      "decision": "retain",
+      "reason": "问全部体操运动员姓名，rejected无依据增加自由体操分数>9.5条件。"
+    },
+    {
+      "id": "cspider_train_00660_pair_1",
+      "prompt_id": "cspider_train_00660",
+      "decision": "retain",
+      "reason": "要求编辑姓名年龄和期刊主题并按主题升序，chosen归属正确，rejected从journal_committee取Theme导致错误。"
+    },
+    {
+      "id": "cspider_train_01318_pair_1",
+      "prompt_id": "cspider_train_01318",
+      "decision": "retain",
+      "reason": "会员姓名来自member、地点来自performance，chosen连接完整，rejected从关系表取会员名且漏member连接。"
+    },
+    {
+      "id": "cspider_train_01676_pair_1",
+      "prompt_id": "cspider_train_01676",
+      "decision": "retain",
+      "reason": "要求2009年前票价平均、最小、最大三个值，chosen匹配，rejected额外COUNT(*)；额外输出字段而非只列交换。"
+    },
+    {
+      "id": "cspider_train_03402_pair_1",
+      "prompt_id": "cspider_train_03402",
+      "decision": "retain",
+      "reason": "家具名称与制造关联上的售价，chosen从furniture及furniture_manufacte取值，rejected从manufacturer取售价归属错误。"
+    },
+    {
+      "id": "cspider_train_00351_pair_1",
+      "prompt_id": "cspider_train_00351",
+      "decision": "retain",
+      "reason": "明确飞机ID=12，chosen筛aid，rejected筛distance=12，条件列错误。"
+    },
+    {
+      "id": "cspider_train_06166_pair_1",
+      "prompt_id": "cspider_train_06166",
+      "decision": "retain",
+      "reason": "音乐节日期来自music_festival、登顶周数来自volume，chosen连接对应，rejected将Weeks_on_top归错表。"
+    },
+    {
+      "id": "cspider_train_04106_pair_1",
+      "prompt_id": "cspider_train_04106",
+      "decision": "retain",
+      "reason": "公司名与员工名需经employment连接people/company，chosen完整，rejected漏people且从employment取Name。"
+    },
+    {
+      "id": "cspider_train_06001_pair_1",
+      "prompt_id": "cspider_train_06001",
+      "decision": "retain",
+      "reason": "问题计数学生，chosen按StuID去重，rejected计SportsInfo行会把多运动同一学生重复计数。"
+    },
+    {
+      "id": "cspider_train_06019_pair_1",
+      "prompt_id": "cspider_train_06019",
+      "decision": "retain",
+      "reason": "奖学金学生参与最多的运动，chosen使用SportsInfo运动及奖学金标记；实际当前数据无重复StuID/SportName，rejected归错运动字段到Student。仍不宣称未约束的关联在所有数据库实例永不重复。"
+    },
+    {
+      "id": "cspider_train_06998_pair_1",
+      "prompt_id": "cspider_train_06998",
+      "decision": "retain",
+      "reason": "问1999年电影对应公司，chosen按movie关联及年份筛选，rejected额外要求同时有同年读书会，缩窄范围。"
+    },
+    {
+      "id": "cspider_train_01037_pair_1",
+      "prompt_id": "cspider_train_01037",
+      "decision": "retain",
+      "reason": "手机硬件型号对应芯片WiFi与屏幕类型，chosen覆盖chip_model/phone/screen_mode，rejected把WiFi归到phone。"
+    },
+    {
+      "id": "cspider_train_05737_pair_1",
+      "prompt_id": "cspider_train_05737",
+      "decision": "retain",
+      "reason": "各宿舍学生平均年龄，chosen连接student/lives_in/dorm且输出宿舍名，rejected把宿舍名归到Lives_in。当前数据无重复stuid/dormid。"
+    },
+    {
+      "id": "cspider_train_05737_pair_2",
+      "prompt_id": "cspider_train_05737",
+      "decision": "retain",
+      "reason": "各宿舍学生平均年龄，chosen连接student/lives_in/dorm且输出宿舍名，rejected把宿舍名归到Lives_in。当前数据无重复stuid/dormid。"
+    },
+    {
+      "id": "cspider_train_05409_pair_1",
+      "prompt_id": "cspider_train_05409",
+      "decision": "exclude",
+      "reason": "中文问题“开店时间至少有两个的营业年”表达含混，chosen解释为至少两家分支开业的年份；本轮高可信版本不依赖该解释，保守排除。"
+    },
+    {
+      "id": "cspider_train_05421_pair_1",
+      "prompt_id": "cspider_train_05421",
+      "decision": "retain",
+      "reason": "要求会员和分支机构名称并按注册年排序，chosen连接完整，rejected漏会员且输出分支ID代替会员名。"
+    },
+    {
+      "id": "cspider_train_04879_pair_1",
+      "prompt_id": "cspider_train_04879",
+      "decision": "retain",
+      "reason": "球员队伍与学校地点，chosen匹配，rejected多输出未要求School_id；不只是列交换。"
+    },
+    {
+      "id": "cspider_train_04878_pair_1",
+      "prompt_id": "cspider_train_04878",
+      "decision": "retain",
+      "reason": "球员队伍和学校所在地，chosen匹配，rejected引入不存在school_details及字段；偏好明确。"
+    },
+    {
+      "id": "cspider_train_04927_pair_1",
+      "prompt_id": "cspider_train_04927",
+      "decision": "exclude",
+      "reason": "中文问题“每分钟颜色的平均页数的数量”语义不清，可能指均值或数量；chosen选AVG但问题不足以可靠确定偏好，保守排除。"
+    },
+    {
+      "id": "cspider_train_05805_pair_1",
+      "prompt_id": "cspider_train_05805",
+      "decision": "retain",
+      "reason": "要求不同投诉类型代码数量，chosen COUNT DISTINCT，rejected分组返回每类记录数，聚合任务不同。"
+    },
+    {
+      "id": "cspider_train_06419_pair_1",
+      "prompt_id": "cspider_train_06419",
+      "decision": "retain",
+      "reason": "要求文档类型代码，chosen输出code，rejected输出name，字段语义不同。"
+    },
+    {
+      "id": "cspider_train_06449_pair_1",
+      "prompt_id": "cspider_train_06449",
+      "decision": "retain",
+      "reason": "要求预算类型代码描述及文档ID，chosen连接对应，rejected使用未定义T3且字段归属错。"
+    },
+    {
+      "id": "cspider_train_06394_pair_1",
+      "prompt_id": "cspider_train_06394",
+      "decision": "retain",
+      "reason": "要求结算单ID、结算单详情、账户详情，chosen三列完整，rejected漏ID；非纯输出排列。"
+    },
+    {
+      "id": "cspider_train_03800_pair_1",
+      "prompt_id": "cspider_train_03800",
+      "decision": "retain",
+      "reason": "要求测试结果及计数并降序，chosen两列完整，rejected漏计数。"
+    },
+    {
+      "id": "cspider_train_05599_pair_1",
+      "prompt_id": "cspider_train_05599",
+      "decision": "exclude",
+      "reason": "确定chosen监督错误：问题要求至少两个产品的特性，Product_Characteristics实际存在重复产品特性关联；COUNT(*)会错误纳入warm（3条关联但仅1个不同产品），应按产品去重计数。本轮排除，不自动更改原答案。"
+    },
+    {
+      "id": "cspider_train_01543_pair_1",
+      "prompt_id": "cspider_train_01543",
+      "decision": "retain",
+      "reason": "要求不同索赔结果代码数，chosen实际表Claims_Processing，rejected拼成不存在CLAIM_PROCESSING。"
+    },
+    {
+      "id": "cspider_train_03222_pair_1",
+      "prompt_id": "cspider_train_03222",
+      "decision": "exclude",
+      "reason": "问题依次说最高、最低、平均，chosen投影为最高、平均、最低，存在参考投影顺序与问句不对应；rejected虽使用不存在gpa，但不能据此强制接受chosen，保守排除。"
+    },
+    {
+      "id": "cspider_train_03309_pair_1",
+      "prompt_id": "cspider_train_03309",
+      "decision": "retain",
+      "reason": "教师名与授课课程代码应经CLASS.prof_num连接employee，chosen对应，rejected将字段归错表或关联。"
+    },
+    {
+      "id": "cspider_train_03309_pair_2",
+      "prompt_id": "cspider_train_03309",
+      "decision": "retain",
+      "reason": "教师名与授课课程代码应经CLASS.prof_num连接employee，chosen对应，rejected将字段归错表或关联。"
+    },
+    {
+      "id": "cspider_train_03318_pair_1",
+      "prompt_id": "cspider_train_03318",
+      "decision": "retain",
+      "reason": "学生姓名及课程描述，chosen经enroll/class/course取值，rejected字段归错表或缺student连接。"
+    },
+    {
+      "id": "cspider_train_03318_pair_2",
+      "prompt_id": "cspider_train_03318",
+      "decision": "retain",
+      "reason": "学生姓名及课程描述，chosen经enroll/class/course取值，rejected字段归错表或缺student连接。"
+    },
+    {
+      "id": "cspider_train_03261_pair_1",
+      "prompt_id": "cspider_train_03261",
+      "decision": "retain",
+      "reason": "教授名与办公室按姓名排序，chosen取professor.prof_office并连接employee，rejected从CLASS取办公室且漏排序。"
+    },
+    {
+      "id": "cspider_train_04595_pair_1",
+      "prompt_id": "cspider_train_04595",
+      "decision": "exclude",
+      "reason": "确定chosen监督错误：问题要求至少两个事件，Products_in_Events存在同一产品/事件的重复记录；Men suits有2条记录但仅1个不同事件，chosen的COUNT(*)错误纳入，应按Event_ID去重。本轮排除。"
+    },
+    {
+      "id": "cspider_train_04245_pair_1",
+      "prompt_id": "cspider_train_04245",
+      "decision": "retain",
+      "reason": "要求销毁文件员工ID集合，chosen DISTINCT，rejected重复员工ID；问题按员工身份返回ID而非逐文件行，偏好合理。"
+    },
+    {
+      "id": "cspider_train_04237_pair_1",
+      "prompt_id": "cspider_train_04237",
+      "decision": "retain",
+      "reason": "每位授权销毁员工ID和文件数，chosen用真实Authorised字段分组，rejected改为不存在authorized拼写。"
+    },
+    {
+      "id": "cspider_train_00600_pair_1",
+      "prompt_id": "cspider_train_00600",
+      "decision": "retain",
+      "reason": "最年轻员工出生日期最大，chosen DESC，rejected ASC得到最年长；方向明确。"
+    },
+    {
+      "id": "cspider_train_04227_pair_1",
+      "prompt_id": "cspider_train_04227",
+      "decision": "retain",
+      "reason": "每个位置文档数，chosen按Document_locations位置分组，rejected无依据自连接使同文档多位置关联放大行数。"
+    },
+    {
+      "id": "cspider_train_00825_pair_1",
+      "prompt_id": "cspider_train_00825",
+      "decision": "retain",
+      "reason": "艺术家专辑最多，chosen从Artist取姓名，rejected从Album取不存在Name；偏好明确。"
+    },
+    {
+      "id": "cspider_train_04234_pair_1",
+      "prompt_id": "cspider_train_04234",
+      "decision": "retain",
+      "reason": "需每个文档授权人和销毁人姓名成对输出，chosen分别连接员工两次，rejected求两类姓名交集且单列，改变任务。"
+    },
+    {
+      "id": "cspider_train_01350_pair_1",
+      "prompt_id": "cspider_train_01350",
+      "decision": "retain",
+      "reason": "教过课的不同教师数量应从teaches计DISTINCT id，rejected计全部instructor，包含未授课教师。"
+    },
+    {
+      "id": "cspider_train_01371_pair_1",
+      "prompt_id": "cspider_train_01371",
+      "decision": "retain",
+      "reason": "最多课程的三院系应按course计数，rejected按instructor计教师数，指标错误。"
+    },
+    {
+      "id": "cspider_train_01375_pair_1",
+      "prompt_id": "cspider_train_01375",
+      "decision": "retain",
+      "reason": "要求仅课程名并依名称及学分排序，chosen匹配；rejected增加学分列且改为只按学分排。"
+    },
+    {
+      "id": "cspider_train_01374_pair_1",
+      "prompt_id": "cspider_train_01374",
+      "decision": "retain",
+      "reason": "题目按名称、学分排序，chosen优先title再credits，rejected优先credits，排序优先级不同。"
+    },
+    {
+      "id": "cspider_train_01329_pair_1",
+      "prompt_id": "cspider_train_01329",
+      "decision": "retain",
+      "reason": "容量50至100的教室和建筑，chosen从classroom筛capacity，rejected从section取capacity并引入连接。问题未明确“依次”，chosen先building后room_number不单独作为错误认定；保留其语义偏好。"
+    },
+    {
+      "id": "cspider_train_01605_pair_1",
+      "prompt_id": "cspider_train_01605",
+      "decision": "retain",
+      "reason": "发票日期、订单ID及订单详情需Invoices连接Orders，chosen对应，rejected从invoices取不存在order_details。"
+    },
+    {
+      "id": "cspider_train_01583_pair_1",
+      "prompt_id": "cspider_train_01583",
+      "decision": "retain",
+      "reason": "明确交易金额平均/最小/最大/总量，chosen四聚合对应，rejected多裸交易金额造成输出及聚合问题。"
+    },
+    {
+      "id": "cspider_train_01619_pair_1",
+      "prompt_id": "cspider_train_01619",
+      "decision": "retain",
+      "reason": "每个产品的唯一订单数量，chosen COUNT DISTINCT order_id，rejected COUNT(*)不保证唯一订单。"
+    },
+    {
+      "id": "cspider_train_01297_pair_1",
+      "prompt_id": "cspider_train_01297",
+      "decision": "exclude",
+      "reason": "球员属性有多日期记录（每球员2至56条），问题未明确按哪期得分或如何定义平均；chosen实际选择任一历史记录超过所有属性记录均值的球员，平均粒度与时间含义不明确，保守排除。"
+    },
+    {
+      "id": "cspider_train_04732_pair_1",
+      "prompt_id": "cspider_train_04732",
+      "decision": "retain",
+      "reason": "供应商3提供的产品类型名价格，chosen从products取属性，rejected从关联表取属性归属错误。"
+    },
+    {
+      "id": "cspider_train_04782_pair_1",
+      "prompt_id": "cspider_train_04782",
+      "decision": "retain",
+      "reason": "要求按产品类型分组并排序，chosen按类型排序，rejected按最高价降序，排序指标改变。"
+    },
+    {
+      "id": "cspider_train_04737_pair_1",
+      "prompt_id": "cspider_train_04737",
+      "decision": "retain",
+      "reason": "供应商2且价格超过所有产品平均价格，chosen关联products取价格，rejected从product_suppliers取不存在价格列。"
+    },
+    {
+      "id": "cspider_train_02201_pair_1",
+      "prompt_id": "cspider_train_02201",
+      "decision": "retain",
+      "reason": "要求所有不同比赛名且反字典序，chosen DISTINCT，rejected漏明确去重。"
+    },
+    {
+      "id": "cspider_train_03936_pair_1",
+      "prompt_id": "cspider_train_03936",
+      "decision": "exclude",
+      "reason": "“唯一有可用的房间的区域代码”可能是不同区域代码或唯一满足条件的区域，区域还由楼层/代码组合定位；chosen仅DISTINCT blockcode，问题与实体粒度含混，保守排除。"
+    }
+  ]
+}

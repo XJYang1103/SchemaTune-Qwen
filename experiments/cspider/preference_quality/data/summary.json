@@ -1,0 +1,78 @@
+{
+  "status": "quality_data_ready",
+  "source": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/mixed_semantic_v1/pairs.jsonl",
+  "source_sha256": "0c3eb757778361b3c4fad9ba96ebcd4a3d620d831789bec2a280b5aa5625b078",
+  "pairs": 160,
+  "unique_prompts": 160,
+  "databases": 90,
+  "splits": {
+    "train": 118,
+    "validation": 42
+  },
+  "origins": {
+    "model_observed_reviewed": 80,
+    "program_constructed_semantic_error": 80
+  },
+  "rules": {
+    "accept_semantic_error": 20,
+    "accept_semantic_negative": 25,
+    "accept_execution_error_negative": 24,
+    "accept_definite_execution_error": 11,
+    "wrong_existing_join_key": 38,
+    "wrong_existing_projection": 42
+  },
+  "exclusions": {
+    "semantic_review_excluded: 中文问题“开店时间至少有两个的营业年”表达含混，chosen解释为至少两家分支开业的年份；本轮高可信版本不依赖该解释，保守排除。": 1,
+    "semantic_review_excluded: 中文问题“每分钟颜色的平均页数的数量”语义不清，可能指均值或数量；chosen选AVG但问题不足以可靠确定偏好，保守排除。": 1,
+    "semantic_review_excluded: 确定chosen监督错误：问题要求至少两个产品的特性，Product_Characteristics实际存在重复产品特性关联；COUNT(*)会错误纳入warm（3条关联但仅1个不同产品），应按产品去重计数。本轮排除，不自动更改原答案。": 1,
+    "semantic_review_excluded: 问题依次说最高、最低、平均，chosen投影为最高、平均、最低，存在参考投影顺序与问句不对应；rejected虽使用不存在gpa，但不能据此强制接受chosen，保守排除。": 1,
+    "semantic_review_excluded: 确定chosen监督错误：问题要求至少两个事件，Products_in_Events存在同一产品/事件的重复记录；Men suits有2条记录但仅1个不同事件，chosen的COUNT(*)错误纳入，应按Event_ID去重。本轮排除。": 1,
+    "semantic_review_excluded: 球员属性有多日期记录（每球员2至56条），问题未明确按哪期得分或如何定义平均；chosen实际选择任一历史记录超过所有属性记录均值的球员，平均粒度与时间含义不明确，保守排除。": 1,
+    "result_only_row_or_column_permutation": 1,
+    "semantic_review_excluded: “唯一有可用的房间的区域代码”可能是不同区域代码或唯一满足条件的区域，区域还由楼层/代码组合定位；chosen仅DISTINCT blockcode，问题与实体粒度含混，保守排除。": 1,
+    "not_in_fully_reviewed_candidate_families": 399,
+    "semantic_review_excluded: 问题要求资产前3家公司拥有的加油站，但chosen在JOIN后的站点关联记录上LIMIT 3，不能保证先选3家公司。实际company_id=1对应2条站点关联。": 1,
+    "semantic_review_excluded: chosen用date_assigned_to-date_assigned_from直接相减日期字符串。实际284.961天和95.051天都被算成1，38.696天算成0；不能表达真实时长。当前最短员工结果恰好相同不证明语义正确。": 1,
+    "semantic_review_excluded: 问题数论文，chosen数authorship关联行而非不同paperID。只读查询实际Japan为3行/2论文、UK为4行/2论文、USA为6行/3论文，存在计数粒度错误。": 1,
+    "semantic_review_excluded: Schema仅给HS数值列，缺少独立业务含义说明，不能核实问题“训练小时”与HS对应；保守隔离，不认定标签必错。": 1,
+    "semantic_review_excluded: 问题问招生人数，chosen COUNT(*)数注册记录。只读核查course_id=11有2条注册记录但只有1个不同student_id，实际存在重复学生。": 1,
+    "semantic_review_excluded: 中文“大量批次”等表达不自然，lot与大量的翻译含义混杂；高可信版本保守隔离，并非已经证明chosen错误。": 1,
+    "semantic_review_excluded: 中文“前3大规模班级”与College.enr所表示的学校招生规模未明确对齐，高可信版本保守隔离。": 1,
+    "semantic_review_excluded: 问题数事件，chosen COUNT(*)数关联行。实际product_id=45为2关联行/1事件，product_id=3为3行/2事件，不能认为关联行数等于事件数。": 1,
+    "semantic_review_excluded: 问题数机构论文，chosen数authorship关联行而非不同paperID；同一论文有多作者的署名记录可能放大计数。": 2,
+    "semantic_review_excluded: 问题要求不同葡萄酒名称按价格排列，但同名实际对应不同价格，chosen DISTINCT Name ORDER BY Price未明确每个名称采用何价格；排序语义存在歧义。": 1,
+    "semantic_review_excluded: 问题问3到5星电影集合，chosen对Rating JOIN Movie返回10行却仅6种电影；未明确按评价记录输出，重复实体存在监督歧义。": 1,
+    "semantic_review_excluded: “高于等级3”可指rank数值大于3，也可能指排名更好；缺少明确业务含义，高可信版本保守隔离。": 1,
+    "duplicate_prompt_or_sql_pair": 18,
+    "constructed_database_cap": 7,
+    "origin_balance_or_priority_cap": 94
+  },
+  "normalized_projection_candidate_pairs": 98,
+  "review_files": {
+    "/home/SFT_project/SchemaTune-Qwen/preprocessing/preference_quality_reviews.json": "30bbd7e267b7114ed66609668066f8ce7bf2498c437fa03365f0a16c1a9f02ef",
+    "/home/SFT_project/SchemaTune-Qwen/preprocessing/constructed_preference_quality_reviews.json": "c70e5a4b4dc19f0f4b96ea497cdf0ebeafd3180594888d420390283ba7dfea1e"
+  },
+  "test_used": false,
+  "independent_human_certification": false,
+  "quality_limit": "对入选候选逐项助手审阅与执行核对，仍为银标；不同问句可能同SQL意图。与旧版本的规模、类别和训练步数同时改变，不将整体收益单独归因于标签质量。",
+  "pair_origin_counts_by_split": {
+    "train": {
+      "model_observed_reviewed": 59,
+      "program_constructed_semantic_error": 59
+    },
+    "validation": {
+      "model_observed_reviewed": 21,
+      "program_constructed_semantic_error": 21
+    }
+  },
+  "files_sha256": {
+    "format_changes.jsonl": "df751f9a6175ecadf7792695d7e2edd88994821cfcc143ead34f4d15547c5d89",
+    "validation_preference.json": "94f592135ad676321a9e6b1e8fa663212401ca603f79c897125449292effd55c",
+    "dataset_info.json": "40b9e35ab1eaa948e2fb72f2804128cfa53b71cc208351a9f1507c9c95b1ef08",
+    "train_preference.json": "7db9c935fe300e89eeacd11b2e46c330767ba14dfacb84f9dc966d4b3b83125e",
+    "pairs.jsonl": "597eadb64a5838f0337989292a47fc2a6a0e64834ddcc18a9cb1e68a2819cd6f",
+    "train_chosen_sft.json": "a9edbc52281674d59ccd529ef3940bf081c4ae78db4fe95ac0fa0652b11b9e15",
+    "validation_chosen_sft.json": "7e0a9217c35e93461fcb5ceddba6bab9eeec3587584d2c78155f297e3bb66d03",
+    "audit.jsonl": "e1bc6290945e78fe49d65212e5f58f678c35d5b1106e3ce996e77e57dd2f9e58"
+  }
+}
