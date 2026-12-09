@@ -1,0 +1,42 @@
+{
+  "status": "frozen_before_training",
+  "starting_model": "/data/SchemaTune-Qwen/frozen/cspider/grpo_sft_merged/model",
+  "frozen_reference": "each new LoRA disabled returns to same merged-SFT",
+  "data_manifest": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/structure_balanced_v1/manifest.json",
+  "data_manifest_sha256": "72250b315f55884d74c19f9549ab38d8a1a60b355d422a9464f7dd49a44ca056",
+  "distinct_training_questions": 488,
+  "configs": {
+    "anchored_grpo": {
+      "path": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/structure_balanced_rl/anchored_grpo/train.yaml",
+      "sha256": "88420e375e0641cd30580d337471cf96bc8c4d7579ee94efa84b8868cb852dc2"
+    },
+    "gapo_hdi": {
+      "path": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/structure_balanced_rl/gapo_hdi/train.yaml",
+      "sha256": "aefa8b364f2cc6e121165c1937c0e6def2973a96cd0b67445c2ee578ea04ed9c"
+    }
+  },
+  "common_rl_budget": {
+    "updates": 128,
+    "sampled_responses": 2048,
+    "group_size": 4,
+    "question_occurrences": 512,
+    "learning_rate": 1e-05,
+    "beta": 0.02,
+    "seed": 42
+  },
+  "supervision_note": "A在每次RL微批附加0.1权重的原题参考SQL token平均NLL；额外监督token/前向数与实际耗时单报。B无此监督。",
+  "comparison_limit": "两种候选pipeline共用数据和RL预算，但监督目标不同。相对旧GRPO还改变数据；不能将分差归因为GAPO单项因果收益。",
+  "evaluation": "相同完整1034题和预先定义703题子集；greedy batch32末批10；先前同基座SFT基线复用，不另跑GPU自检。",
+  "baseline_predictions_sha256": "675de608f2b453abc786021e0f6e62e8e93f7226fa9581a4a3eb4df65a8f3610",
+  "primary_metric": "full_validation_execution_match_count",
+  "test_used": false,
+  "new_blind_test": false,
+  "source_sha256": {
+    "training/run_sql_structure_experiments.py": "1758225d4bd39b03c105c65755ef68f6b588e6eb4577f1db7c3a758f55098b97",
+    "training/run_grpo_pilot.py": "16fcf7646c789dd7d3f4c2f4ca51f7b43b35df94e0a0bb67c54f0ee63f1ca78f",
+    "training/sql_policy_trainers.py": "416f92cf29857d414e99771b79fc0b444c9d705c89fcd3674e400b7586f11066",
+    "preprocessing/prepare_sql_structure_balanced_data.py": "5851d480492f57a67cd827252e5db8999e1eef38bdd3a92488afa74bca0b98ff",
+    "rewards/sql_execution_reward.py": "e7cc5d6e3b128be7219fa816c347e77cad1a4b819608eed99cfe8b78bb3edabd",
+    "evaluation/evaluate_sql.py": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1"
+  }
+}

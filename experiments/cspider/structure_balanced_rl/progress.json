@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "pid": 27045,
+  "started_unix": 1796737146.6125305,
+  "estimated_minutes": [
+    60,
+    100
+  ],
+  "protocol": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/structure_balanced_rl/protocol.json",
+  "elapsed_seconds": 2849.39
+}

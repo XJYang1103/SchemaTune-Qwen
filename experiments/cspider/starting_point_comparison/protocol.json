@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_training",
+  "common_rl_questions": 488,
+  "common_rl_manifest_sha256": "72250b315f55884d74c19f9549ab38d8a1a60b355d422a9464f7dd49a44ca056",
+  "cold_start_questions": 128,
+  "cold_start_sft_updates": 64,
+  "continued_sft_updates": 128,
+  "sft_effective_questions_per_update": 4,
+  "rl_updates_per_arm": 128,
+  "rl_responses_per_arm": 2048,
+  "reward": "binary execution match",
+  "beta": 0.02,
+  "reference_policy": "各自RL初始化起点，冻结；冷启动合并后重新评价再RL",
+  "cold_start_limits": "Instruct上游已后训练；直接RL仅表示未追加本项目SQL-SFT。冷启动额外监督成本单列；RL使用同488题，冷启动128为其子集。",
+  "evaluation": "1034开发验证及预定703子集；相同greedy/FP16/eager/batch32/单EOS151645。既有SFT、监督锚和GAPO结果复用，DPO补同条件推理。",
+  "test_used": false,
+  "expected_hours": [
+    3,
+    5
+  ],
+  "sources": {
+    "training/run_sql_starting_point_experiments.py": "d78723aa30fa5de7458deeb905985724fc8c427a46fd66ac2fff7b4225f12dc0",
+    "training/run_grpo_pilot.py": "16fcf7646c789dd7d3f4c2f4ca51f7b43b35df94e0a0bb67c54f0ee63f1ca78f",
+    "inference/predict_sql.py": "896c4890f30753d76f19adad2f7d38c6a38db24630588772ff695c87c2f4af3e"
+  }
+}

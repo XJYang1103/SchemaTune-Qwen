@@ -85,14 +85,16 @@ def train(mode, config_path=None):
     delta=float((policy-ref).abs().max());assert delta<0.002,delta
     save(target/'identity.json',{'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':'关闭新LoRA后的merged-SFT','merged_base':c['model']['merged_base_path']})
     del policy,ref,probe
-    reward=make_sql_execution_reward(mode,151645,4)
+    reward=make_sql_execution_reward(mode,151645,c['training_args'].get('num_generations',4))
     def traced_reward(*args,**kwargs):
         values=reward(*args,**kwargs)
+        traced_reward.last_batch_details=reward.last_batch_details
         with (target/'reward_trace.jsonl').open('a') as f:
             for record,completion in zip(reward.last_batch_details,kwargs['completions']):
                 f.write(json.dumps(record|{'completion':completion},ensure_ascii=False)+'\n')
         return values
     traced_reward.__name__=reward.__name__
+    traced_reward.last_batch_details=[]
     logs=[];updates=[];holder={}
     class Monitor(TrainerCallback):
         def on_log(self,args,state,control,logs=None,**kw):
@@ -104,21 +106,41 @@ def train(mode, config_path=None):
             a=holder['trainer'].accelerator;item={'step':state.global_step,'optimizer_step_skipped':bool(a.optimizer_step_was_skipped),'loss_scale':a.scaler.get_scale()};updates.append(item)
             if item['optimizer_step_skipped']:raise RuntimeError('FP16跳过更新，停止检查')
     records=[]
-    trainer=GRPOTrainer(model=model,args=GRPOConfig(**c['training_args']),train_dataset=Dataset.from_list(rows),processing_class=tokenizer,reward_funcs=traced_reward,callbacks=[Monitor()]);holder['trainer']=trainer
+    algorithm=c.get('algorithm','grpo')
+    trainer_class=GRPOTrainer
+    if algorithm!='grpo':
+        from training.sql_policy_trainers import make_trainer_class
+        trainer_class=make_trainer_class(algorithm,traced_reward,
+            supervised_weight=c.get('supervised_weight',0.1),advantage_trace_path=target/'advantage_trace.jsonl')
+    trainer=trainer_class(model=model,args=GRPOConfig(**c['training_args']),train_dataset=Dataset.from_list(rows),processing_class=tokenizer,reward_funcs=traced_reward,callbacks=[Monitor()]);holder['trainer']=trainer
     assert trainer.ref_model is None and trainer.beta==0.02 and trainer.accelerator.num_processes==1
     trainer.train();trainer.save_model(c['training_args']['output_dir']);trainer.save_state()
     assert trainer.state.global_step==max_steps and len(updates)==max_steps
-    # 从实际保存路径重新加载一次Adapter，检查没有丢失SFT底座。
+    supervision_stats=getattr(trainer,'supervision_stats',{})
+    if callable(supervision_stats):supervision_stats=supervision_stats()
+    # 正式结构实验直接用完整验证完成实际Adapter重载，不重复加载做一题检查。
+    if c.get('reload_via_full_evaluation'):
+        save(target/'training_profile.json',{'status':'completed','global_step':max_steps,
+            'algorithm':algorithm,'supervised_weight':c.get('supervised_weight',0.0),
+            'supervision_stats':supervision_stats,'elapsed_seconds':round(time.perf_counter()-started,2),
+            'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,
+            'optimizer_updates':updates,'reward_mode':mode,'identity_checked':True,
+            'reload_check':'由协调入口的完整验证加载与评分完成'})
+        plot_metrics=['loss','grad_norm','reward','kl','frac_reward_zero_std',
+            'supervised_nll' if algorithm=='anchored_grpo' else 'completions/clipped_ratio']
+    else:
+        plot_metrics=['loss','grad_norm','reward','kl','frac_reward_zero_std','completions/clipped_ratio']
     del trainer,holder,model
     import gc
     gc.collect();torch.cuda.empty_cache()
-    base=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
-    loaded=PeftModel.from_pretrained(base,c['training_args']['output_dir'],autocast_adapter_dtype=False).eval()
-    prompt=tokenizer.apply_chat_template(rows[0]['prompt'],tokenize=True,add_generation_prompt=True,return_tensors='pt').to('cuda')
-    with torch.no_grad(): output=loaded.generate(input_ids=prompt,max_new_tokens=128,do_sample=False,eos_token_id=151645,pad_token_id=tokenizer.pad_token_id)
-    text=tokenizer.decode(output[0,prompt.shape[1]:],skip_special_tokens=True)
-    save(target/'reload_check.json',{'status':'passed','sample_id':rows[0]['id'],'prediction':text,'scope':'仅保存重载与生成检查，非完整EX评价'})
-    save(target/'training_profile.json',{'status':'completed','global_step':max_steps,'elapsed_seconds':round(time.perf_counter()-started,2),'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,'optimizer_updates':updates,'reward_mode':mode,'gpu_generation_group_size':4,'training_micro_batch':1,'gradient_accumulation':16,'identity_checked':True,'reload_checked':True})
+    if not c.get('reload_via_full_evaluation'):
+        base=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
+        loaded=PeftModel.from_pretrained(base,c['training_args']['output_dir'],autocast_adapter_dtype=False).eval()
+        prompt=tokenizer.apply_chat_template(rows[0]['prompt'],tokenize=True,add_generation_prompt=True,return_tensors='pt').to('cuda')
+        with torch.no_grad(): output=loaded.generate(input_ids=prompt,max_new_tokens=128,do_sample=False,eos_token_id=151645,pad_token_id=tokenizer.pad_token_id)
+        text=tokenizer.decode(output[0,prompt.shape[1]:],skip_special_tokens=True)
+        save(target/'reload_check.json',{'status':'passed','sample_id':rows[0]['id'],'prediction':text,'scope':'仅保存重载与生成检查，非完整EX评价'})
+        save(target/'training_profile.json',{'status':'completed','global_step':max_steps,'elapsed_seconds':round(time.perf_counter()-started,2),'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,'optimizer_updates':updates,'reward_mode':mode,'gpu_generation_group_size':4,'training_micro_batch':1,'gradient_accumulation':16,'identity_checked':True,'reload_checked':True})
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -126,7 +148,7 @@ def train(mode, config_path=None):
     if config_path:
         # 正式实验合并为一张常用图，不给每个指标单独生成报告文件。
         fig,axes=plt.subplots(2,3,figsize=(12,7))
-        for ax,metric in zip(axes.flat,['loss','grad_norm','reward','kl','frac_reward_zero_std','completions/clipped_ratio']):
+        for ax,metric in zip(axes.flat,plot_metrics):
             points=[(r['step'],r[metric]) for r in records if metric in r]
             if points:ax.plot(*zip(*points))
             ax.set(xlabel='Optimizer step',ylabel=metric);ax.grid(alpha=.3)

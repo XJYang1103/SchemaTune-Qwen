@@ -69,7 +69,7 @@ def main():
     generation_config = GenerationConfig(
         max_new_tokens=config["max_new_tokens"],
         do_sample=config["do_sample"],
-        eos_token_id=model.generation_config.eos_token_id,
+        eos_token_id=config.get("eos_token_id_override", model.generation_config.eos_token_id),
         bos_token_id=model.generation_config.bos_token_id,
         pad_token_id=tokenizer.pad_token_id,
     )
