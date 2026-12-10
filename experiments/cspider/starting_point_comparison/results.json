@@ -9749,5 +9749,293 @@
       }
     }
   },
-  "limits": "开发验证多次使用、单种子；不同起点单报增量，冷启动/完整SFT额外成本不相等。非新的盲测，未根据测试调参。"
+  "limits": "开发验证多次使用、单种子；不同起点单报增量，冷启动/完整SFT额外成本不相等。非新的盲测，未根据测试调参。",
+  "partial_reward_diagnostic": {
+    "status": "offline_rescored",
+    "groups": {
+      "all_correct": 392,
+      "all_wrong": 25,
+      "structured_informative": 112,
+      "structured_all_wrong_informative": 17,
+      "mixed": 95,
+      "binary_informative": 95,
+      "tiered_informative": 104,
+      "tiered_all_wrong_informative": 9
+    },
+    "responses": 2048,
+    "categories": {
+      "execution_correct": 1790,
+      "executable_incorrect": 187,
+      "invalid_or_failed": 71
+    },
+    "structure_statuses": {
+      "ok": 171,
+      "reference_structure_unavailable": 15,
+      "prediction_structure_unavailable": 1
+    },
+    "formula": "EX=1 -> 1; executable EX=0 -> 0.1+0.2*S; otherwise 0",
+    "source_trace_sha256": "72c42852242b07d917d2902f6e0977f45ac2fc3cf684942fb266ab10da5ae67d",
+    "data_sha256": "606d2337c4195f511d66c035784e92cc9aef36a9d382524da8b3db7033040f6a",
+    "code_sha256": {
+      "evaluation/compare_sql_partial_rewards.py": "3b4c0d1df6322e4982d0888e3e17eb20615b1c7be235de103c978af274f105e0",
+      "rewards/sql_execution_reward.py": "6d90b119bd576fc195993b8cb363a5156f7610a3bb90e4a4ad8e1f8a3e2142b4",
+      "rewards/sql_structure_similarity.py": "3472c845ec2c24dc5afe2c96a1d4ae5505072a13ff120ff75627c8490ef5de5d"
+    },
+    "examples": [
+      {
+        "id": "cspider_train_05593",
+        "reference_sql": "SELECT t2.color_description FROM products AS t1 JOIN ref_colors AS t2 ON t1.color_code  =  t2.color_code GROUP BY t2.color_description ORDER BY count(*) ASC LIMIT 1",
+        "scores": {
+          "binary": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tiered": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "structured": [
+            0.24666666666666667,
+            0.22,
+            0.24857142857142858,
+            0.23523809523809525
+          ]
+        },
+        "predictions": [
+          {
+            "sql": "SELECT t2.color_description FROM products AS t1 JOIN ref_colors AS t2 ON t1.color_code  =  t2.color_code GROUP BY t2.color_code ORDER BY count(*) LIMIT 1",
+            "reward": 0.24666666666666667,
+            "structure": {
+              "score": 0.7333333333333333,
+              "status": "ok",
+              "components": {
+                "select": 1.0,
+                "from_join": 1.0,
+                "group": 0.0,
+                "order": 0.6666666666666666,
+                "limit": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT T1.color_description FROM Ref_Colors AS T1 JOIN Products AS T2 ON T1.color_code  =  T2.color_code GROUP BY T1.color_code ORDER BY COUNT ( DISTINCT T2.product_name ) LIMIT 1",
+            "reward": 0.22,
+            "structure": {
+              "score": 0.6,
+              "status": "ok",
+              "components": {
+                "select": 1.0,
+                "from_join": 0.7142857142857143,
+                "group": 0.0,
+                "order": 0.2857142857142857,
+                "limit": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT T1.color_description FROM Ref_Colors AS T1 JOIN Products AS T2 ON T1.color_code  =  T2.color_code GROUP BY T1.color_code ORDER BY count(*) ASC LIMIT 1",
+            "reward": 0.24857142857142858,
+            "structure": {
+              "score": 0.7428571428571429,
+              "status": "ok",
+              "components": {
+                "select": 1.0,
+                "from_join": 0.7142857142857143,
+                "group": 0.0,
+                "order": 1.0,
+                "limit": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT t1.color_description FROM ref_colors AS t1 JOIN products AS t2 ON t1.color_code  =  t2.color_code GROUP BY t1.color_code ORDER BY count(*) LIMIT 1",
+            "reward": 0.23523809523809525,
+            "structure": {
+              "score": 0.6761904761904762,
+              "status": "ok",
+              "components": {
+                "select": 1.0,
+                "from_join": 0.7142857142857143,
+                "group": 0.0,
+                "order": 0.6666666666666666,
+                "limit": 1.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "cspider_train_05872",
+        "reference_sql": "SELECT T2.lot_id ,  avg(amount_of_transaction) FROM TRANSACTIONS AS T1 JOIN Transactions_Lots AS T2 ON T1.transaction_id  =  T2.transaction_id GROUP BY T2.lot_id ORDER BY avg(amount_of_transaction)",
+        "scores": {
+          "binary": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tiered": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "structured": [
+            0.19333333333333336,
+            0.1625,
+            0.21833333333333335,
+            0.2
+          ]
+        },
+        "predictions": [
+          {
+            "sql": "SELECT T1.lot_details ,  avg(T3.amount_of_transaction) FROM TRANSACTIONS AS T3 JOIN TRANSACTIONS_LOTS AS T2 ON T3.transaction_id  =  T2.transaction_id JOIN LOTS AS T1 ON T2.lot_id  =  T1.lot_id GROUP BY T1.lot_details ORDER BY avg(T3.amount_of_transaction) DESC",
+            "reward": 0.19333333333333336,
+            "structure": {
+              "score": 0.4666666666666667,
+              "status": "ok",
+              "components": {
+                "select": 0.6666666666666666,
+                "from_join": 0.7,
+                "group": 0.0,
+                "order": 0.5
+              }
+            }
+          },
+          {
+            "sql": "SELECT avg(amount_of_transaction) ,  share_count FROM TRANSACTIONS GROUP BY share_count ORDER BY avg(amount_of_transaction) DESC",
+            "reward": 0.1625,
+            "structure": {
+              "score": 0.3125,
+              "status": "ok",
+              "components": {
+                "select": 0.5,
+                "from_join": 0.25,
+                "group": 0.0,
+                "order": 0.5
+              }
+            }
+          },
+          {
+            "sql": "SELECT T1.lot_details ,  avg(T2.amount_of_transaction) FROM TRANSACTIONS AS T2 JOIN TRANSACTIONS_LOTS AS T3 ON T2.transaction_id = T3.transaction_id JOIN LOTS AS T1 ON T3.lot_id = T1.lot_id GROUP BY T1.lot_id ORDER BY avg(T2.amount_of_transaction)",
+            "reward": 0.21833333333333335,
+            "structure": {
+              "score": 0.5916666666666667,
+              "status": "ok",
+              "components": {
+                "select": 0.6666666666666666,
+                "from_join": 0.7,
+                "group": 0.0,
+                "order": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT DISTINCT T1.lot_details ,  avg(T2.amount_of_transaction) FROM LOTS AS T1 JOIN TRANSACTIONS AS T2 ON T1.lot_id  =  T2.transaction_id GROUP BY T1.lot_id ORDER BY avg(T2.amount_of_transaction)",
+            "reward": 0.2,
+            "structure": {
+              "score": 0.5,
+              "status": "ok",
+              "components": {
+                "select": 0.5714285714285714,
+                "from_join": 0.42857142857142855,
+                "group": 0.0,
+                "order": 1.0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "cspider_train_03862",
+        "reference_sql": "SELECT Date_Claim_Made FROM Claims WHERE Amount_Settled  <=  ( SELECT avg(Amount_Settled) FROM Claims )",
+        "scores": {
+          "binary": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tiered": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "structured": [
+            0.195,
+            0.23500000000000001,
+            0.23500000000000001,
+            0.225
+          ]
+        },
+        "predictions": [
+          {
+            "sql": "SELECT T1.Date_Claim_Made FROM Claims AS T1 JOIN Settlements AS T2 ON T1.Claim_ID  =  T2.Claim_ID WHERE T1.Amount_Claimed  <  (SELECT avg(Amount_Claimed) FROM Claims)",
+            "reward": 0.195,
+            "structure": {
+              "score": 0.475,
+              "status": "ok",
+              "components": {
+                "select": 0.5,
+                "from_join": 0.4,
+                "where": 0.0,
+                "nesting": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT date_claim_made FROM claims WHERE amount_claimed  <=  (SELECT avg(amount_claimed) FROM claims)",
+            "reward": 0.23500000000000001,
+            "structure": {
+              "score": 0.675,
+              "status": "ok",
+              "components": {
+                "select": 0.5,
+                "from_join": 1.0,
+                "where": 0.2,
+                "nesting": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT Date_Claim_Made FROM claims WHERE Amount_Claimed  <=  (SELECT avg(Amount_Claimed) FROM claims)",
+            "reward": 0.23500000000000001,
+            "structure": {
+              "score": 0.675,
+              "status": "ok",
+              "components": {
+                "select": 0.5,
+                "from_join": 1.0,
+                "where": 0.2,
+                "nesting": 1.0
+              }
+            }
+          },
+          {
+            "sql": "SELECT date_claim_made FROM claims WHERE amount_claimed  >=  (SELECT avg(amount_claimed) FROM claims)",
+            "reward": 0.225,
+            "structure": {
+              "score": 0.625,
+              "status": "ok",
+              "components": {
+                "select": 0.5,
+                "from_join": 1.0,
+                "where": 0.0,
+                "nesting": 1.0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "复用普通GRPO产生的候选，仅诊断奖励信号，不代表新策略训练收益或验证成绩。",
+      "结构相似不是语义正确证明；组内标准化可能放大小额奖励差异。"
+    ]
+  }
 }

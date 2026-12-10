@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "pid": 132841,
+  "started_unix": 1796818694.0646544,
+  "estimated_minutes": [
+    30,
+    60
+  ],
+  "protocol": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/two_gpu_ddp/protocol.json",
+  "elapsed_seconds": 1426.65
+}

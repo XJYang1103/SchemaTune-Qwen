@@ -22,7 +22,8 @@ def build_messages(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "configs/base_inference.json")
+    # 默认使用已冻结DPO；原模型对照显式指定configs/base_inference.json。
+    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "configs/release/final_dpo/inference.json")
     parser.add_argument("--limit", type=int, default=0, help="取前 N 条做试跑；0 表示全部")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()

@@ -2,6 +2,14 @@
 
 基于Qwen3-4B-Instruct-2507的中文跨数据库Text-to-SQL项目：输入问题与完整Schema，生成SQLite SQL。覆盖数据核查、LoRA-SFT、消融、错误审计、偏好构造、DPO与保留测试评价。
 
+## 最终冻结方案
+
+模型优化已结束，最终交付为 **Qwen3-4B-Instruct-2507＋质控DPO Adapter**。该Adapter是在选定SFT上继续DPO得到的累计LoRA；推理只需原始Qwen基座加载`/data/SchemaTune-Qwen/frozen/cspider/final_dpo/adapter`，不额外挂载SFT，也不使用GRPO合并基座。
+
+默认入口为[最终DPO推理配置](configs/release/final_dpo/inference.json)，身份和SHA256见[发布清单](releases/final_dpo/manifest.json)，命令见[复现说明](docs/复现.md)。同配置目录固定SFT/DPO训练配置及历史测试推理配置。采用FP16/eager、greedy、batch32、最多512个新token，EOS固定151645/151643，与既有测试配置的原模型默认值一致。默认数据为验证集，测试须显式选择test_inference.json。
+
+GRPO/GAPO、监督锚定、冷启动和部分奖励作为对照保留。停止调参与补种子；未完成研究维度只留作历史备选。本次冻结未启动训练或重复测试，已有测试结果不重新解释为新盲测，也不宣称跨种子稳定。
+
 ## 最终测试
 
 模型与生成/评分协议先冻结，再评价CSpider保留测试2147题、40个数据库。没有根据测试分数继续调参或更换检查点。
@@ -102,13 +110,25 @@
 
 新增队列训练、加载与完整验证两卡合计约78分钟；所有新增训练无优化器跳步，完整验证均无缺失预测。评价固定greedy、FP16/eager、单EOS151645及同1034条参考；冷启动先合并再评价自身起点，RL再基于同一合并模型。普通GRPO在703题子集较完整SFT净增3题；直接RL较自身起点净增6题，冷启动RL较自身起点净增9题，但最终均未超过完整SFT或DPO。不将小幅单次差异解释为显著收益，也不能据此断言任何SFT预算都优于直接RL。
 
-正式配置与结果分别在`configs/cspider/grpo/starting_point_comparison/`、`experiments/cspider/starting_point_comparison/results.json`。测试集未参与本轮训练及选择；既有测试已使用，后续再次评价不称新盲测。下一阶段优先汇总修复/退步并对选定普通GRPO做少量随机种子复验，随后冻结扩展结果、整理交付，不继续全算法网格搜索。
+正式配置与结果分别在`configs/cspider/grpo/starting_point_comparison/`、`experiments/cspider/starting_point_comparison/results.json`。测试集未参与本轮训练及选择；既有测试已使用，后续再次评价不称新盲测。该扩展已收尾，不再补种子或继续搜索，最终交付保留DPO。
 
 正式记录为[protocol及results](experiments/cspider/structure_balanced_rl/results.json)，数据清单在`/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/structure_balanced_v1/`。统一入口`training/run_sql_structure_experiments.py`，配置`configs/cspider/grpo/structure_balanced_rl/`，算法实现`training/sql_policy_trainers.py`；训练参数、监督成本、真实优势及曲线保留于相应正式输出，不为本轮另建一次性Markdown报告。
 
+## 结构部分奖励：配对训练和完整验证已完成
+
+按后续要求增加`structured`模式：执行结果匹配仍固定1；完整可执行但结果不匹配时为`0.1+0.2*S`，最高0.3；执行失败、超时和截断为0。原二元及三档模式保持不变。S采用现有sqlglot 30.35.0提取SELECT、FROM/JOIN、WHERE、GROUP、HAVING、ORDER、LIMIT及嵌套/集合组件，组件内多重集合F1、出现组件等权平均。保留表列、聚合、运算符、方向和LIMIT；普通常量只留类型，故常量错误也可能S=1，不能称语义正确。复杂CTE、窗口或歧义结构明确记录不可用并仅给0.1可执行分，不影响完整EX匹配的1分。
+
+这是受[Reasoning-SQL部分奖励](https://arxiv.org/html/2503.23157v1)和[Arctic-R1三档执行奖励](https://arxiv.org/html/2505.20315v1)启发的项目方案，不称论文完整复现或原创算法。监督锚定是混合训练损失，GAPO改变优势，两者不等于新增奖励项。结构分只作有上限的辅助；GRPO组内标准化仍可能放大很小的分差，低分上限不能保证低更新风险。
+
+复用普通GRPO训练轨迹的2048个回答/512组，未重新采样、未使用验证测试构造奖励：全对392组（76.56%）、全错25组（4.88%）、混合95组（18.55%）。二元、三档、结构模式有差异的组分别95、104、112（18.55%、20.31%、21.88%）；结构项令17个原全错组有差异，其中三档已能区分9组。187条可执行错误SQL中171条结构计算成功，16条显式回退。因此新奖励有局部信号改善，尚无新模型EX收益；大量全对组的信号瓶颈未解决。
+
+真实训练题03862同样错用Amount_Claimed列时，`<=`候选得0.235，`>=`候选得0.225，参考要求Amount_Settled且方向为`<=`。这是结构启发的相对排序，不证明前者语义正确。必要的别名、聚合/运算符、常量/LIMIT区分和真实数据库回调已检查，原二元/三档结果不变。代码为`rewards/sql_structure_similarity.py`和`rewards/sql_execution_reward.py`，离线入口`evaluation/compare_sql_partial_rewards.py`；关键诊断附在既有starting_point_comparison/results.json，冻结训练配置在`configs/cspider/grpo/structure_partial_reward/`。离线结果不代表新模型效果。
+
+同488题的三档与结构部分奖励对照均完成128步/2048采样回答及1034题验证，两卡合计约33.9分钟，无FP16跳步、无缺失预测。三档全量684/1034、来源一致496/703；结构奖励683/1034、495/703。相对SFT起点683/494，分别净增1/2题和0/1题；全量修复/退步分别12/11、14/14。复用同数据二元GRPO为686/497，DPO为689/498。结构辅助信号增多尚未转化为生成EX收益，不因单种子一题差宣称三档优于结构。结果在experiments/cspider/structure_partial_reward/results.json，保留正式曲线和权重；不替换冻结DPO。后续动态采样/控制全对组占比另作单变量，披露丢弃和额外采样成本，不继续盲加奖励项。
+
 ## GRPO后续实验矩阵（待执行部分不代表已有结果）
 
-先完成既有候选的换种子复验，再补起点与训练方式对照，最后冻结方案做扩展验收。只做有明确问题的代表性单变量对照，复用已有结果，不展开全组合搜索。
+以下保留历史调研记录。模型优化现已结束，所有待补项不再执行，不将其写成已有结果。
 
 | 维度 | 代表性对照 | 当前状态 |
 | --- | --- | --- |
@@ -133,7 +153,7 @@
 
 ## 复现入口
 
-[本地复现说明](docs/REPRODUCE.md)包含数据来源、运行环境、实际提供的独立SFT/DPO配置、推理评分命令与绝对路径依赖。当前不是零配置安装包：只克隆代码不包含模型、数据库和历史采样来源，需保留或获取数据盘所列版本。已有输出拒绝覆盖。
+[本地复现说明](docs/复现.md)包含数据来源、运行环境、实际提供的独立SFT/DPO配置、推理评分命令与绝对路径依赖。当前不是零配置安装包：只克隆代码不包含模型、数据库和历史采样来源，需保留或获取数据盘所列版本。已有输出拒绝覆盖。
 
 | 目录 | 内容 |
 | --- | --- |
@@ -153,7 +173,7 @@
 - [Bad Case与注意事项](Bad_Case.md)
 - [数据来源与评价约定](experiments/cspider_reference_quality/README.md)
 - [偏好质控实验](experiments/cspider/preference_quality/results.md)
-- [面试讲解与简历素材](docs/PROJECT_PRESENTATION.md)
-- [历史阶段记录](docs/PROJECT_HISTORY.md)
+- [面试讲解与简历素材](docs/项目讲解与简历素材.md)
+- [历史阶段记录](docs/实验记录.md)
 
 CSpider官方入口：https://taolusi.github.io/CSpider-explorer/ 。官网声明CC BY-SA 4.0，保留CSpider/Spider及底层来源引用与派生修改说明；本地许可记录不代表逐项核验底层数据库权利。模型来源、数据SHA和框架版本均在各manifest中记录。本轮未发布到外部平台。

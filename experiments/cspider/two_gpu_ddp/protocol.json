@@ -1,0 +1,28 @@
+{
+  "status": "frozen_before_training",
+  "experiment": "two_gpu_ddp",
+  "world_size": 2,
+  "backend": "DDP/NCCL, torchrun two processes",
+  "training_questions": 488,
+  "training_databases": 109,
+  "global_effective_response_batch": 16,
+  "num_generations": 4,
+  "updates": 128,
+  "sampled_responses": 2048,
+  "generation_batch_global": 8,
+  "generation_batch_per_rank": 4,
+  "control": "单卡SFT起点GRPO，micro1/累积16；双卡micro1/累积8，全局预算相同。",
+  "limits": "分布式调度和采样随机序列会变化，不承诺逐位重现或双卡提升EX；没有新增种子稳定性结论。",
+  "train_sha256": "606d2337c4195f511d66c035784e92cc9aef36a9d382524da8b3db7033040f6a",
+  "config_sha256": "712b7cace804da36f52fd745f6c76589835e275b9c7e7ae4cca3100fcc3abb49",
+  "estimated_minutes": [
+    30,
+    60
+  ],
+  "test_used": false,
+  "source_sha256": {
+    "training/run_sql_structure_experiments.py": "23adad4d8e951bbc97e7c11fe4a12ab7b3dfab09ca1ec0cfb428ebfc8625023c",
+    "training/run_grpo_pilot.py": "6ad6a077d3c42aabd48abf447814a6a0ae686cc052090ad000229369dcd22b43",
+    "rewards/sql_execution_reward.py": "6d90b119bd576fc195993b8cb363a5156f7610a3bb90e4a4ad8e1f8a3e2142b4"
+  }
+}

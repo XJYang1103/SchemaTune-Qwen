@@ -1,5 +1,7 @@
 # 项目协作约定
 
+- 当前阶段已结束模型优化，按用户要求冻结质控DPO为最终交付；后续仅做复现、文档、演示与交付。未经用户明确重新开启，不启动调参、补种子、动态采样或DPO后接RL。历史矩阵待补项不再执行。默认配置configs/release/final_dpo/inference.json，发布清单releases/final_dpo/manifest.json。
+- 用户随后明确授权一次真实双卡DDP教学实验：同488题、同SFT起点的普通GRPO，micro1/累积8/两进程，全局有效回答batch16，128步；训练后自动完整验证。该授权不表示重跑所有算法、进行DPO后RL或替换冻结主模型。新配置configs/cspider/grpo/two_gpu_ddp/grpo/train.yaml，进度experiments/cspider/two_gpu_ddp/progress.json。历史单卡、双卡独立实验和策略参考分卡不得改称DDP。
 - 自动完成下载、解压、文件检查、格式转换、统计及复现记录等机械工作，不交给用户重复操作。
 - 对数据划分、泄漏防范、Schema 表达、评价方法和实验设计等关键步骤，先实现并解释取舍，再说明用户应掌握的程度；必要时附小练习和答案。
 - 每次推进一个可验收的小任务。以真实文件、日志和指标区分已完成与待完成，不把参考 SQL 可执行率当成模型准确率。

@@ -46,6 +46,12 @@ def merge():
 
 def train(mode, config_path=None):
     import torch
+    world_size=int(os.environ.get('WORLD_SIZE','1'))
+    local_rank=int(os.environ.get('LOCAL_RANK','0'))
+    rank=int(os.environ.get('RANK','0'))
+    if world_size>1:
+        # torchrun每个进程固定一张卡，禁止两个进程都装到cuda:0。
+        torch.cuda.set_device(local_rank)
     from accelerate import Accelerator
     from accelerate.utils import GradScalerKwargs
     original=Accelerator.__init__
@@ -58,6 +64,10 @@ def train(mode, config_path=None):
     from trl import GRPOConfig, GRPOTrainer
     from rewards.sql_execution_reward import make_sql_execution_reward
     c=yaml.safe_load(Path(config_path).read_text()) if config_path else cfg(mode)
+    if world_size>1:
+        assert c.get('algorithm','grpo')=='grpo','当前DDP演示仅核验原生GRPO，不默认推广自定义GAPO/监督分支'
+        assert c.get('reload_via_full_evaluation'),'DDP完成后由协调器独立加载Adapter评价'
+        assert c['training_args']['generation_batch_size'] % (world_size*c['reward']['group_size'])==0,'每卡采样批必须保留完整同题组'
     started=time.perf_counter(); target=Path(c['training_args']['output_dir']).parent; target.mkdir(parents=True,exist_ok=True)
     max_steps=c['training_args']['max_steps']
     assert not (target/'adapter/adapter_model.safetensors').exists(),'正式权重已存在，拒绝重复训练'
@@ -67,7 +77,7 @@ def train(mode, config_path=None):
     tokenizer=AutoTokenizer.from_pretrained(c['model']['merged_base_path'],local_files_only=True);tokenizer.padding_side='left'
     assert tokenizer.eos_token_id==c['reward']['eos_token_id']==151645
     lengths=[len(tokenizer.apply_chat_template(r['prompt'],tokenize=True,add_generation_prompt=True)) for r in rows];assert max(lengths)<=c['data']['prompt_length_limit']
-    model=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':0},attn_implementation='eager',local_files_only=True)
+    model=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':local_rank},attn_implementation='eager',local_files_only=True)
     model.generation_config.eos_token_id=151645;model.generation_config.pad_token_id=tokenizer.pad_token_id
     model=get_peft_model(model,LoraConfig(**c['model']['new_lora']))
     # 生成上下文可能重新启用checkpoint并丢失原kwargs，显式保留非reentrant设置。
@@ -83,13 +93,13 @@ def train(mode, config_path=None):
     with torch.no_grad(): policy=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
     with torch.no_grad(),model.disable_adapter(): ref=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
     delta=float((policy-ref).abs().max());assert delta<0.002,delta
-    save(target/'identity.json',{'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':'关闭新LoRA后的merged-SFT','merged_base':c['model']['merged_base_path']})
+    save(target/('identity.json' if world_size==1 else f'identity_rank_{rank}.json'),{'rank':rank,'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':'关闭新LoRA后的merged-SFT','merged_base':c['model']['merged_base_path']})
     del policy,ref,probe
     reward=make_sql_execution_reward(mode,151645,c['training_args'].get('num_generations',4))
     def traced_reward(*args,**kwargs):
         values=reward(*args,**kwargs)
         traced_reward.last_batch_details=reward.last_batch_details
-        with (target/'reward_trace.jsonl').open('a') as f:
+        with (target/('reward_trace.jsonl' if world_size==1 else f'reward_trace_rank_{rank}.jsonl')).open('a') as f:
             for record,completion in zip(reward.last_batch_details,kwargs['completions']):
                 f.write(json.dumps(record|{'completion':completion},ensure_ascii=False)+'\n')
         return values
@@ -101,7 +111,8 @@ def train(mode, config_path=None):
             if logs:
                 row={'step':state.global_step,**logs}
                 if any(k in row and not math.isfinite(float(row[k])) for k in ['loss','grad_norm']):raise RuntimeError('Loss或梯度非有限')
-                records.append(row);save(target/'progress.json',{'step':state.global_step,'max_steps':max_steps,'last_log':row})
+                records.append(row)
+                if rank==0:save(target/'progress.json',{'step':state.global_step,'max_steps':max_steps,'world_size':world_size,'last_log':row})
         def on_step_end(self,args,state,control,**kw):
             a=holder['trainer'].accelerator;item={'step':state.global_step,'optimizer_step_skipped':bool(a.optimizer_step_was_skipped),'loss_scale':a.scaler.get_scale()};updates.append(item)
             if item['optimizer_step_skipped']:raise RuntimeError('FP16跳过更新，停止检查')
@@ -113,9 +124,30 @@ def train(mode, config_path=None):
         trainer_class=make_trainer_class(algorithm,traced_reward,
             supervised_weight=c.get('supervised_weight',0.1),advantage_trace_path=target/'advantage_trace.jsonl')
     trainer=trainer_class(model=model,args=GRPOConfig(**c['training_args']),train_dataset=Dataset.from_list(rows),processing_class=tokenizer,reward_funcs=traced_reward,callbacks=[Monitor()]);holder['trainer']=trainer
-    assert trainer.ref_model is None and trainer.beta==0.02 and trainer.accelerator.num_processes==1
+    assert trainer.ref_model is None and trainer.beta==0.02 and trainer.accelerator.num_processes==world_size
     trainer.train();trainer.save_model(c['training_args']['output_dir']);trainer.save_state()
     assert trainer.state.global_step==max_steps and len(updates)==max_steps
+    distributed_records=[]
+    if world_size>1:
+        # 收集真实DDP包装、各卡峰值和最终参数身份，不把两卡可见当作DDP证据。
+        import torch.distributed as dist
+        from torch.nn.parallel import DistributedDataParallel
+        assert isinstance(trainer.model_wrapped,DistributedDataParallel)
+        h=hashlib.sha256()
+        for name,p in model.named_parameters():
+            if p.requires_grad:
+                h.update(name.encode());h.update(p.detach().float().cpu().contiguous().numpy().tobytes())
+        local={'rank':rank,'local_rank':local_rank,'backend':dist.get_backend(),
+            'ddp_wrapped':True,'trainable_parameters_sha256':h.hexdigest(),
+            'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),
+            'peak_reserved_gib':round(torch.cuda.max_memory_reserved()/1024**3,3),
+            'optimizer_updates':updates}
+        distributed_records=[None]*world_size
+        dist.all_gather_object(distributed_records,local)
+        assert len({r['trainable_parameters_sha256'] for r in distributed_records})==1,'DDP最终参数未同步'
+        if rank!=0:
+            trainer.accelerator.wait_for_everyone()
+            return
     supervision_stats=getattr(trainer,'supervision_stats',{})
     if callable(supervision_stats):supervision_stats=supervision_stats()
     # 正式结构实验直接用完整验证完成实际Adapter重载，不重复加载做一题检查。
@@ -125,6 +157,7 @@ def train(mode, config_path=None):
             'supervision_stats':supervision_stats,'elapsed_seconds':round(time.perf_counter()-started,2),
             'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,
             'optimizer_updates':updates,'reward_mode':mode,'identity_checked':True,
+            'world_size':world_size,'distributed_records':distributed_records,
             'reload_check':'由协调入口的完整验证加载与评分完成'})
         plot_metrics=['loss','grad_norm','reward','kl','frac_reward_zero_std',
             'supervised_nll' if algorithm=='anchored_grpo' else 'completions/clipped_ratio']
@@ -154,6 +187,9 @@ def train(mode, config_path=None):
             ax.set(xlabel='Optimizer step',ylabel=metric);ax.grid(alpha=.3)
         fig.tight_layout();fig.savefig(plots/'training_curves.png');plt.close(fig)
         print(str(max_steps)+'步训练和重载完成：'+mode,flush=True)
+        if world_size>1:
+            import torch.distributed as dist
+            dist.barrier()
         return
     for metric,name in [('loss','loss'),('grad_norm','gradient_norm'),('reward','reward'),('kl','kl'),('frac_reward_zero_std','zero_variance_groups')]:
         points=[(r['step'],r[metric]) for r in records if metric in r]

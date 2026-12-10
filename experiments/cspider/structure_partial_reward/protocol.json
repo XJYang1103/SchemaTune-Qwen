@@ -1,0 +1,44 @@
+{
+  "status": "frozen_before_training",
+  "experiment": "structure_partial_reward",
+  "comparison": "可执行三档1/0.1/0 vs 可执行+结构1/(0.1+0.2*S)/0；仅改奖励，不加监督锚、不改优势或采样。",
+  "configs": {
+    "executable_control": {
+      "path": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/structure_partial_reward/executable_control/train.yaml",
+      "sha256": "143f022431e5b079be8a74c300663550d83687c2b884a6a97d5a5bceed72cb53"
+    },
+    "grpo": {
+      "path": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/grpo/structure_partial_reward/grpo/train.yaml",
+      "sha256": "72e1b9f66df39015d1bae2eaafd2ee8e558507058ed3e18e35ace98064efe11c"
+    }
+  },
+  "training_data_sha256": "606d2337c4195f511d66c035784e92cc9aef36a9d382524da8b3db7033040f6a",
+  "distinct_training_questions": 488,
+  "common_rl_budget": {
+    "updates": 128,
+    "sampled_responses": 2048,
+    "question_occurrences": 512,
+    "group_size": 4,
+    "seed": 42,
+    "learning_rate": 1e-05,
+    "beta": 0.02
+  },
+  "reference": "同一合并SFT，关闭新LoRA即冻结参考策略",
+  "evaluation": "1034题及预定703来源一致子集，greedy/FP16/eager/batch32，EOS151645；项目EX。",
+  "baseline_predictions_sha256": "675de608f2b453abc786021e0f6e62e8e93f7226fa9581a4a3eb4df65a8f3610",
+  "reuse_binary_control": "experiments/cspider/starting_point_comparison/results.json models.sft_grpo",
+  "test_used": false,
+  "new_blind_test": false,
+  "estimated_minutes": [
+    45,
+    75
+  ],
+  "source_sha256": {
+    "training/run_sql_structure_experiments.py": "5cb032218c6e262b01f70dd7b2ba4950445ff545281b598d698ccdfa7be44370",
+    "training/run_grpo_pilot.py": "16fcf7646c789dd7d3f4c2f4ca51f7b43b35df94e0a0bb67c54f0ee63f1ca78f",
+    "rewards/sql_execution_reward.py": "6d90b119bd576fc195993b8cb363a5156f7610a3bb90e4a4ad8e1f8a3e2142b4",
+    "rewards/sql_structure_similarity.py": "3472c845ec2c24dc5afe2c96a1d4ae5505072a13ff120ff75627c8490ef5de5d",
+    "inference/predict_sql.py": "896c4890f30753d76f19adad2f7d38c6a38db24630588772ff695c87c2f4af3e",
+    "evaluation/evaluate_sql.py": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1"
+  }
+}

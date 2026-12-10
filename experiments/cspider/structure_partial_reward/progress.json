@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "pid": 117599,
+  "started_unix": 1796809749.416686,
+  "estimated_minutes": [
+    45,
+    75
+  ],
+  "protocol": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/structure_partial_reward/protocol.json",
+  "elapsed_seconds": 2032.57
+}

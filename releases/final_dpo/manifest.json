@@ -1,0 +1,289 @@
+{
+  "status": "frozen",
+  "release": "final_dpo",
+  "frozen_at": "2026-12-09T19:37:36.832104+08:00",
+  "optimization_closed": true,
+  "selected_pipeline": "Qwen3-4B-Instruct-2507 -> SFT -> quality-reviewed DPO",
+  "selection_basis": "沿用测试前由验证选定的DPO，后续RL未显示优势，停止优化；不依据新增测试重新选模。",
+  "loading": {
+    "base_model": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+    "adapter": "/data/SchemaTune-Qwen/frozen/cspider/final_dpo/adapter",
+    "adapter_is_cumulative_sft_then_dpo": true,
+    "additional_sft_adapter_required": false,
+    "use_grpo_merged_base": false
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "43c26bde8f146af7f2c191c4171aa33a03238243c8b91c637e48835f5ec0b251",
+    "adapter_model.safetensors": "14139ba14b48cc0b402ac9418b6f70ea9c1269452e977830dab35809b7cfab21"
+  },
+  "base_source": {
+    "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "weight_sizes": {
+      "model-00001-of-00003.safetensors": 3957900840,
+      "model-00002-of-00003.safetensors": 3987450520,
+      "model-00003-of-00003.safetensors": 99630640
+    }
+  },
+  "base_files": {
+    "merges.txt": {
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 3957900840,
+      "sha256": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6"
+    },
+    "tokenizer_config.json": {
+      "bytes": 9377,
+      "sha256": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "generation_config.json": {
+      "bytes": 238,
+      "sha256": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48"
+    },
+    "config.json": {
+      "bytes": 727,
+      "sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+    },
+    "LICENSE": {
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 32819,
+      "sha256": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 99630640,
+      "sha256": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+    },
+    "README.md": {
+      "bytes": 8168,
+      "sha256": "8e3dd0c3b5b11897cc71092ccfe517bb7a9783479baa3665aad73c8d1a2041cd"
+    },
+    "model-source.json": {
+      "bytes": 283,
+      "sha256": "5ee496727dae5bb4b39db51ab4cc2830ac42b5d1c498b47c99e13a5b881543e5"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 3987450520,
+      "sha256": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1"
+    }
+  },
+  "config_files": {
+    "configs/release/final_dpo/dpo_train.yaml": "e94be8744290155241f3c91f0c1d39b4fba626f9186391f65fc2316927da2bb4",
+    "configs/release/final_dpo/inference.json": "0d52ecf269fdf0ee3e44f8113ef97ba13a0283dbba80b73d1c1dfbce237c6cdd",
+    "configs/release/final_dpo/sft_train.yaml": "42861e5c26676dc7da642b8de74f3f63076b7c69356a34d12a2a9ab2e3809575",
+    "configs/release/final_dpo/test_inference.json": "39eb132a2d259bcc6943b326a6a6995340ea072342f838ab4a71b720b5297cc2"
+  },
+  "data_files": {
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/training/train_sft.jsonl": "fe3c6a19e3c11f846d19996e99498a80e2a2d026e492c8a49af0bbb812af8082",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/test/reference.jsonl": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/validation_preference.json": "94f592135ad676321a9e6b1e8fa663212401ca603f79c897125449292effd55c",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/dataset_info.json": "40b9e35ab1eaa948e2fb72f2804128cfa53b71cc208351a9f1507c9c95b1ef08",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/train_preference.json": "7db9c935fe300e89eeacd11b2e46c330767ba14dfacb84f9dc966d4b3b83125e",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/manifest.json": "3a8846c98df958d2eaa9e152e1d4c54af75789752401e26a183b5346d3895cc6",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/train_chosen_sft.json": "a9edbc52281674d59ccd529ef3940bf081c4ae78db4fe95ac0fa0652b11b9e15",
+    "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/validation_chosen_sft.json": "7e0a9217c35e93461fcb5ceddba6bab9eeec3587584d2c78155f297e3bb66d03"
+  },
+  "evidence": {
+    "test": {
+      "source": "experiments/cspider/final_test/summary.json",
+      "metrics": {
+        "total": 2147,
+        "executable_count": 2061,
+        "execution_match_count": 1277,
+        "em_count": 1316,
+        "executable_rate": 0.959944108057755,
+        "execution_accuracy": 0.5947834187238007,
+        "spider_em": 0.6129482999534234,
+        "spider_em_normalized": 0.6092221704704238,
+        "em_normalized_status_counts": {
+          "ok": 2014,
+          "prediction_parse_error": 110,
+          "gold_parse_error": 21,
+          "invalid_single_query": 2
+        },
+        "missing_prediction_count": 0,
+        "prediction_status_counts": {
+          "ok": 2061,
+          "error": 86
+        },
+        "gold_status_counts": {
+          "ok": 2147
+        },
+        "em_status_counts": {
+          "ok": 2042,
+          "prediction_parse_error": 103,
+          "invalid_single_query": 2
+        },
+        "reliable_execution_subset": {
+          "total": 2092,
+          "coverage": 0.9743828598043782,
+          "execution_match_count": 1248,
+          "execution_accuracy": 0.5965583173996176,
+          "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+        },
+        "reference_quality_counts": {
+          "source_sql_consistent": 2092,
+          "changed_structure_or_numbers": 50,
+          "changed_quoted_values": 5
+        },
+        "metric_version": "schematune_sql_eval_v3_reference_checked",
+        "split": "test",
+        "run_kind": "model_evaluation",
+        "full_processed_split": true,
+        "matches_default_reference_file": true,
+        "gold_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model/evaluation_gold.jsonl",
+        "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+        "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/final_test/attempt_1/dpo_model/predictions.jsonl",
+        "predictions_sha256": "d76d4347fb61d390a2504c421eac899fe56a158dd2fd8fd8d0e42f10bc29b834",
+        "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+        "timeout_seconds": 10.0,
+        "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+        "database_sha256": {
+          "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+          "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+          "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+          "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+          "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+          "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+          "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+          "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+          "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+          "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+          "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+          "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+          "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+          "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+          "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+          "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+          "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+          "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+          "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+          "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+          "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+          "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+          "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+          "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+          "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+          "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+          "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+          "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+          "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+          "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+          "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+          "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+          "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+          "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+          "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+          "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+          "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+          "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+          "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+          "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+        },
+        "max_rows": 100000,
+        "max_result_bytes": 16777216,
+        "ex_rules": {
+          "column_order": "strict",
+          "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+          "duplicates": "preserved",
+          "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+          "empty_results": "require_equal_column_count",
+          "text_decoding": "utf8_surrogateescape"
+        },
+        "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+        "spider_em_rules": {
+          "disable_value": true,
+          "disable_distinct": true,
+          "upstream": {
+            "repository": "https://github.com/taoyds/spider",
+            "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+            "license": "Apache-2.0",
+            "modified": false,
+            "files_sha256": {
+              "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+              "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+              "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+              "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+            }
+          }
+        },
+        "versions": {
+          "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+          "sqlite": "3.54.1",
+          "sqlglot": "30.35.0",
+          "nltk": "3.10.4"
+        },
+        "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+      }
+    },
+    "validation": {
+      "source": "experiments/cspider/starting_point_comparison/results.json models.dpo",
+      "total": 1034,
+      "execution_match_count": 689,
+      "subset_total": 703,
+      "subset_execution_match_count": 498,
+      "eos_token_id_override": 151645
+    }
+  },
+  "source_snapshot": {
+    "file": "releases/final_dpo/source_snapshot.tar.gz",
+    "sha256": "04722b79c62db9113c7cce5646e8e915f7aff66403295e435bc054d2ad255cc9",
+    "files_sha256": {
+      "README.md": "93be15f2744b67b224aa69f53a4372201c851e2b18ebe7ef4a99113a653534a5",
+      "AGENTS.md": "11acc7fe7cb74abc6dde58efe7617339a7f2730ff9ab41b87582b7efd9c2dae5",
+      "docs/复现.md": "a7e2146ff38bcd14f2994026ac611441789719e6537bb9eed17a151945724361",
+      "Bad_Case.md": "81d229265f8275f2ab9d47b8e3f797cadf9ca40ce6f8bfaf14bb85ce17508456",
+      "environment/release_versions.json": "2c24b8610da7dd24e4387ed744447a1132f33d52a6c7269635f89e264b0e1c82",
+      "inference/predict_sql.py": "959c5a643c5cf6702a9d5b280937cbc52e3ba60d755b81772feed359d02622f3",
+      "evaluation/evaluate_sql.py": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "evaluation/compare_models.py": "b31a80acff4f9a5597bde67db2e8ecde3c304ae889894d6ad0782607f77c499e",
+      "training/run_cached_reference_dpo.py": "d985781a8c4019b52e201874ad99119e22a6b007aba75e791eda464068241029",
+      "experiments/cspider/final_test/protocol.json": "41718d4c4a69efc00a2deb03892243ac0f37e5b07f2958e6aea12c92d86426c4",
+      "experiments/cspider/final_test/summary.json": "bd10da552ab0fd60417e7d0b7a48b7631026a6693b9cab9be3f31e248990c3a5",
+      "experiments/cspider/starting_point_comparison/results.json": "22c2a244078ace87c28d2571cd4bc35ce36dd5f725ff7dca755f0baae1e64d6f",
+      "experiments/cspider/structure_partial_reward/results.json": "9731d47913f02caa086ab7d4d57211e94c20ef62b63ad293534c2de63369dc59",
+      "evaluation/vendor/spider/SOURCE.json": "e4f327f154c5779f47b540cb2ee8f6743d42ebd6e967f21a65d707f5bf0582f0",
+      "evaluation/vendor/spider/LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+      "evaluation/vendor/spider/evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+      "evaluation/vendor/spider/process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+      "evaluation/vendor/spider/README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9",
+      "configs/release/final_dpo/dpo_train.yaml": "e94be8744290155241f3c91f0c1d39b4fba626f9186391f65fc2316927da2bb4",
+      "configs/release/final_dpo/inference.json": "0d52ecf269fdf0ee3e44f8113ef97ba13a0283dbba80b73d1c1dfbce237c6cdd",
+      "configs/release/final_dpo/sft_train.yaml": "42861e5c26676dc7da642b8de74f3f63076b7c69356a34d12a2a9ab2e3809575",
+      "configs/release/final_dpo/test_inference.json": "39eb132a2d259bcc6943b326a6a6995340ea072342f838ab4a71b720b5297cc2",
+      "training/run_parameter_experiments.py": "5be97af9c35d1d1c988050ae40dd2c88ee6a9ccbbfc67ffeac6a06e7d3e632ac"
+    }
+  },
+  "git_head_at_freeze": "fee1b8d05c86b4bfdcffd087c4fff0f5e38af0e4",
+  "code_identity_note": "源码快照含本次未提交的工作区文件，以快照SHA为准，git HEAD不单独代表发布内容。",
+  "checks": {
+    "adapter_matches_pretest_protocol": true,
+    "base_source_and_weight_sizes_match": true,
+    "python_sources_parse": true,
+    "new_training_started": false,
+    "new_gpu_inference_started": false,
+    "new_test_run": false,
+    "inference_cli_help_passed": true
+  },
+  "limits": [
+    "单训练种子；未完成额外种子复验",
+    "多次开发验证，银标参考/偏好；公开基准污染不可排除",
+    "项目EX非官方Spider EX或Test Suite Accuracy",
+    "来源一致子集非人工金标",
+    "既有测试已使用，今后重跑不是新盲测",
+    "默认配置固定双EOS以匹配历史测试；近期RL对照使用单EOS，分别记录"
+  ]
+}

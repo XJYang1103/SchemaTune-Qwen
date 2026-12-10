@@ -1,5 +1,6 @@
 """GRPO的执行一致奖励；复用项目只读SQLite协议，不把执行一致当语义证明。"""
 from functools import lru_cache
+import math
 from pathlib import Path
 import sys
 
@@ -8,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from evaluation.evaluate_sql import execute_sql, extract_sql, results_equal
 
 DB_ROOT = Path('/data/SchemaTune-Qwen/datasets/raw/cspider/full_CSpider/CSpider/database')
+REWARD_MODES = {'binary', 'tiered', 'structured'}
 
 
 @lru_cache(maxsize=1024)
@@ -27,7 +29,7 @@ def reference_result(db_id, reference_sql):
 
 
 def classify_sql(prediction, db_id, reference_sql, reward_eligible, finish_reason=None):
-    """只执行一次并分类，两个奖励方案共享相同的SQL结果判断。"""
+    """只执行一次并分类，各奖励方案共享相同的SQL结果判断。"""
     if reward_eligible is not True:
         raise ValueError('样本未通过本轮奖励准入，禁止进入训练更新')
     gold = reference_result(db_id, reference_sql)
@@ -47,18 +49,34 @@ def classify_sql(prediction, db_id, reference_sql, reward_eligible, finish_reaso
 
 def reward_from_classification(result, reward_mode='binary'):
     """只给完整执行成功的错误SQL小额分；超时、资源超限、截断都不给。"""
-    if reward_mode not in {'binary', 'tiered'}:
+    if reward_mode not in REWARD_MODES:
         raise ValueError('未知奖励方案：' + str(reward_mode))
     if result['category'] == 'execution_correct':
         return 1.0
     if reward_mode == 'tiered' and result['category'] == 'executable_incorrect':
         return 0.1
+    if reward_mode == 'structured' and result['category'] == 'executable_incorrect':
+        score = float(result['structure']['score'])
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError('结构相似度必须在0到1之间')
+        return min(0.3, 0.1 + 0.2 * score)
     return 0.0
+
+
+def add_structure_feedback(prediction, reference_sql, result, db_id=None):
+    """只对可执行但答错的SQL计算辅助结构分；不改变执行判定。"""
+    if result['category'] != 'executable_incorrect':
+        return result
+    from rewards.sql_structure_similarity import structure_similarity
+    sql, _ = extract_sql(prediction)
+    return {**result, 'structure': structure_similarity(sql, reference_sql, db_id)}
 
 
 def score_sql(prediction, db_id, reference_sql, reward_eligible, finish_reason=None, reward_mode='binary'):
     """离线单条检查默认保留旧二元协议；在线使用绑定EOS的奖励工厂。"""
     result = classify_sql(prediction, db_id, reference_sql, reward_eligible, finish_reason)
+    if reward_mode == 'structured':
+        result = add_structure_feedback(prediction, reference_sql, result, db_id)
     return {**result, 'reward': reward_from_classification(result, reward_mode), 'reward_mode': reward_mode}
 
 
@@ -88,7 +106,7 @@ def sql_execution_reward(completions, db_id, reference_sql, reward_eligible, **k
 
 def make_sql_execution_reward(reward_mode, eos_token_id, group_size=4):
     """构造具名TRL回调，依据真实回答token判定截断，并核对同题分组。"""
-    if reward_mode not in {'binary', 'tiered'} or not isinstance(eos_token_id, int):
+    if reward_mode not in REWARD_MODES or not isinstance(eos_token_id, int):
         raise ValueError('必须指定奖励方案及与TRL一致的单个EOS ID')
     if group_size < 2:
         raise ValueError('GRPO每题至少两个回答')
