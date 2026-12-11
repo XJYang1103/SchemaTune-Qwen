@@ -25,10 +25,14 @@ def main():
     # 默认使用已冻结DPO；原模型对照显式指定configs/base_inference.json。
     parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "configs/release/final_dpo/inference.json")
     parser.add_argument("--limit", type=int, default=0, help="取前 N 条做试跑；0 表示全部")
+    parser.add_argument("--num-shards", type=int, default=1, help="按原始行下标拆成互斥推理分片")
+    parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     if args.limit < 0:
         parser.error("--limit 不能为负数")
+    if args.num_shards<1 or not 0<=args.shard_index<args.num_shards:
+        parser.error("分片编号必须在分片数量范围内")
     config = json.loads(args.config.read_text(encoding="utf-8"))
     # 必须在导入 torch 前指定物理 GPU；进程内 cuda:0 对应这里的 GPU 1。
     os.environ["CUDA_VISIBLE_DEVICES"] = str(config["gpu_index"])
@@ -45,6 +49,7 @@ def main():
     data_path = Path(config["data_file"])
     rows = [json.loads(line) for line in data_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     selected = rows[:args.limit] if args.limit else rows
+    selected = selected[args.shard_index::args.num_shards]
     if not selected:
         raise ValueError("没有可推理的样本")
     set_seed(config["seed"])
@@ -89,6 +94,8 @@ def main():
         "config": config,
         "run_kind": config.get("run_kind", "model_smoke" if len(selected) < len(rows) else "base_model_full_split"),
         "selection": "first_n" if args.limit else "all",
+        "num_shards": args.num_shards,
+        "shard_index": args.shard_index,
         "sample_count": len(selected),
         "source_sample_count": len(rows),
         "input_sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),

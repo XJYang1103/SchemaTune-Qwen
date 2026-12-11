@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "pid": 252501,
+  "started_unix": 1796903258.4245052,
+  "estimated_hours": [
+    8,
+    16
+  ],
+  "single_seed": 42,
+  "stage": "completed",
+  "updated_unix": 1796931344.0069964,
+  "current_model": "anchored_grpo",
+  "attempt": 1,
+  "elapsed_seconds": 28085.55795931816
+}

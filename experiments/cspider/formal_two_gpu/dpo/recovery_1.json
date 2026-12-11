@@ -1,0 +1,30 @@
+{
+  "cause": "arge try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\nW1210 21:34:19.034000 260003 site-packages/torch/distributed/elastic/multiprocessing/api.py:897] Sending process 260014 closing signal SIGTERM\nE1210 21:34:19.198000 260003 site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 1 (pid: 260015) of binary: /home/xiejinyang/miniforge3/envs/llamafactory/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 922, in <module>\n    main()\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 355, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 918, in main\n    run(args)\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 909, in run\n    elastic_launch(\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 138, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 269, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/home/SFT_project/SchemaTune-Qwen/training/run_ddp_dpo.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-10_21:34:19\n  host      : deepopt-desktop-1\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 260015)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "actual_next_config": {
+    "model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+    "starting_adapter": "/data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter",
+    "train_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/train_preference.json",
+    "manifest_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/manifest.json",
+    "expected_training_pairs": 118,
+    "report_dir": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/formal_two_gpu/dpo",
+    "beta": 0.1,
+    "fp16_initial_scale": 8192.0,
+    "training_args": {
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 5e-06,
+      "num_train_epochs": 2,
+      "max_length": 3072,
+      "beta": 0.1,
+      "output_dir": "/data/SchemaTune-Qwen/outputs/cspider/formal_two_gpu/dpo/adapter",
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "fp16": true,
+      "bf16": false,
+      "gradient_checkpointing": true,
+      "seed": 42
+    }
+  },
+  "failed_weight_not_used": true
+}

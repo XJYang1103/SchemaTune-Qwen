@@ -79,7 +79,7 @@ def masked_gold_cross_entropy(logits, gold_ids, gold_mask):
 
 
 def make_trainer_class(algorithm, reward_callback, supervised_weight=0.1, advantage_trace_path=None):
-    """返回单GPU、每题四答的TRL子类；不修改安装目录或复用验证答案。"""
+    """返回每卡保留完整四答组的TRL子类；支持单进程与DDP。"""
     aliases = {'grpo_anchor': 'grpo_anchor', 'anchored_grpo': 'grpo_anchor',
                'gapo_hdi': 'gapo_hdi', 'gapo': 'gapo_hdi'}
     if algorithm not in aliases or not math.isfinite(supervised_weight) or supervised_weight < 0:
@@ -99,9 +99,14 @@ def make_trainer_class(algorithm, reward_callback, supervised_weight=0.1, advant
                     'supervised_weight': supervised_weight if mode_name == 'grpo_anchor' else 0.0}
 
         def _generate_and_score_completions(self, inputs):
-            if self.accelerator.num_processes != 1 or self.num_generations != 4:
-                raise ValueError('本轮扩展仅支持单进程GPU和每题四回答')
+            if self.num_generations != 4 or not inputs or len(inputs) % 4:
+                raise ValueError('每卡采样批必须包含完整的同题四回答组')
+            for start in range(0, len(inputs), 4):
+                if len({r['id'] for r in inputs[start:start + 4]}) != 1:
+                    raise ValueError('本地问题组不完整；不能跨卡拆分后按本地四答计算')
             output = super()._generate_and_score_completions(inputs)
+            if output['advantages'].numel() != len(inputs):
+                raise ValueError('TRL未按当前rank返回本地优势，禁止继续更新')
             if mode_name == 'grpo_anchor':
                 cache = getattr(self, '_sql_gold_token_cache', None)
                 if cache is None:
@@ -126,22 +131,36 @@ def make_trainer_class(algorithm, reward_callback, supervised_weight=0.1, advant
                     raise ValueError('GAPO问题组不完整或已被打乱')
             raw = output['advantages'].new_tensor([r['reward'] for r in details])
             original = output['advantages'].detach().cpu().tolist()
+            if self.scale_rewards != 'group':
+                raise ValueError('当前GAPO移植的匹配对照要求group奖励归一化')
+            # 父类先按rank顺序汇总奖励再分组、切回本地。每卡完整G4时，
+            # 本地标准GRPO优势必须与父类完全对应，防止误用别的rank的奖励。
+            grouped = raw.view(-1, 4)
+            expected = ((grouped - grouped.mean(1, keepdim=True)) /
+                        (grouped.std(1, keepdim=True) + 1e-4)).reshape(-1)
+            if not torch.allclose(output['advantages'], expected, atol=2e-5, rtol=2e-5):
+                raise ValueError('GAPO本地奖励与TRL切回的优势不一致')
             advantages, groups = hdi_advantages(raw)
             output['advantages'] = advantages
             # GAPO优势不应再次减均值，否则会抵消自适应Q的作用。
+            # TRL文本日志是全局rank顺序，必须汇总后替换；不能仅覆盖本地尾部。
+            logged_advantages = self.accelerator.gather(advantages).detach().cpu().tolist()
             recorded = self._logs.get('advantages')
             if recorded is not None:
                 if isinstance(recorded, list):
-                    recorded[-len(inputs):] = advantages.detach().cpu().tolist()
+                    recorded[-len(logged_advantages):] = logged_advantages
                 else:
-                    for _ in range(min(len(inputs), len(recorded))):
+                    for _ in range(min(len(logged_advantages), len(recorded))):
                         recorded.pop()
-                    recorded.extend(advantages.detach().cpu().tolist())
+                    recorded.extend(logged_advantages)
             if trace_path:
-                trace_path.parent.mkdir(parents=True, exist_ok=True)
-                with trace_path.open('a') as stream:
+                local_trace = trace_path if self.accelerator.num_processes == 1 else trace_path.with_name(
+                    trace_path.stem + '_rank_' + str(self.accelerator.process_index) + trace_path.suffix)
+                local_trace.parent.mkdir(parents=True, exist_ok=True)
+                with local_trace.open('a') as stream:
                     for j, group in enumerate(groups):
                         stream.write(json.dumps({'algorithm': 'gapo_hdi_v1', 'id': inputs[j * 4]['id'],
+                            'rank': self.accelerator.process_index,
                             'tau': 0.5, 'epsilon': 1e-4, 'original_grpo_advantages': original[j * 4:j * 4 + 4],
                             **group}, ensure_ascii=False) + '\n')
             return output

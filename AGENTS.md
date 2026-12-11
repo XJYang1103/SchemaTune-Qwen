@@ -1,5 +1,6 @@
 # 项目协作约定
 
+- 最新授权：用户要求正式双V100单种子顺序队列，不再等审批、不做多种子；训练DPO、Instruct→GRPO、SFT→GAPO/监督锚定，后者用全量质量准入2660题。合并SFT、追加SFT、普通二元/三档/结构奖励权重保留历史单卡；冷启动历史控制保留，不以128题替代正式全量。所有实测模型双卡分片完整验证与测试复评。DPO→RL仍未运行，只能保留明确假设。入口training/run_formal_two_gpu_experiments.py自动串联并更新项目汇总.md，旧历史不伪称双卡；冻结v0不覆盖。实际OOM按保持有效batch的micro/累积与checkpoint回退，失败权重不作结果。
 - 当前阶段已结束模型优化，按用户要求冻结质控DPO为最终交付；后续仅做复现、文档、演示与交付。未经用户明确重新开启，不启动调参、补种子、动态采样或DPO后接RL。历史矩阵待补项不再执行。默认配置configs/release/final_dpo/inference.json，发布清单releases/final_dpo/manifest.json。
 - 用户随后明确授权一次真实双卡DDP教学实验：同488题、同SFT起点的普通GRPO，micro1/累积8/两进程，全局有效回答batch16，128步；训练后自动完整验证。该授权不表示重跑所有算法、进行DPO后RL或替换冻结主模型。新配置configs/cspider/grpo/two_gpu_ddp/grpo/train.yaml，进度experiments/cspider/two_gpu_ddp/progress.json。历史单卡、双卡独立实验和策略参考分卡不得改称DDP。
 - 自动完成下载、解压、文件检查、格式转换、统计及复现记录等机械工作，不交给用户重复操作。

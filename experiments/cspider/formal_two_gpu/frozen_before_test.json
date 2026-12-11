@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "instruct": null,
+    "sft": null,
+    "continued_sft": "ec3a61a1de47342b65c4655c46d8ee0785ff07b0fc9745d7a526eeccd6ede405",
+    "binary_grpo": "51979dcbaf1d2940d1553af85f05832194d5fe49922a72eacc5b4c61195b21e9",
+    "tiered_grpo": "9c7be75c5fea55ed69dfb47b969153973e5f169784e32bed7e51d3ac437e1f69",
+    "structured_grpo": "cd4943ca04e9db41de4313a53f10b1034b6406e642863ef2be46d7540e405693",
+    "cold_start_sft": null,
+    "cold_start_grpo": "ad6f4d2779e448456a45265bd934005be44eabdb2d9420652789947a4db27bac",
+    "dpo": "17efd276d924e88ae6faec81ab657843636e5244bf6c3cbdf3ffe4d38e301d31",
+    "instruct_grpo": "99f123b594ce084e174fb5c0a140495f138497229b5ad49c5fda34ba19816775",
+    "gapo_hdi": "ead5c699c76f8b8cc73e8904da6d6138b472edb599c3e2349c63893bf9024c29",
+    "anchored_grpo": "de3d80b8d3ee6fc6a9357843007e20672b5a3a22b1782e52542b31f722a970ba"
+  },
+  "test_based_retuning": false
+}

@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "pid": 250331,
+  "started_unix": 1796902987.20385,
+  "estimated_hours": [
+    8,
+    16
+  ],
+  "single_seed": 42,
+  "stage": "failed",
+  "updated_unix": 1796903150.6659148,
+  "current_model": "dpo",
+  "attempt": 1,
+  "error": "Traceback (most recent call last):\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_formal_two_gpu_experiments.py\", line 216, in main\n    'output_dir':str(OUT/'dpo/adapter'),'lr_scheduler_type':'cosine','warmup_ratio':.1,'max_grad_norm':1.,\n    ^^^^^^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_formal_two_gpu_experiments.py\", line 138, in train\n    update('training',current_model=name,attempt=attempt)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/SFT_project/SchemaTune-Qwen/training/run_formal_two_gpu_experiments.py\", line 45, in execute\n    if code:raise RuntimeError(f'子任务失败exit={code}，日志：{log}')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: 子任务失败exit=1，日志：/data/SchemaTune-Qwen/outputs/cspider/formal_two_gpu/dpo/training_attempt_1.log\n"
+}

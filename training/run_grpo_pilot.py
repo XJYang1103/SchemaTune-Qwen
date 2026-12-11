@@ -65,7 +65,7 @@ def train(mode, config_path=None):
     from rewards.sql_execution_reward import make_sql_execution_reward
     c=yaml.safe_load(Path(config_path).read_text()) if config_path else cfg(mode)
     if world_size>1:
-        assert c.get('algorithm','grpo')=='grpo','当前DDP演示仅核验原生GRPO，不默认推广自定义GAPO/监督分支'
+        assert c.get('algorithm','grpo') in {'grpo','anchored_grpo','gapo_hdi'},'未支持的DDP算法'
         assert c.get('reload_via_full_evaluation'),'DDP完成后由协调器独立加载Adapter评价'
         assert c['training_args']['generation_batch_size'] % (world_size*c['reward']['group_size'])==0,'每卡采样批必须保留完整同题组'
     started=time.perf_counter(); target=Path(c['training_args']['output_dir']).parent; target.mkdir(parents=True,exist_ok=True)
@@ -80,7 +80,8 @@ def train(mode, config_path=None):
     model=AutoModelForCausalLM.from_pretrained(c['model']['merged_base_path'],dtype=torch.float16,device_map={'':local_rank},attn_implementation='eager',local_files_only=True)
     model.generation_config.eos_token_id=151645;model.generation_config.pad_token_id=tokenizer.pad_token_id
     model=get_peft_model(model,LoraConfig(**c['model']['new_lora']))
-    # 生成上下文可能重新启用checkpoint并丢失原kwargs，显式保留非reentrant设置。
+    # 是否启用检查点由training_args控制；只在框架要求启用时固定非reentrant，
+    # 避免生成上下文恢复检查点时丢失kwargs造成DDP重入反向错误。
     original_checkpoint_enable=model.gradient_checkpointing_enable
     def checkpoint_enable(gradient_checkpointing_kwargs=None):
         return original_checkpoint_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
@@ -128,6 +129,8 @@ def train(mode, config_path=None):
     trainer.train();trainer.save_model(c['training_args']['output_dir']);trainer.save_state()
     assert trainer.state.global_step==max_steps and len(updates)==max_steps
     distributed_records=[]
+    supervision_stats=getattr(trainer,'supervision_stats',{})
+    if callable(supervision_stats):supervision_stats=supervision_stats()
     if world_size>1:
         # 收集真实DDP包装、各卡峰值和最终参数身份，不把两卡可见当作DDP证据。
         import torch.distributed as dist
@@ -141,15 +144,34 @@ def train(mode, config_path=None):
             'ddp_wrapped':True,'trainable_parameters_sha256':h.hexdigest(),
             'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),
             'peak_reserved_gib':round(torch.cuda.max_memory_reserved()/1024**3,3),
-            'optimizer_updates':updates}
+            'optimizer_updates':updates,'supervision_stats':supervision_stats}
         distributed_records=[None]*world_size
         dist.all_gather_object(distributed_records,local)
         assert len({r['trainable_parameters_sha256'] for r in distributed_records})==1,'DDP最终参数未同步'
         if rank!=0:
             trainer.accelerator.wait_for_everyone()
             return
-    supervision_stats=getattr(trainer,'supervision_stats',{})
-    if callable(supervision_stats):supervision_stats=supervision_stats()
+        if supervision_stats:
+            totals=[r['supervision_stats'] for r in distributed_records]
+            tokens=sum(r.get('supervised_tokens',0) for r in totals)
+            mean=sum(r.get('mean_nll',0)*r.get('supervised_tokens',0) for r in totals)/max(tokens,1)
+            weight=c.get('supervised_weight',0.0)
+            supervision_stats={'forward_calls':sum(r.get('forward_calls',0) for r in totals),
+                'forwarded_sequences':sum(r.get('forwarded_sequences',0) for r in totals),
+                'supervised_tokens':tokens,'mean_nll':mean,'weighted_mean_nll':weight*mean,
+                'supervised_weight':weight,'aggregation':'两个rank的实际监督前向与token合计'}
+    coverage={}
+    if c.get('status')=='formal_two_gpu_full_quality':
+        traces=[]
+        for process in range(world_size):
+            path=target/(f'reward_trace_rank_{process}.jsonl' if world_size>1 else 'reward_trace.jsonl')
+            traces.extend(json.loads(line) for line in path.read_text().splitlines() if line.strip())
+        ids={r['id'] for r in rows}
+        actual={r['id'] for r in traces}
+        expected=max_steps*c['training_args']['per_device_train_batch_size']*c['training_args']['gradient_accumulation_steps']*world_size
+        assert len(traces)==expected and actual==ids,'实际采样未覆盖完整正式题池或回答预算不一致'
+        coverage={'unique_questions_seen':len(actual),'sampled_responses':len(traces),
+                  'expected_responses':expected,'all_training_questions_seen':True}
     # 正式结构实验直接用完整验证完成实际Adapter重载，不重复加载做一题检查。
     if c.get('reload_via_full_evaluation'):
         save(target/'training_profile.json',{'status':'completed','global_step':max_steps,
@@ -157,7 +179,7 @@ def train(mode, config_path=None):
             'supervision_stats':supervision_stats,'elapsed_seconds':round(time.perf_counter()-started,2),
             'peak_allocated_gib':round(torch.cuda.max_memory_allocated()/1024**3,3),'logs':records,
             'optimizer_updates':updates,'reward_mode':mode,'identity_checked':True,
-            'world_size':world_size,'distributed_records':distributed_records,
+            'world_size':world_size,'distributed_records':distributed_records,'training_coverage':coverage,
             'reload_check':'由协调入口的完整验证加载与评分完成'})
         plot_metrics=['loss','grad_norm','reward','kl','frac_reward_zero_std',
             'supervised_nll' if algorithm=='anchored_grpo' else 'completions/clipped_ratio']
