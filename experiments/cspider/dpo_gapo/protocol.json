@@ -1,0 +1,8 @@
+{
+  "config_sha256": "cfbd0c93cbf8ba5038d0f3a0eb00cfff2753be5451875fe99c9d13e39284721f",
+  "source_adapter_sha256": "17efd276d924e88ae6faec81ab657843636e5244bf6c3cbdf3ffe4d38e301d31",
+  "train_file_sha256": "a8d994b67ef9c1bd773f9e77c3afd2f4fc16acea370da8ac135c6d0165603965",
+  "single_seed": 42,
+  "starting_policy_and_reference": "formal_two_gpu_DPO",
+  "test_based_retuning": false
+}

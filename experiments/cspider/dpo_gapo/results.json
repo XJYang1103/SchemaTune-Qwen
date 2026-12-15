@@ -1,0 +1,494 @@
+{
+  "status": "completed",
+  "dev": {
+    "dpo_reference": {
+      "total": 1034,
+      "executable_count": 988,
+      "execution_match_count": 701,
+      "em_count": 640,
+      "executable_rate": 0.9555125725338491,
+      "execution_accuracy": 0.6779497098646035,
+      "spider_em": 0.6189555125725339,
+      "spider_em_normalized": 0.6189555125725339,
+      "em_normalized_status_counts": {
+        "ok": 971,
+        "prediction_parse_error": 55,
+        "gold_parse_error": 2,
+        "invalid_single_query": 6
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 988,
+        "error": 46
+      },
+      "gold_status_counts": {
+        "ok": 1034
+      },
+      "em_status_counts": {
+        "ok": 975,
+        "prediction_parse_error": 53,
+        "invalid_single_query": 6
+      },
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 502,
+        "execution_accuracy": 0.7140825035561877,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "dev",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/dpo_gapo/dpo_reference/dev/predictions.jsonl",
+      "predictions_sha256": "cefc9c4d0380cdbd11f3029d80f9cea45780d73bdebcc7ee5551c67a1180b742",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "gapo_hdi": {
+      "total": 1034,
+      "executable_count": 987,
+      "execution_match_count": 698,
+      "em_count": 649,
+      "executable_rate": 0.9545454545454546,
+      "execution_accuracy": 0.6750483558994197,
+      "spider_em": 0.6276595744680851,
+      "spider_em_normalized": 0.6276595744680851,
+      "em_normalized_status_counts": {
+        "ok": 974,
+        "prediction_parse_error": 55,
+        "gold_parse_error": 2,
+        "invalid_single_query": 3
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 987,
+        "error": 47
+      },
+      "gold_status_counts": {
+        "ok": 1034
+      },
+      "em_status_counts": {
+        "ok": 977,
+        "prediction_parse_error": 54,
+        "invalid_single_query": 3
+      },
+      "reliable_execution_subset": {
+        "total": 703,
+        "coverage": 0.6798839458413927,
+        "execution_match_count": 503,
+        "execution_accuracy": 0.7155049786628734,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 703,
+        "changed_quoted_values": 307,
+        "changed_structure_or_numbers": 24
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "dev",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/validation/reference.jsonl",
+      "gold_sha256": "06765c6542aea692b93f49feda8048665ec29ed37bd3a5432af63d136a7f9c60",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/dpo_gapo/gapo_hdi/dev/predictions.jsonl",
+      "predictions_sha256": "7002f6714d2b76ea75cfd055f7263ef38f9110d61c1a5ab8c20a40ea95de1347",
+      "schema_sha256": "b68de9166952871d64554486fca4b25ff88509e983857a6af428250ffd58b67f",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "battle_death": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "car_1": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "concert_singer": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "course_teach": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "cre_Doc_Template_Mgt": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "dog_kennels": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "employee_hire_evaluation": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "flight_2": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "museum_visit": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "network_1": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "orchestra": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "pets_1": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "poker_player": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "real_estate_properties": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "singer": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "student_transcripts_tracking": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "tvshow": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "voter_1": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "world_1": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "wta_1": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    }
+  },
+  "test": {
+    "dpo_reference": {
+      "total": 2147,
+      "executable_count": 2067,
+      "execution_match_count": 1286,
+      "em_count": 1339,
+      "executable_rate": 0.9627387051700047,
+      "execution_accuracy": 0.5989753143921751,
+      "spider_em": 0.623660922217047,
+      "spider_em_normalized": 0.6204005589194225,
+      "em_normalized_status_counts": {
+        "ok": 2033,
+        "prediction_parse_error": 91,
+        "gold_parse_error": 20,
+        "invalid_single_query": 3
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 2067,
+        "error": 80
+      },
+      "gold_status_counts": {
+        "ok": 2147
+      },
+      "em_status_counts": {
+        "ok": 2055,
+        "prediction_parse_error": 89,
+        "invalid_single_query": 3
+      },
+      "reliable_execution_subset": {
+        "total": 2092,
+        "coverage": 0.9743828598043782,
+        "execution_match_count": 1259,
+        "execution_accuracy": 0.6018164435946463,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "test",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/test/reference.jsonl",
+      "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/dpo_gapo/dpo_reference/test/predictions.jsonl",
+      "predictions_sha256": "35c97f45cdc5ee3690476ea64a7e6d99958b286391ace68e1cea768ad5dc35c1",
+      "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+        "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+        "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+        "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+        "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+        "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+        "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+        "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+        "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+        "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+        "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+        "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+        "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+        "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+        "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+        "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+        "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+        "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+        "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+        "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+        "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+        "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+        "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+        "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+        "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+        "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+        "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+        "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+        "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+        "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+        "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+        "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+        "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+        "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+        "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+        "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    },
+    "gapo_hdi": {
+      "total": 2147,
+      "executable_count": 2076,
+      "execution_match_count": 1297,
+      "em_count": 1371,
+      "executable_rate": 0.9669306008383791,
+      "execution_accuracy": 0.6040987424312995,
+      "spider_em": 0.6385654401490451,
+      "spider_em_normalized": 0.6357708430367955,
+      "em_normalized_status_counts": {
+        "ok": 2038,
+        "prediction_parse_error": 87,
+        "gold_parse_error": 21,
+        "invalid_single_query": 1
+      },
+      "missing_prediction_count": 0,
+      "prediction_status_counts": {
+        "ok": 2076,
+        "error": 71
+      },
+      "gold_status_counts": {
+        "ok": 2147
+      },
+      "em_status_counts": {
+        "ok": 2060,
+        "prediction_parse_error": 86,
+        "invalid_single_query": 1
+      },
+      "reliable_execution_subset": {
+        "total": 2092,
+        "coverage": 0.9743828598043782,
+        "execution_match_count": 1269,
+        "execution_accuracy": 0.6065965583173997,
+        "note": "按参考来源一致性预先筛选，单独报告分母；不等同官方全量 EX，也不保证所有参考语义正确。"
+      },
+      "reference_quality_counts": {
+        "source_sql_consistent": 2092,
+        "changed_structure_or_numbers": 50,
+        "changed_quoted_values": 5
+      },
+      "metric_version": "schematune_sql_eval_v3_reference_checked",
+      "split": "test",
+      "run_kind": "model_evaluation",
+      "full_processed_split": true,
+      "matches_default_reference_file": true,
+      "gold_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_reference_checked/test/reference.jsonl",
+      "gold_sha256": "762270aaf7441572f3f6497a5297896d3cd6d81b4d73f5ced811e7312ceb0446",
+      "predictions_file": "/data/SchemaTune-Qwen/evaluations/cspider/dpo_gapo/gapo_hdi/test/predictions.jsonl",
+      "predictions_sha256": "e5cf465a05b5444c62f28983cb9542fcbf6b6070c120e01aa4648e81d4977337",
+      "schema_sha256": "f3b1ce2af994f4bd730e0a35ed3a70acd68f94374cc56661082be25d5070a138",
+      "timeout_seconds": 10.0,
+      "evaluator_sha256": "9ebc268af43a9f5cb4f4852190e232f06177febf2caa6cfaa114235aa8cf8db1",
+      "database_sha256": {
+        "aan_1": "54c45e431f0f654bfac741cf69e66ca34dacf42a0d0abbde6fd426a7a1e60c4b",
+        "address_1": "5445559b7dfd1779cefb0198047cfb1de380a394e90ea33d1bc6c4d3a94e12f7",
+        "advertising_agencies": "4f7fd1fd606b3bb1f4a988f8557e9dc393e3fc1f9bf097bb79cff07df5d680b7",
+        "art_1": "ccfd00de54bbe9a7ce57f226e9634e8c4693520299795fb8da834017fc55d735",
+        "bakery_1": "8ab55eb34c0ea8cbe29f9651ec3deae620ba8558e03b0e7740daa871e4eba025",
+        "bbc_channels": "1b9a7e6de6706734736e869180334b35420de138b1ee47b0b0f7822758cbf01a",
+        "bike_racing": "5d485e48c937b87f80c4e2bcc588d88042b1f52b8596b1f47afa33da674c8a5d",
+        "boat_1": "b9305054e2a29c18cdbfbe2306a27c15ba01c67085e1b72745e7e01e5336a98c",
+        "book_1": "ab0fcc505f150d8904d62f639cfcbd01497ef755bb5926ed2acff3152eb662a2",
+        "book_press": "c8748351b418fb213f3e4871471f8b923011323df6d341fb96796bb36f466acb",
+        "book_review": "ed22389124512c73025037cf2e5546e1225e78a6f5a9db052a3aa635b93fba31",
+        "car_racing": "b10a7888db067f3c1a397616447e9e5bcc7a2506940f8b63d7e3cbf66ee7a404",
+        "car_road_race": "0047c3f95b20793e6e6669aa9396424366c3f98e37bd5f844333d66ea2f22543",
+        "club_leader": "a863548152196d5ab4291c7393bc2fa814f020b0bbd7057a25e9ddaa7ab5e9cb",
+        "conference": "8dbb6c370365ed4ad459b35223a75d8c5d721bd56482027d33d7f44049ec1b98",
+        "country_language": "c805b8c455299dc5c9ea8ae62a14cc575d0039c7806081d522e3fd20976480d6",
+        "cre_Doc_Workflow": "c9ac6c214f1b149929f50d5b7357e776e09ee3091c5072db838fd337b26d2d35",
+        "cre_Doc_and_collections": "36de22b49bded0edb54ca8d9ee02fef38e522c8cca4f6487d89009ef57991cd6",
+        "cre_Students_Information_Systems": "16a779c92da4c0e1542a8dd2baf1511940501c3c3b89c085bc45f8d1d05a6504",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "district_spokesman": "c2be10f9693220a9d6e06ccaf941135842fd1973192d698103b58597a9520394",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "government_shift": "36c5fe0697df772c72bcd7dc48c2cac0d098dc0ea148f1f017a7a153d978b0b9",
+        "headphone_store": "1c4205dfc12b9bdb8971a6ebdb8617413694b0b217f4d5991ddbfdc3cc7e0dce",
+        "institution_sports": "66acbb7925409f9a9ea567828f22215a3b4dbc6ec63dc3a10fc9dc4596447f7e",
+        "movie_2": "cd406c1f421f4ad76369620ed31e0d708786930a1b1622929a77dc09a7ebad48",
+        "online_exams": "b0d96a122899e69bd546640a3e644afd340823eeab07fafa9a80eeb331fa3927",
+        "pilot_1": "4d85b0e80c4d0602167a44592404f3c11fccd7609d1530e8e32162144b767443",
+        "planet_1": "620b0235ccf2b12b0ae6f112e0cd0362706cae963ff165ddeea69fa25a4e9f89",
+        "real_estate_rentals": "9c8bf5b0de09d48b6f73e82e404b221741e9f8ec40020b83f666e9f5f470a45f",
+        "region_building": "7015a54bcc7ad6e3dcda629a195166c4634d8ac09e7b8644a1fecb8975688875",
+        "restaurant_bills": "184e038302f9a1e424dff7aea92f1a26ce61d6e424094dadcc50102805c8dbfb",
+        "sing_contest": "40bd51331a9056664cb86d3be37678037700ac1b284b01aa5a268adb0cdf1478",
+        "soccer_3": "ecdb8ede7aa481b51a1453fa16df746cc4532a90267796b75ad4c514d2a4fe56",
+        "tv_shows": "b424fc295c5d2dbc7582fd8f0a744d82bfa14141008387c568f51d375db3231a",
+        "university_rank": "1f6a890b0c55582f0e836d173116e7bbcb190a29fc9653f10e9838924f011e9f",
+        "vehicle_driver": "98aafdbdde3905b9061d49803d095d04a913c772af1fcdc6c2592818decb6982",
+        "vehicle_rent": "d5d33cb6e5bf6b013fc568505586ebd1b74eed21963ed58c83d28f21d277611f",
+        "video_game": "9439739974c550719f9d5a003c61b48c9e79df1fe5499eb3bd93907a9363a76f",
+        "warehouse_1": "c246f802423368bf0428e9e588fe0041b9ac0edd48593974f9ec2638266208fd"
+      },
+      "max_rows": 100000,
+      "max_result_bytes": 16777216,
+      "ex_rules": {
+        "column_order": "strict",
+        "row_order": "ordered_if_gold_has_outer_order_by_otherwise_multiset",
+        "duplicates": "preserved",
+        "values": "exact_python_equality_no_rounding_no_gold_value_injection",
+        "empty_results": "require_equal_column_count",
+        "text_decoding": "utf8_surrogateescape"
+      },
+      "em_alias_normalization": "简单 SELECT 补全表别名 AS、移除未引用的输出列别名；原始 EM 和 EX 保留；不改条件值；复杂查询或引用输出别名时跳过",
+      "spider_em_rules": {
+        "disable_value": true,
+        "disable_distinct": true,
+        "upstream": {
+          "repository": "https://github.com/taoyds/spider",
+          "commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+          "license": "Apache-2.0",
+          "modified": false,
+          "files_sha256": {
+            "evaluation.py": "c61f18f40bec5af1984af0e8731e678f6cee7976611d910e6e5c144d757fd827",
+            "process_sql.py": "909833d02b64124f407b218bdfa7bf6d3b3ab17593ae9d2bd4ebc8f4ab498354",
+            "LICENSE": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+            "README.md": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9"
+          }
+        }
+      },
+      "versions": {
+        "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+        "sqlite": "3.54.1",
+        "sqlglot": "30.35.0",
+        "nltk": "3.10.4"
+      },
+      "note": "项目 EX 不是 Spider 官方 EX 或 Test Suite Accuracy；缺失、失败及参考不可执行均保留在分母，错误单独记录。"
+    }
+  },
+  "comparison": {
+    "dev": {
+      "fixed": 20,
+      "regressed": 23
+    },
+    "test": {
+      "fixed": 53,
+      "regressed": 42
+    }
+  },
+  "elapsed_seconds": 7157.663546800613
+}

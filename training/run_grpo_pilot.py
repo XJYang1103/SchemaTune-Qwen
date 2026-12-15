@@ -94,8 +94,10 @@ def train(mode, config_path=None):
     with torch.no_grad(): policy=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
     with torch.no_grad(),model.disable_adapter(): ref=model(input_ids=probe,logits_to_keep=1,use_cache=False).logits.float()
     delta=float((policy-ref).abs().max());assert delta<0.002,delta
-    save(target/('identity.json' if world_size==1 else f'identity_rank_{rank}.json'),{'rank':rank,'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':'关闭新LoRA后的merged-SFT','merged_base':c['model']['merged_base_path']})
+    save(target/('identity.json' if world_size==1 else f'identity_rank_{rank}.json'),{'rank':rank,'initial_new_lora_vs_disabled_max_logit_difference':delta,'new_lora_B_zero':True,'reference':c['model'].get('reference_name','关闭新LoRA后的冻结初始化基座'),'merged_base':c['model']['merged_base_path']})
     del policy,ref,probe
+
+    
     reward=make_sql_execution_reward(mode,151645,c['training_args'].get('num_generations',4))
     def traced_reward(*args,**kwargs):
         values=reward(*args,**kwargs)
@@ -119,6 +121,9 @@ def train(mode, config_path=None):
             if item['optimizer_step_skipped']:raise RuntimeError('FP16跳过更新，停止检查')
     records=[]
     algorithm=c.get('algorithm','grpo')
+
+
+# 训练器
     trainer_class=GRPOTrainer
     if algorithm!='grpo':
         from training.sql_policy_trainers import make_trainer_class
