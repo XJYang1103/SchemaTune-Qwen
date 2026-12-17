@@ -1,5 +1,7 @@
 # 项目协作约定
 
+- 最新追加授权：执行experiments/cspider/deepspeed_zero3/plan.md中的双V100 ZeRO-3 DPO→GAPO工程复现，包含一次三组32步吞吐对照和完整验证；入口training/run_deepspeed_experiments.py。复用正式数据与算法，不覆盖旧发布权重，不将历史DDP成绩改称DeepSpeed。DeepSpeed0.17.6配独立CUDA12.4工具链；实测需ZeRO-3 reentrant检查点，FP16引擎会转换LoRA计算权重，记录与DDP的精度及兼容差异。配置和实际engine均核实stage3，显存和吞吐仅用实测。本轮现已全部完成（DPO118步、GAPO1330步、完整验证与工程对照），后续复用结果，不默认重训。GAPO成功轮初始loss scale512，旧8192首轮在1136步跳步后已自动废弃并重跑。GRPO还需runtime.zero3_disable_trace_cache=true，在完整前向边界作废旧执行轨迹，解决micro2第二步参考前向的empty-deque错误；双卡micro2/累积2已实测32步通过，不再重复搜索batch。micro1速度对照也须使用同一缓存策略。
+
 - 最新追加授权：用户明确要求启动从formal_two_gpu/dpo出发的真实双V100 GAPO。入口training/run_dpo_gapo_experiment.py，配置configs/cspider/dpo_gapo/gapo_hdi/train.yaml。2660题、G4、1330步；冻结参考必须为合并DPO而非SFT。复用成功micro1/累积4配置；自动完整验证及统一测试复评，完成后更新项目汇总和实验记录。本轮成绩尚未产生，不把旧假设数字当真；旧冻结权重不覆盖。此前“不运行DPO后RL”已被本次明确授权更新。
 
 - 最新授权：用户要求正式双V100单种子顺序队列，不再等审批、不做多种子；训练DPO、Instruct→GRPO、SFT→GAPO/监督锚定，后者用全量质量准入2660题。合并SFT、追加SFT、普通二元/三档/结构奖励权重保留历史单卡；冷启动历史控制保留，不以128题替代正式全量。所有实测模型双卡分片完整验证与测试复评。DPO→RL仍未运行，只能保留明确假设。入口training/run_formal_two_gpu_experiments.py自动串联并更新项目汇总.md，旧历史不伪称双卡；冻结v0不覆盖。实际OOM按保持有效batch的micro/累积与checkpoint回退，失败权重不作结果。

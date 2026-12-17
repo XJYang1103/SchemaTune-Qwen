@@ -1,0 +1,103 @@
+{
+  "cause": "ckages/transformers/trainer.py\", line 2753, in _inner_training_loop\n[rank0]:     self.control = self.callback_handler.on_step_end(args, self.state, self.control)\n[rank0]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/transformers/trainer_callback.py\", line 534, in on_step_end\n[rank0]:     return self.call_event(\"on_step_end\", args, state, control)\n[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/transformers/trainer_callback.py\", line 556, in call_event\n[rank0]:     result = getattr(callback, event)(\n[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/home/SFT_project/SchemaTune-Qwen/training/run_grpo_pilot.py\", line 127, in on_step_end\n[rank0]:     if item['optimizer_step_skipped']:raise RuntimeError('FP16跳过更新，停止检查')\n[rank0]:                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]: RuntimeError: FP16跳过更新，停止检查\nE1215 20:56:15.367000 1683266 site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 1683270) of binary: /home/xiejinyang/miniforge3/envs/llamafactory/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 922, in <module>\n    main()\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 355, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 918, in main\n    run(args)\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/run.py\", line 909, in run\n    elastic_launch(\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 138, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xiejinyang/miniforge3/envs/llamafactory/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 269, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/home/SFT_project/SchemaTune-Qwen/training/run_grpo_pilot.py FAILED\n------------------------------------------------------------\nFailures:\n[1]:\n  time      : 2026-12-15_20:56:15\n  host      : deepopt-desktop-1\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 1683271)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-15_20:56:15\n  host      : deepopt-desktop-1\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 1683270)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "failed_weights_not_used": true,
+  "config": {
+    "status": "formal_two_gpu_full_quality",
+    "model": {
+      "original_model_path": "/data/qwen-project/models/Qwen3-4B-Instruct-2507",
+      "starting_sft_adapter": "/data/SchemaTune-Qwen/outputs/cspider/deepspeed_zero3/dpo/adapter",
+      "merged_base_path": "/data/SchemaTune-Qwen/outputs/cspider/deepspeed_zero3/dpo_merged/model",
+      "initialization": "merge_zero3_dpo_then_attach_new_lora",
+      "torch_dtype": "float16",
+      "attn_implementation": "eager",
+      "new_lora": {
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "task_type": "CAUSAL_LM",
+        "init_lora_weights": true
+      },
+      "reference_name": "关闭新LoRA后的本轮ZeRO-3 DPO合并起点"
+    },
+    "data": {
+      "train_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/full_quality_v1/train/prompts.jsonl",
+      "internal_validation_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/validation/prompts.jsonl",
+      "manifest_file": "/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/full_quality_v1/manifest.json",
+      "prompt_length_limit": 3072,
+      "require_complete_schema": true,
+      "manifest_key": "train/prompts.jsonl"
+    },
+    "reward": {
+      "factory": "rewards.sql_execution_reward.make_sql_execution_reward",
+      "mode": "binary",
+      "eos_token_id": 151645,
+      "group_size": 4
+    },
+    "runtime": {
+      "fp16_initial_scale": 8192.0,
+      "gradient_nonfinite_action": "raise",
+      "optimizer_step_skipped_action": "raise",
+      "zero3_disable_trace_cache": true
+    },
+    "training_args": {
+      "output_dir": "/data/SchemaTune-Qwen/outputs/cspider/deepspeed_zero3/gapo/adapter",
+      "max_steps": 1330,
+      "learning_rate": 1e-05,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.1,
+      "max_grad_norm": 1.0,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 2,
+      "generation_batch_size": 8,
+      "num_generations": 4,
+      "num_iterations": 1,
+      "loss_type": "grpo",
+      "scale_rewards": "group",
+      "beta": 0.02,
+      "epsilon": 0.2,
+      "max_prompt_length": null,
+      "max_completion_length": 512,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "top_k": 0,
+      "fp16": true,
+      "bf16": false,
+      "gradient_checkpointing": true,
+      "gradient_checkpointing_kwargs": {
+        "use_reentrant": true
+      },
+      "disable_dropout": true,
+      "mask_truncated_completions": true,
+      "remove_unused_columns": false,
+      "use_vllm": false,
+      "use_transformers_paged": false,
+      "dataloader_num_workers": 0,
+      "do_eval": false,
+      "eval_strategy": "no",
+      "per_device_eval_batch_size": 4,
+      "logging_steps": 1,
+      "save_strategy": "no",
+      "report_to": [],
+      "seed": 42,
+      "data_seed": 42,
+      "ddp_find_unused_parameters": false,
+      "deepspeed": "/home/SFT_project/SchemaTune-Qwen/configs/cspider/deepspeed_zero3/gapo/deepspeed.json",
+      "ds3_gather_for_generation": true
+    },
+    "report_dir": "/home/SFT_project/SchemaTune-Qwen/experiments/cspider/deepspeed_zero3/gapo",
+    "algorithm": "gapo_hdi",
+    "supervised_weight": 0.0,
+    "reload_via_full_evaluation": true,
+    "task": "grpo",
+    "distributed_note": "ZeRO-3；micro2×acc2×2=8回答；G4。"
+  }
+}

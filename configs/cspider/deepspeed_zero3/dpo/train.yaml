@@ -1,0 +1,24 @@
+model_path: /data/qwen-project/models/Qwen3-4B-Instruct-2507
+starting_adapter: /data/SchemaTune-Qwen/frozen/cspider/sft_reference/adapter
+train_file: /data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/train_preference.json
+manifest_file: /data/SchemaTune-Qwen/datasets/processed/cspider_preferences/quality_reviewed_v1/manifest.json
+expected_training_pairs: 118
+report_dir: /home/SFT_project/SchemaTune-Qwen/experiments/cspider/deepspeed_zero3/dpo
+beta: 0.1
+fp16_initial_scale: 512.0
+training_args:
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 5.0e-06
+  num_train_epochs: 2
+  max_length: 3072
+  beta: 0.1
+  output_dir: /data/SchemaTune-Qwen/outputs/cspider/deepspeed_zero3/dpo/adapter
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  seed: 42
+  deepspeed: /home/SFT_project/SchemaTune-Qwen/configs/cspider/deepspeed_zero3/dpo/deepspeed.json

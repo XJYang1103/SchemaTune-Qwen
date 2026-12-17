@@ -1,4 +1,4 @@
-"""真正双进程DDP的SQL偏好训练：同基座双Adapter，冻结参考在线计算。"""
+"""双进程DDP或ZeRO-3的SQL偏好训练：同基座双Adapter，冻结参考在线计算。"""
 import argparse
 from contextlib import contextmanager
 from copy import deepcopy
@@ -36,6 +36,7 @@ def run(path):
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback, set_seed
     from trl import DPOConfig, DPOTrainer
+    from training.distributed_training_support import gathered, adapter_hash, save_adapter, EngineeringMonitor, engine_record
 
     rank = int(os.environ.get('RANK', '0'))
     local_rank = int(os.environ.get('LOCAL_RANK', '0'))
@@ -51,6 +52,7 @@ def run(path):
 
     Accelerator.__init__ = initialize
     args_dict = dict(c['training_args'])
+    using_deepspeed = bool(args_dict.get('deepspeed'))
     output = Path(args_dict['output_dir'])
     target = output.parent
     assert not (output / 'adapter_model.safetensors').exists(), '禁止覆盖已有正式权重'
@@ -81,8 +83,16 @@ def run(path):
         encoded.append({'prompt_input_ids': prompt, 'chosen_input_ids': chosen,
                         'rejected_input_ids': rejected})
 
+    args_dict.update(model_adapter_name='default', ref_adapter_name='reference',
+        precompute_ref_log_probs=False, reference_free=False, max_length=3072,
+        use_logits_to_keep=True,
+        max_prompt_length=None, max_completion_length=None, remove_unused_columns=False,
+        ddp_find_unused_parameters=False, loss_type='sigmoid', beta=float(c.get('beta', 0.1)),
+        fp16=True, bf16=False, gradient_checkpointing_kwargs={'use_reentrant': using_deepspeed},
+        save_strategy='no', logging_steps=1, report_to=[], eval_strategy='no')
+    training_args = DPOConfig(**args_dict)
     model = AutoModelForCausalLM.from_pretrained(c['model_path'], dtype=torch.float16,
-        device_map={'': local_rank}, attn_implementation='eager', local_files_only=True)
+        device_map=None if using_deepspeed else {'': local_rank}, attn_implementation='eager', local_files_only=True)
     model = PeftModel.from_pretrained(model, c['starting_adapter'], adapter_name='default',
                                     is_trainable=True, autocast_adapter_dtype=True)
     # PEFT 0.17.1二次load_adapter默认先建FP16层、复制检查点后才升FP32，
@@ -108,17 +118,14 @@ def run(path):
             assert torch.equal(parameter, reference_parameter), '初始policy/reference权重必须逐元素一致'
 
     def parameter_hash(adapter):
-        digest = hashlib.sha256()
-        for name, parameter in model.named_parameters():
-            if '.' + adapter + '.' in name:
-                digest.update(name.encode())
-                digest.update(parameter.detach().float().cpu().contiguous().numpy().tobytes())
-        return digest.hexdigest()
+        return adapter_hash(model, adapter)
 
     reference_before = parameter_hash('reference')
+    reference_before_loaded = reference_before
+    initial_logp_difference = None
     probe = torch.tensor([encoded[0]['prompt_input_ids']], device=f'cuda:{local_rank}')
     model.eval()
-    with torch.no_grad():
+    with torch.no_grad(), gathered(model.parameters()):
         policy_logits = model(input_ids=probe, logits_to_keep=1, use_cache=False).logits.float()
         model.set_adapter('reference')
         reference_logits = model(input_ids=probe, logits_to_keep=1, use_cache=False).logits.float()
@@ -146,6 +153,23 @@ def run(path):
     logs, updates, holder = [], [], {}
 
     class Monitor(TrainerCallback):
+        def on_train_begin(self, args, state, control, **kwargs):
+            nonlocal reference_before, initial_logp_difference
+            current = holder['trainer']
+            # ZeRO-3 FP16引擎会转换模型权重，以转换后的冻结参考为训练期核验起点。
+            reference_before = parameter_hash('reference')
+            batch = current.data_collator([encoded[0]])
+            batch = {k: v.to(current.accelerator.device) if torch.is_tensor(v) else v
+                     for k, v in batch.items()}
+            current.model_wrapped.eval()
+            with torch.no_grad():
+                policy = current.concatenated_forward(current.model_wrapped, batch)
+                chosen, rejected = current.compute_ref_log_probs(batch)
+            initial_logp_difference = max(float((policy['chosen_logps'] - chosen).abs().max()),
+                                          float((policy['rejected_logps'] - rejected).abs().max()))
+            assert initial_logp_difference < 1e-4, initial_logp_difference
+            current.model_wrapped.train()
+
         def on_log(self, args, state, control, logs=None, **kwargs):
             if logs:
                 if any(key in logs and not math.isfinite(float(logs[key])) for key in ['loss', 'grad_norm']):
@@ -164,28 +188,25 @@ def run(path):
                 raise RuntimeError('FP16优化器跳步，交由协调器恢复')
 
     globals_logs = logs
-    args_dict.update(model_adapter_name='default', ref_adapter_name='reference',
-        precompute_ref_log_probs=False, reference_free=False, max_length=3072,
-        use_logits_to_keep=True,
-        max_prompt_length=None, max_completion_length=None, remove_unused_columns=False,
-        ddp_find_unused_parameters=False, loss_type='sigmoid', beta=float(c.get('beta', 0.1)),
-        fp16=True, bf16=False, gradient_checkpointing_kwargs={'use_reentrant': False},
-        save_strategy='no', logging_steps=1, report_to=[], eval_strategy='no')
-    trainer = SQLDPOTrainer(model=model, ref_model=None, args=DPOConfig(**args_dict),
-        train_dataset=Dataset.from_list(encoded), processing_class=tokenizer, callbacks=[Monitor()])
+    engineering = EngineeringMonitor(c, target)
+    trainer = SQLDPOTrainer(model=model, ref_model=None, args=training_args,
+        train_dataset=Dataset.from_list(encoded), processing_class=tokenizer, callbacks=[Monitor(), engineering])
+    engineering.attach(trainer)
     holder['trainer'] = trainer
     assert trainer.ref_model is None and trainer.ref_adapter_name == 'reference'
     assert trainer.accelerator.num_processes == 2
     train_result = trainer.train()
     assert parameter_hash('reference') == reference_before, '冻结参考权重发生变化'
     assert all(not p.requires_grad for name, p in model.named_parameters() if '.reference.' in name)
-    from torch.nn.parallel import DistributedDataParallel
-    assert isinstance(trainer.model_wrapped, DistributedDataParallel)
-    local = {'rank': rank, 'local_rank': local_rank, 'ddp_wrapped': True,
+    actual_engine = engine_record(trainer)
+    with engineering.phase('saving'):
+        save_adapter(model, output)
+    measurements = engineering.finish()
+    local = {'rank': rank, 'local_rank': local_rank, **actual_engine,
         'backend': dist.get_backend(), 'trainable_parameters_sha256': parameter_hash('default'),
+        'reference_sha256_loaded_fp32': reference_before_loaded,
         'reference_sha256_before': reference_before, 'reference_sha256_after': parameter_hash('reference'),
-        'peak_allocated_gib': torch.cuda.max_memory_allocated() / 1024**3,
-        'peak_reserved_gib': torch.cuda.max_memory_reserved() / 1024**3,
+        **measurements,
         'optimizer_updates': updates}
     distributed = [None] * world
     dist.all_gather_object(distributed, local)
@@ -193,7 +214,6 @@ def run(path):
     if rank == 0:
         # default命名Adapter可直接保存到根目录，避免额外policy子目录影响统一推理入口。
         model.set_adapter('default')
-        model.save_pretrained(output, selected_adapters=['default'], safe_serialization=True)
         trainer.save_state()
         assert (output / 'adapter_model.safetensors').exists()
         write(target / 'training_profile.json', {'status': 'completed',
@@ -206,7 +226,10 @@ def run(path):
             'optimizer_updates': updates, 'logs': logs, 'data_sha256': sha(train_path),
             'initial_policy_reference_max_logit_difference': difference, 'maximum_sequence_length': maximum_length,
             'initial_adapter_weights_exactly_equal': True,
-            'execution_mode': 'two_gpu_ddp_shared_base_frozen_sft_adapter_reference_no_cache',
+            'initial_actual_batch_policy_reference_max_logp_difference': initial_logp_difference,
+            'lora_compute_dtype': str(next(p.dtype for n,p in model.named_parameters() if '.default.' in n)),
+            'execution_mode': actual_engine['execution_mode'],
+            'engineering': measurements,
             'starting_adapter': c['starting_adapter'], 'config_sha256': sha(path)})
         import matplotlib
         matplotlib.use('Agg')

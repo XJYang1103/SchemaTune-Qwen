@@ -1,0 +1,15 @@
+{
+  "torch": "2.6.0+cu124",
+  "transformers": "4.56.2",
+  "trl": "0.23.1",
+  "accelerate": "1.10.1",
+  "peft": "0.17.1",
+  "deepspeed": "0.17.6",
+  "nvidia-ml-py": "12.575.51",
+  "cuda_toolkit_prefix": "/data/SchemaTune-Qwen/environment/cuda-12.4",
+  "cuda_nvcc_version": "12.4.131",
+  "existing_framework_versions_unchanged": true,
+  "dpo_initial_attempt": "非reentrant检查点重计算出现空分片，未完成更新；改用reentrant后继续",
+  "dpo_nvml_sampling": "首次正式DPO启动时NVML Python包未安装，峰值采用PyTorch记录；后续运行已安装NVML采样依赖",
+  "precision_note": "ZeRO-3 FP16引擎统一转换LoRA计算权重；DPO实际batch初始policy/reference logp核对，参考哈希以引擎转换后为起点"
+}

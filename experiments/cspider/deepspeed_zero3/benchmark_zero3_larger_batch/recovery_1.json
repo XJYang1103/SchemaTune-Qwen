@@ -1,0 +1,15 @@
+{
+  "cause": "IndexError: pop from an empty deque in ZeRO-3 parameter execution trace at second rollout reference forward",
+  "not_oom": true,
+  "batch_unchanged": 2,
+  "fix": "invalidate execution trace before DeepSpeed root reset_step, only in project GRPO runtime; partition and optimizer unchanged",
+  "retry_from_start": true,
+  "failed_attempt_trace_archive": "/data/SchemaTune-Qwen/outputs/cspider/deepspeed_zero3/benchmark_zero3_larger_batch/failed_attempt_1",
+  "recheck_same_fix_for_micro1": true,
+  "status": "resolved_32_steps_passed",
+  "actual_elapsed_seconds": 380.04,
+  "optimizer_steps": 32,
+  "optimizer_skips": 0,
+  "actual_batch": 2,
+  "actual_gradient_accumulation": 2
+}
