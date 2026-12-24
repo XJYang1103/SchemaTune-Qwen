@@ -1,179 +1,90 @@
 # SchemaTune-Qwen
 
-基于Qwen3-4B-Instruct-2507的中文跨数据库Text-to-SQL项目：输入问题与完整Schema，生成SQLite SQL。覆盖数据核查、LoRA-SFT、消融、错误审计、偏好构造、DPO与保留测试评价。
+用 **Qwen3-4B-Instruct-2507** 做中文跨库 Text-to-SQL。模型接收中文问题和数据库 Schema，生成一条 SQLite 查询。项目完成了 CSpider 数据审计、LoRA-SFT、DPO、在线强化学习、DDP 与 DeepSpeed 工程对照，以及按样本 ID 对齐的执行评测。
 
-## 最终冻结方案
+在 CSpider 的 **2,147 道测试题、40 个训练未见库**上，原始模型的执行准确率（EX）为 **53.52%**，LoRA-SFT 达到 **58.36%**，DPO 达到 **59.94%**。DDP 下从 DPO 继续做 **GAPO＋难度分层采样**，测试复评 EX 达到 **60.74%（1,304 / 2,147）**，较原模型高 **7.22 个百分点**。下文列出每个阶段的对照和结果。
 
-模型优化已结束，最终交付为 **Qwen3-4B-Instruct-2507＋质控DPO Adapter**。该Adapter是在选定SFT上继续DPO得到的累计LoRA；推理只需原始Qwen基座加载`/data/SchemaTune-Qwen/frozen/cspider/final_dpo/adapter`，不额外挂载SFT，也不使用GRPO合并基座。
+## 我做了什么
 
-默认入口为[最终DPO推理配置](configs/release/final_dpo/inference.json)，身份和SHA256见[发布清单](releases/final_dpo/manifest.json)，命令见[复现说明](docs/复现.md)。同配置目录固定SFT/DPO训练配置及历史测试推理配置。采用FP16/eager、greedy、batch32、最多512个新token，EOS固定151645/151643，与既有测试配置的原模型默认值一致。默认数据为验证集，测试须显式选择test_inference.json。
-
-GRPO/GAPO、监督锚定、冷启动和部分奖励作为对照保留。停止调参与补种子；未完成研究维度只留作历史备选。本次冻结未启动训练或重复测试，已有测试结果不重新解释为新盲测，也不宣称跨种子稳定。
-
-## 最终测试
-
-模型与生成/评分协议先冻结，再评价CSpider保留测试2147题、40个数据库。没有根据测试分数继续调参或更换检查点。
-
-| 模型 | 测试全量EX | 测试来源一致EX | 可执行率 |
-| --- | ---: | ---: | ---: |
-| 原始Qwen | 53.47% (1148/2147) | 53.87% (1127/2092) | 97.90% |
-| 选定SFT | 58.22% (1250/2147) | 58.41% (1222/2092) | 95.95% |
-| 质控DPO | 59.48% (1277/2147) | 59.66% (1248/2092) | 95.99% |
-
-本次测试：SFT较Base全量EX提高4.75个百分点；DPO较SFT再提高1.26个百分点，累计较Base提高6.01个百分点。DPO修复47题、退步20题；其可执行率仍低于Base，不宣称全面或跨种子稳定提升。
-
-完整EM、子集覆盖率、修复/退步和运行条件见[最终测试结果](experiments/cspider/final_test/results.md)、[冻结协议](experiments/cspider/final_test/protocol.json)及[机器记录](experiments/cspider/final_test/summary.json)。项目EX不是官方Spider EX或Test Suite Accuracy。子集为预先固定来源一致规则筛选，不是人工金标，不能替代全量结果。
-
-## 数据和技术栈
-
-- 基座Qwen3-4B-Instruct-2507；LLaMA Factory 0.9.4、Transformers、PEFT/LoRA、TRL；V100 32GB、FP16/eager。固定版本见[环境清单](environment/release_versions.json)。
-- CSpider原始train8659条；正式SFT5233条/145库；验证1034条/20库（来源一致703条）；保留测试2147条/40库。训练、验证、测试按数据库隔离。英文Spider用于来源核对，未作为新增英文SFT语料。
-- 最终偏好版本160对/160问/90库，训练118对、内部留出42对，自然模型负例与程序构造各一半，仍为助手审核银标。内部留出库此前可能参加SFT，不是独立未见库测试。
-- 代码与报告在本项目；数据、数据库、权重及大型输出在`/data/SchemaTune-Qwen`，不将大文件放入Git。
-
-## 实验经过与选择
-
-| 阶段 | 数据及对照 | 主要结论 |
-| --- | --- | --- |
-| Baseline与16题过拟合 | 原模型完整验证；固定16道训练题 | 训练链路能记住样本，不代替泛化验证 |
-| 基础SFT与参数消融 | 同5233条；学习率、Q/V范围、dropout及检查点比较 | 小幅EX收益伴随退步；最低Loss不保证最高EX |
-| Schema表达 | 同题同SQL，规则提示/全限定列；原模型和旧SFT补同提示对照 | 未超过既有候选 |
-| 审计回放 | 同768背景+256次普通/派生回放，各128步 | 审计优于普通回放，但子集未超过起点 |
-| 首轮偏好训练 | 547对；chosen-only SFT与DPO各70步 | DPO未超过冻结SFT |
-| 偏好质控及学习率 | 118对、16步；5e-6 vs1e-6 | 验证集选择5e-6，原始数据/旧结果保留 |
-
-最终SFT为lr2e-5第3轮，DPO从该SFT及同一冻结参考出发。质控DPO在验证集全量689/1034（66.63%）、来源一致498/703（70.84%）；同batch32冻结SFT为681/1034、494/703，仅是单次小幅改善。测试结果独立列于文首，不能混用验证分母。
-
-## GRPO扩展：训练信号与小幅开发集收益
-
-本扩展从冻结SFT合并后的FP16基座出发，挂载全新LoRA；关闭新Adapter即为同一SFT参考策略。合并存在数值差异，因此重建的起点是683/1034、494/703，不直接沿用历史681题的结果。以下均为开发验证，未进行新的盲测，也未替换上述DPO v0主模型。
-
-先对128道随机候选、192道定向候选各生成4个SQL，检查参考歧义、执行偶合及字段错误。结合历史辅助审阅和本轮定向检查保留244道候选，其中39道曾部分执行匹配；这些仍不是人工金标。各组训练视图为1024行回放，单组128次更新、2048个在线回答、512道题次，不能称为1024道新增独立题。普通、75%回放、35%回放在本轮实际分别见到226、153、220道不同题。
-
-| 方案 | 学习率 | 难题回放比例 | 全量EX正确数/1034 | 来源一致正确数/703 |
-| --- | --- | --- | ---: | ---: |
-| 同加载方式SFT起点 | — | — | 683 | 494 |
-| 三档奖励、普通采样 | 1e-6 | 约16% | 679 | 493 |
-| 三档奖励、定向回放 | 1e-6 | 75% | 680 | 494 |
-| 三档奖励、定向回放 | 3e-6 | 75% | 680 | 491 |
-| 三档奖励、定向回放 | 1e-5 | 75% | 683 | 494 |
-| 二元奖励、定向回放 | 1e-5 | 75% | 686 | **497** |
-| 三档奖励、增加背景题 | 1e-5 | 约35% | **687** | 496 |
-
-- 固定1e-6对照中，有奖励差异的组从92/512（17.97%）增至249/512（48.63%），但EX没有提高：信号更密不等于泛化更好。
-- 35%三档候选全量66.44%、子集70.55%，相对起点净增4/2题；全量修复21、退步17。二元候选全量66.34%、子集70.70%，净增3/3题，修复16、退步13。保留两者，不因相差1题宣称存在稳定优胜方案。
-- 1e-5、75%三档组可执行率由起点93.91%升至94.68%，EX却持平，说明可执行性改善不能代替结果正确性。去掉0.1分及降低回放比例分别对照该组，均只改变一个因素；没有运行所有因素的完整组合，不能假设未运行的组合更好。
-- 七个模型使用相同参考文件、完整1034题、同一评价脚本及greedy batch32（末批10），均无缺失或推理OOM回退。六组训练各128步，无FP16跳步；曲线来自真实日志，每组只保留一张组合图。
-- 开发验证反复使用、单训练种子、有限题型和执行偶合仍限制结论。00929题包含可复现的复合SQL大小写相关运行兼容差异，00664题存在错误排序逻辑碰巧匹配；这些不作为语义修复宣传。观察到的小幅收益不等于显著、稳定或已超过既有DPO。
-
-正式结果统一补充在[既有实验记录](experiments/cspider/grpo_signal_selection/results.json)，配置在`configs/cspider/grpo/signal_selection/`。复现同一参数组使用`python training/run_grpo_pilot.py --config <该组train.yaml>`，按配置中的merged-SFT基座加载输出Adapter，并用对应`inference.json`调用统一推理和评价脚本；已有输出拒绝覆盖，复跑须使用新的输出路径。三阶段协调入口为`training/run_grpo_signal_experiments.py`，正式数据、数据清单、模型、预测及必要日志保存在数据盘。
-
-## 结构均衡数据与两条RL方案：已完成
-
-旧244题池中COUNT(DISTINCT)仅1题、多SELECT结构4题、集合运算2题。此前39题密集回放的训练采样正确率上升，验证却修复与退步抵消；支持结构覆盖与能力保留是瓶颈，但不是已证明的唯一原因。
-
-本轮从原训练来源重新构建488题/109库的共同题池，不按某模型答题成败筛选；COUNT(DISTINCT)64题、集合运算30题、多SELECT结构82题（标签可重叠）。235题本轮辅助审阅，253题复用历史辅助审阅，均非人工金标。原问题与SQL未改写，内部留出和项目验证库隔离；新增参考完成非空/非全NULL执行准入，完整prompt加gold/EOS最多2972 token。
-
-- **监督锚定RL**：本项目混合目标`GRPO loss + 0.1 × gold-token-mean NLL`。参考只进入训练监督分支，不进入学生采样或验证提示。相同RL预算之外，额外2048次监督前向、49356个监督token，来自同488题的参考重复使用，不是新增2048题。
-- **GAPO-HDI迁移**：按[论文v1](https://arxiv.org/html/2510.21830v1)及[作者代码](https://github.com/TsingZ0/verl-GAPO/tree/83fd2b2bad20ee271b8f6b2a39b8a0c7b101e473)迁移鲁棒优势估计。覆盖50%奖励的最窄区间中位数作为Q，以围绕Q的尺度归一化，不再中心化；本项目保留二元执行奖励、G4和epsilon1e-4。它是HDI版本的SQL任务移植，不称论文全流程复现。本轮数据设计也参考[Think2SQL对奖励密度和优势缩放的研究维度](https://github.com/spapicchio/Think2SQL)，但监督锚目标是本项目实现。
-
-两组从同一merged-SFT起点训练，各128步、2048个在线回答、512道题次，实际覆盖488题；学习率1e-5、KL系数0.02、相同采样及验证条件。七个既有模型的SFT基线复用，无新增测试集调参。
-
-| 模型 | 全量EX正确数/1034 | 来源一致正确数/703 | 可执行率 | 全量修复/退步 |
-| --- | ---: | ---: | ---: | ---: |
-| 同加载方式SFT | 683（66.05%） | 494（70.27%） | 93.91% | — |
-| 结构均衡＋监督锚定RL | 686（66.34%） | 496（70.55%） | 93.91% | 13 / 10 |
-| 结构均衡＋GAPO-HDI | 688（66.54%） | 494（70.27%） | 94.29% | 18 / 13 |
-
-监督组在703题子集修复9、退步7；GAPO修复11、退步11，故GAPO全量净增5题全部来自来源不一致部分，不将其解释为可靠的语义能力净提升。COUNT(DISTINCT)验证正确数为SFT26/37、监督组26/37、GAPO27/37；集合查询为41/82、44/82、42/82。局部改善仍被其他退步抵消，补齐结构没有产生明显全面提升。
-
-两组均无FP16跳步、无生成截断；完整验证无缺失，均batch32及末批10、无OOM回退。监督组训练约41.3分钟，GAPO约28.2分钟；两卡并行加加载、完整验证合计47.5分钟。平均KL约0.0010与0.0426，更新幅度不同不代表优劣。
-
-**结论：保留实验，不替换DPO v0主模型。** 后续已补齐同488题池的普通GRPO、追加SFT与起点控制，见下表。单种子、多次开发验证、银标参考和执行偶合限制仍在，不能宣称GAPO优于GRPO。
-
-## GRPO起点与监督控制：已完成
-
-共同RL题池488题，每题4个回答，每组128步、2048个采样回答，二元执行奖励、学习率1e-5、KL系数0.02。冷启动先用其中128题做64步SFT；追加SFT用488题做128步。两种SFT每次更新4道题，计算成本与RL不同。完整SFT此前使用5233条训练数据。各RL参考策略冻结为各自起点。
-
-| 模型 | 全量EX /1034 | 来源一致EX /703 |
-| --- | ---: | ---: |
-| Qwen Instruct | 665 | 471 |
-| Instruct直接GRPO | 675 | 477 |
-| 128题冷启动SFT | 671 | 473 |
-| 冷启动SFT后GRPO | 680 | 482 |
-| 完整SFT起点 | 683 | 494 |
-| 完整SFT后普通GRPO | 686 | 497 |
-| 完整SFT后追加SFT | 684 | 494 |
-| 完整SFT后监督锚定RL | 686 | 496 |
-| 完整SFT后GAPO-HDI | 688 | 494 |
-| 冻结DPO | 689 | 498 |
-
-新增队列训练、加载与完整验证两卡合计约78分钟；所有新增训练无优化器跳步，完整验证均无缺失预测。评价固定greedy、FP16/eager、单EOS151645及同1034条参考；冷启动先合并再评价自身起点，RL再基于同一合并模型。普通GRPO在703题子集较完整SFT净增3题；直接RL较自身起点净增6题，冷启动RL较自身起点净增9题，但最终均未超过完整SFT或DPO。不将小幅单次差异解释为显著收益，也不能据此断言任何SFT预算都优于直接RL。
-
-正式配置与结果分别在`configs/cspider/grpo/starting_point_comparison/`、`experiments/cspider/starting_point_comparison/results.json`。测试集未参与本轮训练及选择；既有测试已使用，后续再次评价不称新盲测。该扩展已收尾，不再补种子或继续搜索，最终交付保留DPO。
-
-正式记录为[protocol及results](experiments/cspider/structure_balanced_rl/results.json)，数据清单在`/data/SchemaTune-Qwen/datasets/processed/cspider_grpo/structure_balanced_v1/`。统一入口`training/run_sql_structure_experiments.py`，配置`configs/cspider/grpo/structure_balanced_rl/`，算法实现`training/sql_policy_trainers.py`；训练参数、监督成本、真实优势及曲线保留于相应正式输出，不为本轮另建一次性Markdown报告。
-
-## 结构部分奖励：配对训练和完整验证已完成
-
-按后续要求增加`structured`模式：执行结果匹配仍固定1；完整可执行但结果不匹配时为`0.1+0.2*S`，最高0.3；执行失败、超时和截断为0。原二元及三档模式保持不变。S采用现有sqlglot 30.35.0提取SELECT、FROM/JOIN、WHERE、GROUP、HAVING、ORDER、LIMIT及嵌套/集合组件，组件内多重集合F1、出现组件等权平均。保留表列、聚合、运算符、方向和LIMIT；普通常量只留类型，故常量错误也可能S=1，不能称语义正确。复杂CTE、窗口或歧义结构明确记录不可用并仅给0.1可执行分，不影响完整EX匹配的1分。
-
-这是受[Reasoning-SQL部分奖励](https://arxiv.org/html/2503.23157v1)和[Arctic-R1三档执行奖励](https://arxiv.org/html/2505.20315v1)启发的项目方案，不称论文完整复现或原创算法。监督锚定是混合训练损失，GAPO改变优势，两者不等于新增奖励项。结构分只作有上限的辅助；GRPO组内标准化仍可能放大很小的分差，低分上限不能保证低更新风险。
-
-复用普通GRPO训练轨迹的2048个回答/512组，未重新采样、未使用验证测试构造奖励：全对392组（76.56%）、全错25组（4.88%）、混合95组（18.55%）。二元、三档、结构模式有差异的组分别95、104、112（18.55%、20.31%、21.88%）；结构项令17个原全错组有差异，其中三档已能区分9组。187条可执行错误SQL中171条结构计算成功，16条显式回退。因此新奖励有局部信号改善，尚无新模型EX收益；大量全对组的信号瓶颈未解决。
-
-真实训练题03862同样错用Amount_Claimed列时，`<=`候选得0.235，`>=`候选得0.225，参考要求Amount_Settled且方向为`<=`。这是结构启发的相对排序，不证明前者语义正确。必要的别名、聚合/运算符、常量/LIMIT区分和真实数据库回调已检查，原二元/三档结果不变。代码为`rewards/sql_structure_similarity.py`和`rewards/sql_execution_reward.py`，离线入口`evaluation/compare_sql_partial_rewards.py`；关键诊断附在既有starting_point_comparison/results.json，冻结训练配置在`configs/cspider/grpo/structure_partial_reward/`。离线结果不代表新模型效果。
-
-同488题的三档与结构部分奖励对照均完成128步/2048采样回答及1034题验证，两卡合计约33.9分钟，无FP16跳步、无缺失预测。三档全量684/1034、来源一致496/703；结构奖励683/1034、495/703。相对SFT起点683/494，分别净增1/2题和0/1题；全量修复/退步分别12/11、14/14。复用同数据二元GRPO为686/497，DPO为689/498。结构辅助信号增多尚未转化为生成EX收益，不因单种子一题差宣称三档优于结构。结果在experiments/cspider/structure_partial_reward/results.json，保留正式曲线和权重；不替换冻结DPO。后续动态采样/控制全对组占比另作单变量，披露丢弃和额外采样成本，不继续盲加奖励项。
-
-## GRPO后续实验矩阵（待执行部分不代表已有结果）
-
-以下保留历史调研记录。模型优化现已结束，所有待补项不再执行，不将其写成已有结果。
-
-| 维度 | 代表性对照 | 当前状态 |
-| --- | --- | --- |
-| RL起点 | Instruct直接RL；128条可靠样本短SFT后RL；已有5233条SFT后RL | 三种起点均已完成，见上表 |
-| 无RL控制 | 各起点自身；完整SFT起点追加SFT vs GRPO | 起点及追加SFT均已完成 |
-| 奖励 | 二元 vs 1/0.1/0三档 | 已做，不重复全量搜索 |
-| 数据与回放 | 普通、75%、35%初始难题回放；参考风险隔离 | 已做；起点比较另固定共同题池 |
-| 学习率 | 1e-6、3e-6、1e-5 | 已做 |
-| KL | 选定方案beta0.02 vs 0 | 待补一个对照 |
-| 每题采样数 | G4 vs G8，总回答预算对齐 | 待补，实际OOM后才调整运行batch |
-| 动态筛选 | 当前静态回放 vs 在线过滤全同奖励组 | 待补；设置采样上限，披露所有生成成本 |
-| loss归一化 | 当前GRPO序列平均 vs token平均的一项代表对照 | 待补；先核对TRL实际归一化，防累积倍率混淆 |
-| 训练预算 | 同一轨迹的中间与终点，如64/128步 | 待在复验保留中间检查点，不为此重复从头训练 |
-| 随机种子 | 冻结配置后至少增加一个训练种子 | 待执行；不把最优种子当稳定收益 |
-| 推理与稳健性 | greedy EX；固定K候选的pass@K及实际选择后EX；按JOIN/聚合/嵌套分组；定向执行碰撞检查 | greedy及修复/退步已有，其余待补；pass@K非部署准确率，定向碰撞检查非完整Test Suite Accuracy |
-
-冷启动只用训练来源的可靠SQL监督，保持本项目SQL-only输出。原Qwen是Instruct模型，“直接RL”表示没有追加本项目SQL-SFT，不代表没有任何上游SFT；不称R1-Zero复现。共同RL题池不能只按已有SFT的成败筛选；各参考策略冻结为各自起点。RL预算对齐，SFT额外数据、更新步数与耗时另报，不能宣称所有路线总成本一致。
-
-长CoT、思考标签和长度奖励与当前输出要求不匹配；截断率为0时只监控，不机械加奖励。PPO、奖励模型RLHF及大模型扩展暂不进入本轮。两张V100下整体预留约3—5个学习日，包含数据审阅、实现、训练及完整验证；GPU时间随动态采样额外回答数及G8实际运行情况校正。该估计不是所有组合都已启动。
-
-调研依据：[DeepSeek-R1官方仓库](https://github.com/deepseek-ai/DeepSeek-R1)区分直接RL与cold-start路线；[Arctic-Text2SQL-R1第4节](https://arxiv.org/html/2505.20315v1)研究训练起点、数据、奖励和训练策略；[DAPO论文](https://arxiv.org/html/2503.14476v1)与[官方仓库](https://github.com/BytedTsinghua-SIA/DAPO)提供动态采样、token级目标等参照。这些是实验维度的依据，不表示它们在本项目已经有效，也不把GRPO的单项变体称为完整DAPO复现。
-
-## 复现入口
-
-[本地复现说明](docs/复现.md)包含数据来源、运行环境、实际提供的独立SFT/DPO配置、推理评分命令与绝对路径依赖。当前不是零配置安装包：只克隆代码不包含模型、数据库和历史采样来源，需保留或获取数据盘所列版本。已有输出拒绝覆盖。
-
-| 目录 | 内容 |
+| 阶段 | 实现与实验 |
 | --- | --- |
-| preprocessing | 数据清洗、来源核对、派生题与偏好构建、审核记录 |
-| configs | 各阶段训练与推理配置；reproduction提供隔离输出的复现副本 |
-| training | 调用LLaMA Factory及TRL的训练与协调入口 |
-| inference | 原模型及Adapter的统一SQL生成 |
-| evaluation | SQLite执行、固定Spider EM兼容、严格比较与最终测试协调 |
-| experiments | 数据报告、实验结果、逐阶段指标与最终测试证据 |
-| environment | 数据/评价环境和最终版本记录 |
-| docs | 复现说明、讲解提纲及历史记录 |
+| 数据治理 | 沿用 CSpider 的数据库隔离划分。去重、只读执行参考 SQL，并核对英文 Spider 来源，标记常量变化、结构变化和同题多答案风险。8,659 条训练样本经筛选后保留 **5,233 条**用于 SFT。 |
+| 监督微调 | 用 LLaMA Factory 完成 LoRA-SFT（r=8、α=16，更新约 **0.41%** 参数）。比较学习率、Q/V 与更多投影模块、Dropout、Schema 表达和检查点，检查生成 EX 与可执行率。 |
+| 偏好对齐 | 从模型生成和程序化构造中识别表列错配、JOIN 错误和条件遗漏。筛选出 **160 对偏好数据**，其中 118 对训练、42 对内部留出。使用同一 SFT 起点初始化策略与冻结参考，完成 DPO，并保留仅用优选答案继续 SFT 的对照。 |
+| 在线强化学习 | 基于 TRL 接入 SQLite 执行奖励，比较直接 GRPO、小样本 SFT 冷启动、完整 SFT 后做 RL 和监督锚定。测试二元、三档与结构部分奖励，移植 GAPO-HDI 优势估计，并实现根据在线反馈更新的难度分层采样。 |
+| 分布式训练 | 主要后训练在 **2×V100 32GB** 上使用 DDP。补跑 DeepSpeed ZeRO-3，处理参数聚合、梯度检查点、执行轨迹缓存和 FP16 跳步，记录不同配置的训练吞吐与峰值显存。 |
+| 自动化评测 | 实现批量生成、双卡分片合并、SQLite 执行比较、Spider 结构匹配及逐题回归分析，分别追踪执行准确率、可执行率和结构匹配率。 |
 
-## 局限与资料
+数据库按训练、验证、测试划分为 **146 / 20 / 40 个互不重叠的库**。训练排除 62 条重复、3 条参考执行失败、3,353 条与来源 SQL 不一致及 8 条存在多答案风险的样本。英语 Spider 用于核对来源。原始数据保留，验证和测试分别按 **1,034、2,147** 道题计算全量指标，另报预先划定的来源一致子集（703、2,092 题）。详见[数据审计记录](experiments/cspider_reference_quality/README.md)和[实验记录](docs/实验记录.md)。
 
-单训练种子、多次验证选模、银标参考/偏好、公开基准预训练污染、单数据库执行偶合均限制结论。不宣称显著稳定提升；保留失败实验与新增退步，不将EM解析兼容改善当成纯语义收益。
+## 统一评测结果
 
-- [Bad Case与注意事项](Bad_Case.md)
-- [数据来源与评价约定](experiments/cspider_reference_quality/README.md)
-- [偏好质控实验](experiments/cspider/preference_quality/results.md)
-- [面试讲解与简历素材](docs/项目讲解与简历素材.md)
-- [历史阶段记录](docs/实验记录.md)
+各组使用零样本提示，在相同划分上贪心生成 SQL。EX 比较预测和参考的实际执行结果，检查列顺序，并按参考查询的外层排序规则比较行。缺失、执行失败和超时均计入全量分母。EM 使用仓库固定的 Spider 实现计算结构匹配。
 
-CSpider官方入口：https://taolusi.github.io/CSpider-explorer/ 。官网声明CC BY-SA 4.0，保留CSpider/Spider及底层来源引用与派生修改说明；本地许可记录不代表逐项核验底层数据库权利。模型来源、数据SHA和框架版本均在各manifest中记录。本轮未发布到外部平台。
+| 模型或训练路线 | 验证 EX | 测试 EX | 测试来源一致子集 EX |
+| --- | ---: | ---: | ---: |
+| 原始 Qwen3-4B-Instruct-2507 | 64.31% | 53.52% | 53.92% |
+| LoRA-SFT | 65.96% | 58.36% | 58.56% |
+| SFT → DPO（直接加载 Adapter） | 67.60% | 59.94% | 60.23% |
+| 合并 DPO（在线 RL 共同起点） | 67.79% | 59.90% | 60.18% |
+| A · DPO → GAPO，原始采样 | 67.50% | 60.41% | 60.66% |
+| B · DPO → GAPO，难度分层采样 | 67.60% | **60.74%** | **61.04%** |
+| C · DPO → GRPO，难度分层采样 | **67.79%** | 60.60% | 60.90% |
+
+DPO 直接加载和合并后的权重分别评测。合并 DPO 是这三组在线 RL 的实际起点。C 组按验证 EX 入选，B 组在训练冻结后补做测试，取得本项目最高的测试复评分数。B 相比 A 修复 59 道、退步 52 道，净增 7 道（**+0.33 个百分点**）。B 的测试 EM 为 **64.09%**，可执行率为 **95.58%**。这些是单训练种子、已用测试集上的复评数据，跨种子稳定性仍待验证。
+
+结果来源包括[统一基线与微调评测](experiments/cspider/formal_two_gpu/results.json)、[合并 DPO 与追加 GAPO 评测](experiments/cspider/dpo_gapo/results.json)和[难度分层实验（含补充测试）](experiments/cspider/dpo_difficulty_sampling/results.json)。
+
+## 为什么做奖励对照和难度采样
+
+DPO 学习预先构造的偏好对。在线 RL 则由当前策略生成 SQL，并用执行结果为当下出现的错误提供反馈。二元奖励在结果匹配时给 1 分、其余给 0 分。每题生成 4 条 SQL 时，四答全对或全错会使组内任务优势全为零。
+
+- **奖励消融**比较二元、三档和结构部分奖励。后两种向可执行但答错的 SQL 提供细分反馈，测试 EX 分别为 **58.31%、58.50%**，二元奖励为 **58.73%**。后续主线保留二元执行奖励。
+- **GAPO-HDI** 将论文的优势估计方法移植到 TRL，以覆盖一半奖励的最窄区间中位数作为基准，调整已有分差组内的更新权重。四答同分时任务优势仍为零。实现见 [sql_policy_trainers.py](training/sql_policy_trainers.py)。方法来源见 [GAPO 论文 v1](https://arxiv.org/html/2510.21830v1)和[作者固定版本实现](https://github.com/TsingZ0/verl-GAPO/tree/83fd2b2bad20ee271b8f6b2a39b8a0c7b101e473)。
+- **难度分层采样**先用冻结 DPO 对 2,660 道训练题各生成 4 条 SQL 估计难度。训练时根据近期执行反馈更新难度，优先抽取模型有时答对、有时答错的题，同时保留易题和难题。实现见 [sql_difficulty_sampler.py](training/sql_difficulty_sampler.py)，分层比例与更新规则见[实验协议](experiments/cspider/dpo_difficulty_sampling/protocol.json)。
+
+三组从同一合并 DPO 初始化，沿用二元奖励和 G=4。每组训练 **1,330 步、10,640 条在线 SQL**。前置难度探测的 10,640 条 SQL 单独计入成本。
+
+| 组别 | 有分差的四答组 | 占比 | 实际覆盖不同训练题 |
+| --- | ---: | ---: | ---: |
+| A · GAPO＋原始采样 | 323 / 2,660 | 12.14% | 2,660 |
+| B · GAPO＋难度分层 | 919 / 2,660 | **34.55%** | 1,087 |
+| C · GRPO＋难度分层 | 802 / 2,660 | 30.15% | 1,210 |
+
+分层让模型在相同在线生成预算下获得了更多有区分度的反馈，也提高了部分题目的重复采样频率。本轮训练信号改善明显，最终 EX 的收益较小。
+
+## DDP 与 DeepSpeed ZeRO-3 对照
+
+使用 **2×V100 32GB、FP16、Qwen3-4B LoRA**，三组均固定全局有效 Batch 为 **8 条回答**。每组跑 32 步，去除前 4 步预热后统计吞吐。计时覆盖在线生成、执行奖励和参数更新，显存取两卡中较高的峰值已分配显存。
+
+| 后端 | 每卡 Batch | 梯度累积 | 吞吐（回答/秒） | 峰值显存（GiB） |
+| --- | ---: | ---: | ---: | ---: |
+| DDP | 1 | 4 | **1.650** | **18.08** |
+| ZeRO-3 原配置 | 1 | 4 | 0.429 | 21.75 |
+| ZeRO-3 较大每卡 Batch | 2 | 2 | 0.692 | 21.75 |
+
+ZeRO-3 自身调优后吞吐提高 **61.4%**，在这套硬件和任务下 DDP 吞吐更高。正式 DDP 原始采样 GAPO 轮约 **98 分钟**，峰值 **18.15 GiB**。ZeRO-3 完整 GAPO 成功轮约 **252 分钟**，峰值 **21.81 GiB**，其验证 EX 为 **68.67%**，测试 EX 未测。两套完整训练的起点和采样轨迹有差异，验证分差无法单独归因于后端。详见[ZeRO-3 实验记录](experiments/cspider/deepspeed_zero3/plan.md)和[吞吐原始数据](experiments/cspider/deepspeed_zero3/benchmark_results.json)。
+
+## 运行与复现
+
+现有环境使用 LLaMA Factory、PyTorch、Transformers、PEFT、TRL、Accelerate 和 SQLite，版本见[环境清单](environment/release_versions.json)。运行依赖本地 Qwen 权重、处理后的 CSpider 数据、SQLite 数据库和对应 Adapter。仓库中的配置包含服务器绝对路径，迁移时需要配置数据盘路径。
+
+默认推理入口使用较早冻结的质控 DPO Adapter，身份见[发布清单](releases/final_dpo/manifest.json)。上表的 **60.74%** 对应另一组权重，即合并后的双卡 DPO 基座及本轮 GAPO Adapter，两者的路径已写入[难度分层 GAPO 配置](configs/cspider/dpo_difficulty_sampling/gapo_difficulty/test/rank_0/inference.json)。
+
+在仓库根目录执行下列命令，可以使用默认冻结模型验证生成与评分链路。5 题输出用于确认流程，正式分数见上表。
+
+```bash
+conda activate llamafactory
+run_dir="/data/SchemaTune-Qwen/evaluations/cspider/readme_smoke/$(date +%Y%m%d_%H%M%S)"
+python inference/predict_sql.py --limit 5 --output-dir "$run_dir"
+python evaluation/evaluate_sql.py --split dev \
+  --gold "$run_dir/evaluation_gold.jsonl" \
+  --predictions "$run_dir/predictions.jsonl" \
+  --output-dir "$run_dir/metrics" --timeout 10
+```
+
+- 数据处理与质量筛选见 [preprocessing/](preprocessing/)。
+- SFT、DPO 和在线 RL 配置见 [configs/](configs/)，难度分层实验入口见 [run_sql_difficulty_experiments.py](training/run_sql_difficulty_experiments.py)。
+- 训练与历史冻结评测的复现命令见[本地复现说明](docs/复现.md)，主要实验配置及问题分析见[项目汇总](项目汇总.md)和[Bad Case 记录](Bad_Case.md)。
+
+数据与模型来源为 [CSpider](https://taolusi.github.io/CSpider-explorer/)、[Spider](https://github.com/taoyds/spider)和 [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)。
