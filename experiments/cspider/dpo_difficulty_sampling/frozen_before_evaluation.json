@@ -1,0 +1,14 @@
+{
+  "gapo_uniform": {
+    "adapter_sha256": "7f1299cd0a169005248e2e4561e4e6ddf47ca3d8163436af2726d14b3f03ee1d",
+    "config_sha256": "33fbd4d29b753bb9ca866d163888c3d3d91a0b624c377eb8b40206e7d4f0058d"
+  },
+  "gapo_difficulty": {
+    "adapter_sha256": "4047dcaef0a83c0735ed38094ccceb9c6497b4582cbab7cb09f609655951c403",
+    "config_sha256": "057f93702d27d06003b6679ffd8e03da19937b18d3b4575a3b2a1d15cde9dee0"
+  },
+  "grpo_difficulty": {
+    "adapter_sha256": "fa48fb3a7552f0d2972506894931cd1aeb9933c98812651b621ced39d1eb347e",
+    "config_sha256": "722d44114fe097cf5e02a011e4a96106f9f71fb57b20ba893361568caf4340f4"
+  }
+}

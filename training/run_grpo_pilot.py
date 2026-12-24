@@ -54,16 +54,17 @@ def train(mode, config_path=None):
         torch.cuda.set_device(local_rank)
     from accelerate import Accelerator
     from accelerate.utils import GradScalerKwargs
+    c=yaml.safe_load(Path(config_path).read_text()) if config_path else cfg(mode)
+    initial_scale=c.get('runtime',{}).get('fp16_initial_scale',8192.0)
     original=Accelerator.__init__
     def init(self,*a,**kw):
-        kw['kwargs_handlers']=[*kw.get('kwargs_handlers',[]),GradScalerKwargs(init_scale=8192.0)];original(self,*a,**kw)
+        kw['kwargs_handlers']=[*kw.get('kwargs_handlers',[]),GradScalerKwargs(init_scale=initial_scale)];original(self,*a,**kw)
     Accelerator.__init__=init
     from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback, set_seed
     from peft import LoraConfig, get_peft_model, PeftModel
     from datasets import Dataset
     from trl import GRPOConfig, GRPOTrainer
     from rewards.sql_execution_reward import make_sql_execution_reward
-    c=yaml.safe_load(Path(config_path).read_text()) if config_path else cfg(mode)
     if world_size>1:
         assert c.get('algorithm','grpo') in {'grpo','anchored_grpo','gapo_hdi'},'未支持的DDP算法'
         assert c.get('reload_via_full_evaluation'),'DDP完成后由协调器独立加载Adapter评价'
@@ -79,6 +80,16 @@ def train(mode, config_path=None):
     source=Path(c['data']['train_file']);manifest=read(Path(c['data']['manifest_file']))
     assert sha(source)==manifest['files_sha256'][c['data'].get('manifest_key','pilot/prompts.jsonl')]
     rows=[json.loads(l) for l in source.read_text().splitlines()];set_seed(c['training_args']['seed'])
+    difficulty_sampler=None
+    if 'difficulty_probe' in c['data']:
+        from training.sql_difficulty_sampler import DifficultySampler
+        assert world_size==2 and not using_deepspeed
+        assert training_args.generation_batch_size==8 and training_args.num_generations==4
+        assert training_args.num_iterations==1 and training_args.dataloader_num_workers==0
+        probe_path=Path(c['data']['difficulty_probe'])
+        assert sha(probe_path)==c['data']['difficulty_probe_sha256']
+        initial_correct=read(probe_path)['correct_by_id']
+        difficulty_sampler=DifficultySampler([r['id'] for r in rows],initial_correct,max_steps,training_args.seed)
     tokenizer=AutoTokenizer.from_pretrained(c['model']['merged_base_path'],local_files_only=True);tokenizer.padding_side='left'
     assert tokenizer.eos_token_id==c['reward']['eos_token_id']==151645
     lengths=[len(tokenizer.apply_chat_template(r['prompt'],tokenize=True,add_generation_prompt=True)) for r in rows];assert max(lengths)<=c['data']['prompt_length_limit']
@@ -108,6 +119,12 @@ def train(mode, config_path=None):
         with engineering.phase('sql_reward'):
             values=reward(*args,**kwargs)
         traced_reward.last_batch_details=reward.last_batch_details
+        if difficulty_sampler is not None:
+            import torch.distributed as dist
+            assert len(values)==4
+            groups=[None]*world_size
+            dist.all_gather_object(groups,(reward.last_batch_details[0]['id'],sum(values)))
+            difficulty_sampler.observe(groups)
         with (target/('reward_trace.jsonl' if world_size==1 else f'reward_trace_rank_{rank}.jsonl')).open('a') as f:
             for record,completion in zip(reward.last_batch_details,kwargs['completions']):
                 f.write(json.dumps(record|{'completion':completion},ensure_ascii=False)+'\n')
@@ -135,6 +152,14 @@ def train(mode, config_path=None):
         from training.sql_policy_trainers import make_trainer_class
         trainer_class=make_trainer_class(algorithm,traced_reward,
             supervised_weight=c.get('supervised_weight',0.1),advantage_trace_path=target/'advantage_trace.jsonl')
+    if difficulty_sampler is not None:
+        class DifficultyTrainer(trainer_class):
+            def _generate_and_score_completions(self, inputs):
+                # 在实际生成时选题，两卡使用上一次同步反馈，避免数据加载器预取干扰。
+                assert self.model.training and len(inputs)==4
+                index=difficulty_sampler.next_indices()[rank]
+                return super()._generate_and_score_completions([dict(rows[index]) for _ in inputs])
+        trainer_class=DifficultyTrainer
     engineering=EngineeringMonitor(c,target)
     trainer=trainer_class(model=model,args=training_args,train_dataset=Dataset.from_list(rows),processing_class=tokenizer,reward_funcs=traced_reward,callbacks=[Monitor(), engineering]);holder['trainer']=trainer
     engineering.attach(trainer)
@@ -148,6 +173,8 @@ def train(mode, config_path=None):
     measurements=engineering.finish()
     expected_steps=c.get('engineering_stop_steps',max_steps)
     assert trainer.state.global_step==expected_steps and len(updates)==expected_steps
+    if difficulty_sampler is not None:
+        assert difficulty_sampler.observed==expected_steps,'实际采样次数与更新预算不一致'
     distributed_records=[]
     supervision_stats=getattr(trainer,'supervision_stats',{})
     if callable(supervision_stats):supervision_stats=supervision_stats()

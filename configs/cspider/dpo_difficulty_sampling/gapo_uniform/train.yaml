@@ -1,0 +1,86 @@
+status: formal_two_gpu_full_quality
+model:
+  original_model_path: /data/qwen-project/models/Qwen3-4B-Instruct-2507
+  starting_sft_adapter: /data/SchemaTune-Qwen/outputs/cspider/formal_two_gpu/dpo/adapter
+  merged_base_path: /data/SchemaTune-Qwen/outputs/cspider/dpo_gapo/dpo_merged/model
+  initialization: merge_formal_dpo_then_attach_new_lora
+  torch_dtype: float16
+  attn_implementation: eager
+  new_lora:
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.0
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    task_type: CAUSAL_LM
+    init_lora_weights: true
+  reference_name: 关闭新LoRA后的冻结DPO起点
+data:
+  train_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/full_quality_v1/train/prompts.jsonl
+  internal_validation_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/reward_design_v1/validation/prompts.jsonl
+  manifest_file: /data/SchemaTune-Qwen/datasets/processed/cspider_grpo/full_quality_v1/manifest.json
+  prompt_length_limit: 3072
+  require_complete_schema: true
+  manifest_key: train/prompts.jsonl
+reward:
+  factory: rewards.sql_execution_reward.make_sql_execution_reward
+  mode: binary
+  eos_token_id: 151645
+  group_size: 4
+runtime:
+  fp16_initial_scale: 8192.0
+  gradient_nonfinite_action: raise
+  optimizer_step_skipped_action: raise
+training_args:
+  output_dir: /data/SchemaTune-Qwen/outputs/cspider/dpo_difficulty_sampling/gapo_uniform/adapter
+  max_steps: 1330
+  learning_rate: 1.0e-05
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  generation_batch_size: 8
+  num_generations: 4
+  num_iterations: 1
+  loss_type: grpo
+  scale_rewards: group
+  beta: 0.02
+  epsilon: 0.2
+  max_prompt_length: null
+  max_completion_length: 512
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 0
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  disable_dropout: true
+  mask_truncated_completions: true
+  remove_unused_columns: false
+  use_vllm: false
+  use_transformers_paged: false
+  dataloader_num_workers: 0
+  do_eval: false
+  eval_strategy: 'no'
+  per_device_eval_batch_size: 4
+  logging_steps: 1
+  save_strategy: 'no'
+  report_to: []
+  seed: 42
+  data_seed: 42
+  ddp_find_unused_parameters: false
+report_dir: /home/SFT_project/SchemaTune-Qwen/experiments/cspider/dpo_difficulty_sampling/gapo_uniform
+algorithm: gapo_hdi
+supervised_weight: 0.0
+reload_via_full_evaluation: true
+task: grpo
+distributed_note: 两进程DDP；micro1×acc4×2=8回答；G4，1330步10640回答，2660题一轮。

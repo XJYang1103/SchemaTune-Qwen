@@ -1,0 +1,15 @@
+{
+  "pid": 3161848,
+  "status": "completed",
+  "started_unix": 1797692653.5964255,
+  "order": [
+    "gapo_uniform",
+    "gapo_difficulty",
+    "grpo_difficulty"
+  ],
+  "stage": "completed",
+  "updated_unix": 1797708492.7395601,
+  "current_model": "grpo_difficulty",
+  "attempt": 1,
+  "selected_by_validation": "grpo_difficulty"
+}

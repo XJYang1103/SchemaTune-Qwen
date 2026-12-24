@@ -1,0 +1,21 @@
+{
+  "baseline": "gapo_uniform",
+  "arms": {
+    "gapo_uniform": "gapo_hdi",
+    "gapo_difficulty": "gapo_hdi",
+    "grpo_difficulty": "grpo"
+  },
+  "seed": 42,
+  "starting_model": "/data/SchemaTune-Qwen/outputs/cspider/dpo_gapo/dpo_merged/model",
+  "training_questions": 2660,
+  "training_source_sha256": "a8d994b67ef9c1bd773f9e77c3afd2f4fc16acea370da8ac135c6d0165603965",
+  "difficulty_probe_sha256": "62a46d766bceca3893e858e786974267b5c8519a1ea8daf333140336c485362c",
+  "responses_per_update": 8,
+  "sampling_target_easy_mixed_hard": [
+    0.2,
+    0.7,
+    0.1
+  ],
+  "feedback_update": "EMA 0.5，阈值 0.125 / 0.875，双卡同步，实际生成前选题",
+  "test_protocol": "按完整验证EX选最高，平手优先A再B，测试A和入选组"
+}
