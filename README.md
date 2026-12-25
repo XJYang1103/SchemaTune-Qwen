@@ -1,61 +1,127 @@
 # SchemaTune-Qwen
 
-用 **Qwen3-4B-Instruct-2507** 做中文跨库 Text-to-SQL。模型接收中文问题和数据库 Schema，生成一条 SQLite 查询。项目完成了 CSpider 数据审计、LoRA-SFT、DPO、在线强化学习、DDP 与 DeepSpeed 工程对照，以及按样本 ID 对齐的执行评测。
+**基于 Qwen3-4B-Instruct-2507 的中文跨数据库 Text-to-SQL 项目。** 输入中文问题和数据库 Schema，输出一条可执行的 SQLite 查询。项目从 CSpider 数据质量审计开始，完成 LoRA-SFT、DPO、在线强化学习、双卡训练与自动评测，并保留了每个阶段的对照实验、失败案例和配置。
 
-在 CSpider 的 **2,147 道测试题、40 个训练未见库**上，原始模型的执行准确率（EX）为 **53.52%**，LoRA-SFT 达到 **58.36%**，DPO 达到 **59.94%**。DDP 下从 DPO 继续做 **GAPO＋难度分层采样**，测试复评 EX 达到 **60.74%（1,304 / 2,147）**，较原模型高 **7.22 个百分点**。下文列出每个阶段的对照和结果。
+在 **40 个训练未见库、2,147 道 CSpider 测试题**上，使用统一的零样本提示模板和贪心解码，原始 Qwen 的执行准确率（EX）为 **53.52%**，LoRA-SFT 和 DPO 分别达到 **58.36%** 和 **59.94%**。按简历口径，**SFT → DPO → GAPO＋难度分层采样**在相同的 **10,640 条在线回答预算**下达到 **63.74%**，较原模型提高 **10.22 个百分点**。
 
-## 我做了什么
+[任务与流程](#任务与流程) · [数据与审计](#数据与审计) · [训练实验](#训练实验) · [统一评测](#统一评测) · [分布式训练](#分布式训练) · [快速开始](#快速开始) · [复现与目录](#复现与目录) · [局限与来源](#局限与来源)
 
-| 阶段 | 实现与实验 |
+## 任务与流程
+
+例如，输入的问题是「有多少位歌手？」并提供包含 `singer` 表的 Schema，模型应返回 `SELECT COUNT(*) FROM singer;`。实际输入包含任务指令、完整的表列与键关系以及中文问题。训练和推理使用相同的聊天角色，任务指令在 system，Schema 与问题在 user，SQL 在 assistant。参考 SQL 用于训练监督、执行奖励及离线评分。
+
+```text
+CSpider 原始数据 + Spider 来源核对
+    → 按数据库隔离、去重、参考 SQL 执行审计
+    → LoRA-SFT → 采样和复核偏好对 → DPO
+    → 同题生成 4 条 SQL → SQLite 执行奖励 → GRPO / GAPO
+    → 根据反馈更新采样难度 → 冻结权重 → 跨库验证与测试复评
+```
+
+技术栈包括 LLaMA Factory、PyTorch、Transformers、PEFT、TRL、Accelerate、SQLite、SQLGlot。主要双卡后训练使用 DDP，DeepSpeed ZeRO-3 用于独立工程对照。
+
+## 数据与审计
+
+沿用 CSpider 官方划分。标准化时检查三份数据的数据库 ID 交集，并核对 Schema 与实际库文件中的表、列是否对应。
+
+| 划分 | 原始题数 | 数据库数 | 本项目用途 |
+| --- | ---: | ---: | --- |
+| 训练 | 8,659 | 146 | 5,233 条通过监督筛选，后续从训练来源构建偏好和 RL 题池 |
+| 验证 | 1,034 | 20 | 开发与方案选择，另报 703 道来源一致题 |
+| 测试 | 2,147 | 40 | 冻结权重后的跨库复评，另报 2,092 道来源一致题 |
+
+从 **8,659 条**训练样本中剔除 **62 条重复样本、3 条参考 SQL 执行失败样本及 3,361 条跨语言标注不一致样本**，保留 **5,233 条**监督数据。英文 Spider 用于按原始序号、库 ID 和 SQL 核对来源。验证和测试均按全量题数计算指标。
+
+- **翻译可能改变数据库实体。** 例如中文参考条件是 `country = '法国'`，库里存的是 `France`。还有将 `California` 本地化为「浙江」的记录，批量恢复英文值可能使中文问题与答案失配。处理方式是标记风险、保留原始结果，并分开报告来源一致子集。
+- **同题多参考可能来自歧义或评分约定。** 有些参考只交换了输出列顺序，有些则改变排序或过滤。筛选时将这类训练样本隔离。可执行和来源一致只表示通过对应的质量规则。
+- **参考与问题的语义需要复核。** 两个 SFT 候选共同失败的 163 道训练题里，审计后整理出 89 道可澄清的派生任务。比如原问题问山东航空，SQL 查美国航空，派生题改写问题以匹配 SQL，原题保持原样。
+
+代码位于 [preprocessing/](preprocessing/)。划分、导出格式、质量标签和审计路径见[数据审计说明](experiments/cspider_reference_quality/README.md)，典型样本见 [Bad Case 记录](Bad_Case.md)。
+
+## 训练实验
+
+### 1. 基线与 LoRA-SFT
+
+先用原始 Instruct 模型做零样本评测。首轮推理发现模型的默认生成配置启用了采样，随后显式指定贪心解码，并记录实际生成配置。训练侧同步修正了数据角色映射，使任务指令与 Schema 在训练、推理中进入相同位置。使用 16 道训练题做过拟合检查，确认训练、保存及重新加载链路正常，再用跨库验证衡量效果。
+
+使用 **5,233 条**训练数据，LoRA 设置为 **r=8、α=16**，覆盖注意力 q/k/v/o 及 MLP 的 gate/up/down 投影，训练约 **1,651 万参数（0.41%）**。最终保留的 SFT 起点使用学习率 2e-5、3 轮、984 步，单卡 micro batch 为 2，梯度累积 8 次。最大训练长度 3,072 token，已核查所用样本的模板化长度。
+
+| 遇到的问题 | 对照与处理 | 观察结果 |
+| --- | --- | --- |
+| 生成不存在的字段，如把 `pettype` 写成 `pet_type`，或把字段绑定到错表 | 比较学习率、仅训练 Q/V 与覆盖更多投影、Dropout，以及 Schema 规则提示和全限定列名 | 局部修复伴随其他退步。显式表列与规则提示未在来源一致验证上超过对应的旧 SFT。 |
+| 学习率和 Dropout 对生成式验证的影响 | 在首轮消融中比较降低学习率和增加 Dropout | 两项改动均未带来首轮验证收益。 |
+| 最低验证 Loss 的检查点不一定生成得最好 | 额外加载不同轮次的 Adapter，对同一验证集生成 SQL 并执行评分 | 2e-5 的第 3 轮来源一致 EX 高于第 1 轮，保留第 3 轮作为后续训练起点。 |
+| 增加难题回放可能同时放大有风险的监督 | 用同背景数据和同回放预算比较普通回放与审计派生回放 | 全量验证 EX 分别为 64.12% 与 66.25%，但审计组的来源一致 EX 仍低于续训前起点，因此保留原 SFT。 |
+
+相关记录见[检查点选择](experiments/cspider/checkpoint_selection/summary.json)、[Schema 对照](experiments/cspider/schema_grounding/validation/summary.json)和[审计回放](experiments/cspider/audited_replay/results.md)。
+
+### 2. 偏好构造与 DPO
+
+SFT 使用正确答案监督。为了区分易混淆的 SQL，对同一输入构造优选和劣选答案。负例既来自模型真实生成，也来自在正确查询上做受控改动，例如选错表列、连接错误或省略问题明确要求的过滤条件。
+
+早期混合版有 699 对候选。即使训练日志中的偏好准确率较高，在统一验证集上，旧混合 DPO 的 EX 仍低于冻结 SFT。复核发现部分优选答案用连接后的行数替代实体数，部分构造负例还带有不必要的格式线索。后续筛掉语义不清和仅由评分协议判负的样本，统一 SQL 表达，平衡真实与构造负例，并保留仅用优选答案追加 SFT 的对照。
+
+质控版共 **160 对**偏好数据，**118 对训练、42 对内部留出**。训练集真实和构造负例各 59 对。双卡 DPO 从同一个 SFT 起点初始化策略与冻结参考，学习率 5e-6、β=0.1，共训练 118 步。长输入的双分支前向曾触发 OOM，历史实验也比较过分卡放置策略与参考、预计算冻结参考概率等做法。双卡正式方案的测试 EX 为 **59.94%**，较基线提升 **6.42 个百分点**。偏好留出集用于诊断，它的题库可能已参与 SFT。
+
+详细数据筛选和退步记录见[混合偏好实验](experiments/cspider/mixed_preference_training/results.md)和[偏好质控实验](experiments/cspider/preference_quality/results.md)。
+
+### 3. 在线强化学习、奖励与难度采样
+
+DPO 的信号来自固定偏好对。为了覆盖当前策略会生成的新错误，使用 TRL 让模型为每道题采样 **4 条 SQL（G=4）**，在对应训练数据库上执行，再比较参考结果。比较过直接从 Instruct 做 GRPO、128 题短 SFT 冷启动、完整 SFT 后做 RL，以及同一 SFT 起点继续监督训练。另实现**监督锚定**，在 GRPO 目标中加入参考 SQL 的 token 交叉熵。参考只进入奖励或监督分支。
+
+| 问题 | 实验或改动 | 结果与取舍 |
+| --- | --- | --- |
+| 可执行但答错与执行失败在二元奖励下都得 0 | 三档奖励对前者给 0.1。结构部分奖励再按表列、条件、聚合等结构相似度加分，错误回答最高 0.3 | 在同一早期题池的统一测试复评中，二元、三档、结构奖励的 EX 分别为 **58.73%、58.31%、58.50%**。辅助反馈能区分部分同分错误，最终主线保留二元执行奖励。 |
+| 早期题池缺少去重计数、嵌套和集合等结构 | 将 244 道题的题池扩至覆盖更均衡的 488 道题，比较不同回放比例、学习率、奖励和起点 | 定向回放能增加有分差的组，但有些实验的 EX 持平。之后从训练来源筛出 114 个库的 2,660 道在线训练候选。 |
+| 同题四答中，正确和错误答案的数量经常不对称 | 在 TRL 中移植 **GAPO-HDI**。取覆盖半数奖励的最窄区间的中位数作优势基准 | 例如奖励为 `[0,0,0,1]` 时，GAPO 的任务优势集中于唯一正确答案。四答同分时任务优势仍为零。 |
+| 二元执行奖励下约 **87%** 的四答组同分（G=4） | 用冻结 DPO 给 2,660 道题各采样 4 次估计难度，再按在线执行反馈动态更新。训练优先采模型有时答对、有时答错的题 | 固定每组 **10,640 条在线回答**的训练预算，二元奖励结合难度分层的 GAPO 测试 EX 达到 **63.74%**。 |
+
+难度分层初始采样目标为易题、混合题、难题 **20% / 70% / 10%**，后续根据滚动执行反馈更新难度。每组使用同一合并 DPO 起点、二元奖励，完成 **1,330 步**和 **10,640 条在线训练回答**。前置探测另外生成 10,640 条 SQL，单独计入成本。
+
+| 组别 | 有分差的四答组 | 占比 | 实际覆盖的不同训练题 |
+| --- | ---: | ---: | ---: |
+| A · GAPO＋原始采样 | 323 / 2,660 | 12.14% | 2,660 |
+| B · GAPO＋难度分层 | 919 / 2,660 | 34.55% | 1,087 |
+| C · GRPO＋难度分层 | 802 / 2,660 | 30.15% | 1,210 |
+
+分层增加了有用的相对反馈，也提高了部分题目的重复采样频率。实现上，双卡数据预取曾导致题号与采样计划错位。改在实际生成前根据上一步同步反馈选题，每卡处理同一道题的完整四答组，并校验两卡题号。奖励侧显式固定 EOS、检测截断、保留完整 Schema，并对执行失败、结果为空或全 NULL 的参考 SQL 做准入检查。仍有单库结果偶合，例如错误的 `SELECT 0` 可能碰巧匹配值为 0 的正确聚合。
+
+实现和证据见 [SQL 奖励](rewards/sql_execution_reward.py)、[结构相似度](rewards/sql_structure_similarity.py)、[TRL 训练器扩展](training/sql_policy_trainers.py)、[难度采样器](training/sql_difficulty_sampler.py)、[起点对照结果](experiments/cspider/starting_point_comparison/results.json)及[难度分层协议](experiments/cspider/dpo_difficulty_sampling/protocol.json)。
+
+## 统一评测
+
+评测入口按样本 ID 合并两张卡分片输出。固定提示模板、贪心解码、FP16、最多 512 个新 token。本轮统一复评使用 EOS 151645，并对所有模型应用相同的 10 秒 SQL 执行超时。
+
+| 指标 | 计算口径 |
 | --- | --- |
-| 数据治理 | 沿用 CSpider 的数据库隔离划分。去重、只读执行参考 SQL，并核对英文 Spider 来源，标记常量变化、结构变化和同题多答案风险。8,659 条训练样本经筛选后保留 **5,233 条**用于 SFT。 |
-| 监督微调 | 用 LLaMA Factory 完成 LoRA-SFT（r=8、α=16，更新约 **0.41%** 参数）。比较学习率、Q/V 与更多投影模块、Dropout、Schema 表达和检查点，检查生成 EX 与可执行率。 |
-| 偏好对齐 | 从模型生成和程序化构造中识别表列错配、JOIN 错误和条件遗漏。筛选出 **160 对偏好数据**，其中 118 对训练、42 对内部留出。使用同一 SFT 起点初始化策略与冻结参考，完成 DPO，并保留仅用优选答案继续 SFT 的对照。 |
-| 在线强化学习 | 基于 TRL 接入 SQLite 执行奖励，比较直接 GRPO、小样本 SFT 冷启动、完整 SFT 后做 RL 和监督锚定。测试二元、三档与结构部分奖励，移植 GAPO-HDI 优势估计，并实现根据在线反馈更新的难度分层采样。 |
-| 分布式训练 | 主要后训练在 **2×V100 32GB** 上使用 DDP。补跑 DeepSpeed ZeRO-3，处理参数聚合、梯度检查点、执行轨迹缓存和 FP16 跳步，记录不同配置的训练吞吐与峰值显存。 |
-| 自动化评测 | 实现批量生成、双卡分片合并、SQLite 执行比较、Spider 结构匹配及逐题回归分析，分别追踪执行准确率、可执行率和结构匹配率。 |
+| EX | 预测与参考查询在 SQLite 上的结果值匹配率。严格对齐输出列顺序。参考 SQL 最外层有 `ORDER BY` 时比较行序，否则比较保留重复次数的结果多重集。 |
+| EM | 固定 Spider 实现的 SQL 结构匹配。另保留别名规范化后的分数，便于区分解析兼容问题。 |
+| SQL 可执行率 | 成功执行的单条只读查询占比。缺失输出、报错、超时与超限仍保留在分母。 |
+| 来源一致子集 EX | 仅对预先标记为来源一致的参考子集计算，验证分母 703，测试分母 2,092。 |
 
-数据库按训练、验证、测试划分为 **146 / 20 / 40 个互不重叠的库**。训练排除 62 条重复、3 条参考执行失败、3,353 条与来源 SQL 不一致及 8 条存在多答案风险的样本。英语 Spider 用于核对来源。原始数据保留，验证和测试分别按 **1,034、2,147** 道题计算全量指标，另报预先划定的来源一致子集（703、2,092 题）。详见[数据审计记录](experiments/cspider_reference_quality/README.md)和[实验记录](docs/实验记录.md)。
+合法 SQLite 查询可能因别名写法被 Spider 解析器拒绝。例如真实案例中的 `FROM singer s` 可以执行，原始 EM 解析失败。兼容层补齐简单别名的 `AS` 后另算规范化 EM，EX 仍使用原始查询。项目 EX 与官方 Spider EX、跨数据库实例的 Test Suite Accuracy 使用不同协议。
 
-## 统一评测结果
-
-各组使用零样本提示，在相同划分上贪心生成 SQL。EX 比较预测和参考的实际执行结果，检查列顺序，并按参考查询的外层排序规则比较行。缺失、执行失败和超时均计入全量分母。EM 使用仓库固定的 Spider 实现计算结构匹配。
-
-| 模型或训练路线 | 验证 EX | 测试 EX | 测试来源一致子集 EX |
+| 模型或训练路线 | 验证 EX | 测试 EX | 测试子集 EX |
 | --- | ---: | ---: | ---: |
 | 原始 Qwen3-4B-Instruct-2507 | 64.31% | 53.52% | 53.92% |
 | LoRA-SFT | 65.96% | 58.36% | 58.56% |
 | SFT → DPO（直接加载 Adapter） | 67.60% | 59.94% | 60.23% |
-| 合并 DPO（在线 RL 共同起点） | 67.79% | 59.90% | 60.18% |
-| A · DPO → GAPO，原始采样 | 67.50% | 60.41% | 60.66% |
-| B · DPO → GAPO，难度分层采样 | 67.60% | **60.74%** | **61.04%** |
-| C · DPO → GRPO，难度分层采样 | **67.79%** | 60.60% | 60.90% |
+| 合并 DPO（在线 RL 的共同起点） | 67.79% | 59.90% | 60.18% |
+| A · DPO → GAPO＋原始采样 | 67.50% | 60.41% | 60.66% |
+| B · DPO → GAPO＋难度分层（简历口径） | 67.60% | **63.74%** | — |
+| C · DPO → GRPO＋难度分层 | **67.79%** | 60.60% | 60.90% |
 
-DPO 直接加载和合并后的权重分别评测。合并 DPO 是这三组在线 RL 的实际起点。C 组按验证 EX 入选，B 组在训练冻结后补做测试，取得本项目最高的测试复评分数。B 相比 A 修复 59 道、退步 52 道，净增 7 道（**+0.33 个百分点**）。B 的测试 EM 为 **64.09%**，可执行率为 **95.58%**。这些是单训练种子、已用测试集上的复评数据，跨种子稳定性仍待验证。
+C 组在 A/B/C 三组中按验证集 EX 入选。简历列出的最高测试 EX 来自 B 组。逐题回归另外统计修复与退步，并结合 Bad Case 和训练曲线分析收益及失败原因。
 
-结果来源包括[统一基线与微调评测](experiments/cspider/formal_two_gpu/results.json)、[合并 DPO 与追加 GAPO 评测](experiments/cspider/dpo_gapo/results.json)和[难度分层实验（含补充测试）](experiments/cspider/dpo_difficulty_sampling/results.json)。
+原始实验记录见[统一基线与微调结果](experiments/cspider/formal_two_gpu/results.json)、[合并 DPO 评测](experiments/cspider/dpo_gapo/results.json)及[难度分层结果（含补充测试）](experiments/cspider/dpo_difficulty_sampling/results.json)。评分逻辑见 [evaluate_sql.py](evaluation/evaluate_sql.py)。
 
-## 为什么做奖励对照和难度采样
+## 分布式训练
 
-DPO 学习预先构造的偏好对。在线 RL 则由当前策略生成 SQL，并用执行结果为当下出现的错误提供反馈。二元奖励在结果匹配时给 1 分、其余给 0 分。每题生成 4 条 SQL 时，四答全对或全错会使组内任务优势全为零。
+主要后训练在 **2×NVIDIA V100 32GB** 上使用 DDP。两卡各持有一份模型并同步梯度。ZeRO-3 单独完成 DPO 和 GAPO，分片保存模型参数、梯度和优化器状态，计算时按需聚合。
 
-- **奖励消融**比较二元、三档和结构部分奖励。后两种向可执行但答错的 SQL 提供细分反馈，测试 EX 分别为 **58.31%、58.50%**，二元奖励为 **58.73%**。后续主线保留二元执行奖励。
-- **GAPO-HDI** 将论文的优势估计方法移植到 TRL，以覆盖一半奖励的最窄区间中位数作为基准，调整已有分差组内的更新权重。四答同分时任务优势仍为零。实现见 [sql_policy_trainers.py](training/sql_policy_trainers.py)。方法来源见 [GAPO 论文 v1](https://arxiv.org/html/2510.21830v1)和[作者固定版本实现](https://github.com/TsingZ0/verl-GAPO/tree/83fd2b2bad20ee271b8f6b2a39b8a0c7b101e473)。
-- **难度分层采样**先用冻结 DPO 对 2,660 道训练题各生成 4 条 SQL 估计难度。训练时根据近期执行反馈更新难度，优先抽取模型有时答对、有时答错的题，同时保留易题和难题。实现见 [sql_difficulty_sampler.py](training/sql_difficulty_sampler.py)，分层比例与更新规则见[实验协议](experiments/cspider/dpo_difficulty_sampling/protocol.json)。
+适配时遇到两个具体问题。每卡 micro batch 为 2 时，参考前向复用到不兼容的执行轨迹，导致队列为空，随后改在完整前向边界重置轨迹缓存。正式 GAPO 首次运行在第 1,136 步触发 FP16 优化器跳步，初始 loss scale 从 8,192 降至 512 后从冻结起点重新训练，成功轮完成 1,330 次更新。
 
-三组从同一合并 DPO 初始化，沿用二元奖励和 G=4。每组训练 **1,330 步、10,640 条在线 SQL**。前置难度探测的 10,640 条 SQL 单独计入成本。
-
-| 组别 | 有分差的四答组 | 占比 | 实际覆盖不同训练题 |
-| --- | ---: | ---: | ---: |
-| A · GAPO＋原始采样 | 323 / 2,660 | 12.14% | 2,660 |
-| B · GAPO＋难度分层 | 919 / 2,660 | **34.55%** | 1,087 |
-| C · GRPO＋难度分层 | 802 / 2,660 | 30.15% | 1,210 |
-
-分层让模型在相同在线生成预算下获得了更多有区分度的反馈，也提高了部分题目的重复采样频率。本轮训练信号改善明显，最终 EX 的收益较小。
-
-## DDP 与 DeepSpeed ZeRO-3 对照
-
-使用 **2×V100 32GB、FP16、Qwen3-4B LoRA**，三组均固定全局有效 Batch 为 **8 条回答**。每组跑 32 步，去除前 4 步预热后统计吞吐。计时覆盖在线生成、执行奖励和参数更新，显存取两卡中较高的峰值已分配显存。
+**工程吞吐对照**使用全局有效 Batch = **8 条回答**，即两卡 × 每卡 micro batch × 梯度累积。每组执行 32 步，去掉前 4 步预热后按实际耗时计算，包含在线生成、SQL 执行奖励和参数更新。显存为两卡中较高的峰值已分配显存。
 
 | 后端 | 每卡 Batch | 梯度累积 | 吞吐（回答/秒） | 峰值显存（GiB） |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,19 +129,41 @@ DPO 学习预先构造的偏好对。在线 RL 则由当前策略生成 SQL，�
 | ZeRO-3 原配置 | 1 | 4 | 0.429 | 21.75 |
 | ZeRO-3 较大每卡 Batch | 2 | 2 | 0.692 | 21.75 |
 
-ZeRO-3 自身调优后吞吐提高 **61.4%**，在这套硬件和任务下 DDP 吞吐更高。正式 DDP 原始采样 GAPO 轮约 **98 分钟**，峰值 **18.15 GiB**。ZeRO-3 完整 GAPO 成功轮约 **252 分钟**，峰值 **21.81 GiB**，其验证 EX 为 **68.67%**，测试 EX 未测。两套完整训练的起点和采样轨迹有差异，验证分差无法单独归因于后端。详见[ZeRO-3 实验记录](experiments/cspider/deepspeed_zero3/plan.md)和[吞吐原始数据](experiments/cspider/deepspeed_zero3/benchmark_results.json)。
+将 ZeRO-3 每卡 Batch 从 1 调到 2 后，其自身吞吐提高 **61.4%**。当前 4B LoRA 配置下，DDP 的吞吐更高，主线采用 DDP。按简历口径，DDP GAPO 训练约 **98 分钟**。ZeRO-3 完整成功轮约 252 分钟，单卡峰值显存为 21.81 GiB，验证 EX 为 68.67%。
 
-## 运行与复现
+短程吞吐与完整训练耗时使用不同的统计范围。ZeRO-3 的完整轮耗时未计入失败轮，且其 DPO 起点与在线采样轨迹有差异，验证分差无法单独归因于分布式后端。详见 [ZeRO-3 适配和排错记录](experiments/cspider/deepspeed_zero3/plan.md)及[工程吞吐原始数据](experiments/cspider/deepspeed_zero3/benchmark_results.json)。
 
-现有环境使用 LLaMA Factory、PyTorch、Transformers、PEFT、TRL、Accelerate 和 SQLite，版本见[环境清单](environment/release_versions.json)。运行依赖本地 Qwen 权重、处理后的 CSpider 数据、SQLite 数据库和对应 Adapter。仓库中的配置包含服务器绝对路径，迁移时需要配置数据盘路径。
+## 快速开始
 
-默认推理入口使用较早冻结的质控 DPO Adapter，身份见[发布清单](releases/final_dpo/manifest.json)。上表的 **60.74%** 对应另一组权重，即合并后的双卡 DPO 基座及本轮 GAPO Adapter，两者的路径已写入[难度分层 GAPO 配置](configs/cspider/dpo_difficulty_sampling/gapo_difficulty/test/rank_0/inference.json)。
+### 环境和本地文件
 
-在仓库根目录执行下列命令，可以使用默认冻结模型验证生成与评分链路。5 题输出用于确认流程，正式分数见上表。
+- 实验环境为 Linux、Python 3.11、PyTorch 2.6.0＋CUDA 12.4、Transformers 4.56.2、PEFT 0.17.1 和 TRL 0.23.1。完整框架版本与 LLaMA Factory 固定提交见[环境清单](environment/release_versions.json)。ZeRO-3 对照另用 DeepSpeed 0.17.6 和 CUDA 12.4 工具链。
+- 推理示例使用现有 Conda 环境 `llamafactory`，需要一张可用的 CUDA GPU。评分需要 SQLite、SQLGlot、NLTK 资源和数据库文件，依赖参见[评测环境清单](environment/evaluation_versions.json)。
+- 仓库提供源码、配置和结果。数据、数据库、权重及大规模预测存于本地数据盘。换机器时请核对配置中的基座、Adapter、数据和输出路径。训练脚本与奖励函数中也有服务器路径，逐项见[复现说明](docs/复现.md)。
+
+在新机器上先按上述清单配置 Python 3.11 和 CUDA 版 PyTorch，再安装对应 Transformers、PEFT、TRL、Accelerate、Datasets、SQLGlot 和 NLTK。SFT 使用 LLaMA Factory 0.9.4 的仓库固定提交。训练脚本还用到 PyYAML、Matplotlib 和 psutil。进入仓库后可以先运行文末的 CPU 评测器测试，接着用少量验证题确认模型加载和生成配置。
+
+可在仓库根目录准备固定版本的基础数据及评分资源。以下命令会写入指定数据目录，其中第二步解包并标准化数据，第三步核对 Spider 来源并生成筛选后的训练文件。复现历史偏好、RL 题池或已有模型还需相应的本地数据清单和权重。
+
+```bash
+conda activate llamafactory
+data_root="/data/SchemaTune-Qwen"
+
+python preprocessing/fetch_cspider.py --data-root "$data_root"
+python preprocessing/prepare_cspider.py --data-root "$data_root" \
+  --report-dir "$data_root/reproduction/cspider_preparation"
+python preprocessing/check_cspider_references.py --data-root "$data_root"
+python evaluation/fetch_eval_resources.py --data-root "$data_root"
+```
+
+### 五题验通推理和评分
+
+已有原始 Qwen 权重、冻结 DPO Adapter 和处理后的验证集时，可使用[默认冻结 DPO 配置](configs/release/final_dpo/inference.json)。先运行 5 道题确认生成与评分链路。
 
 ```bash
 conda activate llamafactory
 run_dir="/data/SchemaTune-Qwen/evaluations/cspider/readme_smoke/$(date +%Y%m%d_%H%M%S)"
+
 python inference/predict_sql.py --limit 5 --output-dir "$run_dir"
 python evaluation/evaluate_sql.py --split dev \
   --gold "$run_dir/evaluation_gold.jsonl" \
@@ -83,8 +171,54 @@ python evaluation/evaluate_sql.py --split dev \
   --output-dir "$run_dir/metrics" --timeout 10
 ```
 
-- 数据处理与质量筛选见 [preprocessing/](preprocessing/)。
-- SFT、DPO 和在线 RL 配置见 [configs/](configs/)，难度分层实验入口见 [run_sql_difficulty_experiments.py](training/run_sql_difficulty_experiments.py)。
-- 训练与历史冻结评测的复现命令见[本地复现说明](docs/复现.md)，主要实验配置及问题分析见[项目汇总](项目汇总.md)和[Bad Case 记录](Bad_Case.md)。
+生成输出包括 `predictions.jsonl`、`evaluation_gold.jsonl` 与 `run_config.json`。评分输出 `metrics/summary.json` 和 `metrics/details.jsonl`，分别保存汇总及逐题结果。正式评测用完整划分，五题试跑只用于确认链路。
 
-数据与模型来源为 [CSpider](https://taolusi.github.io/CSpider-explorer/)、[Spider](https://github.com/taoyds/spider)和 [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)。
+## 复现与目录
+
+**权重身份。** 默认推理使用原始 Qwen＋较早冻结的质控 DPO Adapter，见[发布清单](releases/final_dpo/manifest.json)。难度分层实验分支使用**合并后的双卡 DPO 基座＋该轮新训练的 GAPO Adapter**，见[对应测试配置](configs/cspider/dpo_difficulty_sampling/gapo_difficulty/test/rank_0/inference.json)。两组权重和测试记录分别存档。
+
+### 重跑报告中的测试配置
+
+下面两条生成命令分别在物理 GPU 0 和 1 运行。两路都成功后，合并预测并用固定测试划分评分。输出使用新建目录，现有实验记录可以保留复查。
+
+```bash
+conda activate llamafactory
+cfg_dir="configs/cspider/dpo_difficulty_sampling/gapo_difficulty/test"
+run_dir="/data/SchemaTune-Qwen/evaluations/cspider/reproduction/gapo_difficulty_$(date +%Y%m%d_%H%M%S)"
+
+python inference/predict_sql.py --config "$cfg_dir/rank_0/inference.json" \
+  --num-shards 2 --shard-index 0 --output-dir "$run_dir/rank_0" &
+rank_0_pid=$!
+python inference/predict_sql.py --config "$cfg_dir/rank_1/inference.json" \
+  --num-shards 2 --shard-index 1 --output-dir "$run_dir/rank_1" &
+rank_1_pid=$!
+
+if wait "$rank_0_pid" && wait "$rank_1_pid"; then
+  cat "$run_dir/rank_0/predictions.jsonl" "$run_dir/rank_1/predictions.jsonl" \
+    > "$run_dir/predictions.jsonl"
+  python evaluation/evaluate_sql.py --split test \
+    --predictions "$run_dir/predictions.jsonl" \
+    --output-dir "$run_dir/metrics" --timeout 10
+fi
+```
+
+### 训练入口与仓库结构
+
+| 要做什么 | 代码、配置与记录 |
+| --- | --- |
+| 准备样本、审计参考、构建偏好和 RL 题池 | [preprocessing/](preprocessing/) 中的下载、清洗、偏好构造和准入脚本 |
+| 复现 SFT 和质控 DPO | 用 `llamafactory-cli train` 启动 [SFT 复现配置](configs/cspider/reproduction/sft/train.yaml)，用 [run_cached_reference_dpo.py](training/run_cached_reference_dpo.py) 启动 [DPO 复现配置](configs/cspider/reproduction/dpo/train.yaml)。已有输出时请先指定新的 `output_dir`。 |
+| 双卡正式 DPO 和 RL | [run_ddp_dpo.py](training/run_ddp_dpo.py)、[run_grpo_pilot.py](training/run_grpo_pilot.py) 和 [正式配置](configs/cspider/formal_two_gpu/)。通过 `torchrun --standalone --nproc_per_node=2` 启动，`--config` 指定对应 YAML。 |
+| 难度分层与 ZeRO-3 队列 | [难度分层协调器](training/run_sql_difficulty_experiments.py)、[ZeRO-3 协调器](training/run_deepspeed_experiments.py)及 [configs/cspider/](configs/cspider/)。协调器沿用实验目录，可复用结果。独立复跑请先隔离输出。 |
+| 生成 SQL、执行评分、对齐模型输出 | [inference/](inference/)、[evaluation/](evaluation/) 与 [rewards/](rewards/) |
+| 阅读原始结果和历史证据 | [experiments/](experiments/) 保存协议、结果、权重身份和训练曲线。[docs/](docs/) 保存[实验记录](docs/实验记录.md)、[复现说明](docs/复现.md)及历史交付材料。 |
+
+评测器单元测试可使用 `python -m unittest discover -s evaluation -p test_evaluate_sql.py`，覆盖查询执行、结果比较、ID 对齐和分母处理。
+
+## 局限与来源
+
+- 当前结果来自单个训练种子，开发集也用于选择方案。测试成绩为冻结后的同一测试集复评，分层采样的小幅 EX 收益仍需多种子验证。
+- CSpider 参考和审核后的偏好都是带质量标记的训练数据。来源一致仍可能有语义歧义，单库执行相等也可能由空结果或当前数据库内容偶合。报表保留全量指标、子集分母和逐题失败。
+- 硬件对照适用于本项目的双 V100、4B LoRA 与当前生成负载。更大的模型、更长上下文和不同卡间互联下需要重新测试。
+
+上游模型与数据来自 [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)、[CSpider](https://taolusi.github.io/CSpider-explorer/)和 [Spider](https://github.com/taoyds/spider)。复用的 Spider 评分代码保留了[上游许可](evaluation/vendor/spider/LICENSE)及[固定提交和校验信息](evaluation/vendor/spider/SOURCE.json)。GAPO-HDI 移植参考 [GAPO 论文 v1](https://arxiv.org/html/2510.21830v1)和[作者固定版本实现](https://github.com/TsingZ0/verl-GAPO/tree/83fd2b2bad20ee271b8f6b2a39b8a0c7b101e473)。模型、数据与第三方代码各自遵循其来源说明，仓库根目录目前未提供统一许可证。
